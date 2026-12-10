@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://svglogo.top/" target="_blank" rel="noopener noreferrer">
-    <img src="static/images/banner.png" alt="SVGLOGO Banner" />
+    <img src=".github/assets/banner.png" alt="SVGLOGO Banner" />
   </a>
 
   <h1>SVGLOGO</h1>
@@ -157,6 +157,10 @@ pnpm repair:library-meta
 | `pnpm repair:library-meta` | 批量迁移或异常恢复时显式补录 YAML |
 | `pnpm check:generated` | 只读验证前端索引没有生成漂移 |
 | `pnpm check:size` | 检查 SVG 是否超过 200KB |
+| `pnpm check:links` | 品牌官网死链门禁（仅 404/410 判死；反爬/不可达警告放行，不进 prebuild） |
+| `pnpm assets check` | 一键编排上述三项只读门禁 |
+| `pnpm assets sync` | 等价于 `generate:svg`，重新生成前端索引 |
+| `pnpm assets summary` | 全库健康扫描：品牌统计、缺失 id、孤儿 SVG、重复标题/id |
 | `pnpm prebuild` | 组合所有资产只读门禁 |
 | `pnpm check` | 执行 Svelte/TypeScript 检查 |
 | `pnpm test` | 运行 Vitest 测试 |
@@ -181,7 +185,7 @@ src/
   components/                 # 搜索、卡片、导航与下载视图组件
   config/                     # 分类、友情链接与 SVG 质量真相源
   data/                       # 自动生成索引、更新日志与发布草稿
-  routes/                     # 首页、兼容目录、API 与 dev-only Admin
+  routes/                     # 首页、目录 301 兼容层、API 与 dev-only Admin
   server/library-index.ts     # Admin、CLI、CI 共享的资产索引编译器
   types/                      # SVG 与分类领域类型
   ui/                         # 底层 UI primitives
