@@ -5,19 +5,24 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import { readFile } from 'node:fs/promises';
-import { buildLibraryIndex } from '../src/server/library-index';
+import { readFile } from "node:fs/promises";
+import { buildLibraryIndex } from "../src/server/library-index";
 
 async function main() {
   const build = await buildLibraryIndex();
-  const [svgSource, categoriesSource] = await Promise.all([
-    readFile(build.svgOutput, 'utf8'),
-    readFile(build.categoriesOutput, 'utf8')
+  const [svgSource, svgJsonSource, categoriesSource] = await Promise.all([
+    readFile(build.svgOutput, "utf8"),
+    readFile(build.svgJsonOutput, "utf8"),
+    readFile(build.categoriesOutput, "utf8"),
   ]);
-  if (svgSource !== build.svgSource || categoriesSource !== build.categoriesSource) {
-    throw new Error('生成数据已漂移，请运行 pnpm generate:svg 并提交结果');
+  if (
+    svgSource !== build.svgSource ||
+    svgJsonSource !== build.svgJsonSource ||
+    categoriesSource !== build.categoriesSource
+  ) {
+    throw new Error("生成数据已漂移，请运行 pnpm generate:svg 并提交结果");
   }
-  console.log('✅ 生成数据与 YAML 真相源一致');
+  console.log("✅ 生成数据与 YAML 真相源一致");
 }
 
 main().catch((error) => {

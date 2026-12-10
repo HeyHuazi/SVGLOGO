@@ -5,8 +5,6 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 // 自动生成，请勿手动编辑
-// 由 src/server/library-index.ts 生成
-
 export interface CategoryEntry {
   name: string;
   slug: string;

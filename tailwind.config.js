@@ -11,7 +11,7 @@ export default {
         light: '#f5f5f5'
       },
       fontFamily: {
-        sans: ['InterVariable', ...fontFamily.sans],
+        sans: [...fontFamily.sans],
         mono: ['GeistMono', ...fontFamily.mono]
       },
       fontSize: {
@@ -19,14 +19,5 @@ export default {
       }
     }
   },
-  plugins: [
-    require('@tailwindcss/typography'),
-    ({ addUtilities }) => {
-      addUtilities({
-        '.text-balance': {
-          'text-wrap': 'balance'
-        }
-      });
-    }
-  ]
+  plugins: []
 };
