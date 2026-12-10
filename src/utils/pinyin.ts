@@ -1,178 +1,43 @@
-// Pinyin lookup table for Chinese characters used in SVG titles
-const PINYIN_MAP: Record<string, string> = {
-  "丁": "ding", "万": "wan", "三": "san", "上": "shang", "下": "xia",
-  "不": "bu", "与": "yu", "世": "shi", "业": "ye", "东": "dong",
-  "严": "yan", "中": "zhong", "丰": "feng", "临": "lin", "丸": "wan",
-  "丹": "dan", "为": "wei", "丽": "li", "义": "yi", "之": "zhi",
-  "乌": "wu", "乎": "hu", "乐": "le", "九": "jiu", "书": "shu",
-  "乾": "qian", "事": "shi", "云": "yun", "互": "hu", "五": "wu",
-  "亚": "ya", "交": "jiao", "产": "chan", "京": "jing", "亮": "liang",
-  "人": "ren", "今": "jin", "仑": "lun", "他": "ta", "付": "fu",
-  "任": "ren", "份": "fen", "企": "qi", "众": "zhong", "优": "you",
-  "伙": "huo", "会": "hui", "传": "chuan", "伴": "ban", "低": "di",
-  "体": "ti", "余": "yu", "作": "zuo", "促": "cu", "保": "bao",
-  "信": "xin", "倍": "bei", "候": "hou", "借": "jie", "健": "jian",
-  "储": "chu", "儿": "er", "元": "yuan", "光": "guang", "克": "ke",
-  "公": "gong", "六": "liu", "兰": "lan", "关": "guan", "兴": "xing",
-  "其": "qi", "内": "nei", "再": "zai", "农": "nong", "冰": "bing",
-  "冷": "leng", "冻": "dong", "减": "jian", "凡": "fan", "凤": "feng",
-  "凯": "kai", "出": "chu", "刀": "dao", "创": "chuang", "初": "chu",
-  "别": "bie", "刻": "ke", "剧": "ju", "力": "li", "动": "dong",
-  "勒": "le", "勘": "kan", "包": "bao", "化": "hua", "北": "bei",
-  "区": "qu", "医": "yi", "千": "qian", "半": "ban", "华": "hua",
-  "南": "nan", "博": "bo", "卡": "ka", "卫": "wei", "即": "ji",
-  "卷": "juan", "厂": "chang", "原": "yuan", "厦": "xia", "友": "you",
-  "发": "fa", "口": "kou", "古": "gu", "可": "ke", "台": "tai",
-  "号": "hao", "司": "si", "合": "he", "吉": "ji", "同": "tong",
-  "后": "hou", "吟": "yin", "呗": "bei", "周": "zhou", "和": "he",
-  "哈": "ha", "哔": "bi", "哩": "li", "唐": "tang", "商": "shang",
-  "喜": "xi", "嘉": "jia", "嘴": "zui", "四": "si", "团": "tuan",
-  "国": "guo", "圣": "sheng", "地": "di", "圳": "zhen", "坊": "fang",
-  "城": "cheng", "基": "ji", "堂": "tang", "塔": "ta", "增": "zeng",
-  "墨": "mo", "士": "shi", "复": "fu", "夏": "xia", "外": "wai",
-  "多": "duo", "大": "da", "天": "tian", "太": "tai", "央": "yang",
-  "头": "tou", "夸": "kua", "奇": "qi", "奈": "nai", "契": "qi",
-  "奥": "ao", "好": "hao", "妆": "zhuang", "妙": "miao", "姆": "mu",
-  "威": "wei", "娇": "jiao", "娜": "na", "媒": "mei", "子": "zi",
-  "字": "zi", "学": "xue", "宁": "ning", "宇": "yu", "安": "an",
-  "宏": "hong", "宙": "zhou", "定": "ding", "宜": "yi", "宝": "bao",
-  "实": "shi", "客": "ke", "害": "hai", "家": "jia", "容": "rong",
-  "宾": "bin", "密": "mi", "富": "fu", "寒": "han", "对": "dui",
-  "导": "dao", "寿": "shou", "小": "xiao", "少": "shao", "尔": "er",
-  "尘": "chen", "尼": "ni", "展": "zhan", "山": "shan", "岛": "dao",
-  "岭": "ling", "峡": "xia", "川": "chuan", "州": "zhou", "工": "gong",
-  "巨": "ju", "巴": "ba", "市": "shi", "师": "shi", "希": "xi",
-  "帝": "di", "干": "gan", "平": "ping", "幸": "xing", "广": "guang",
-  "庄": "zhuang", "庆": "qing", "库": "ku", "庙": "miao", "府": "fu",
-  "度": "du", "康": "kang", "廊": "lang", "建": "jian", "开": "kai",
-  "引": "yin", "张": "zhang", "强": "qiang", "彩": "cai", "影": "ying",
-  "微": "wei", "德": "de", "徽": "hui", "快": "kuai", "思": "si",
-  "性": "xing", "恒": "heng", "息": "xi", "悦": "yue", "意": "yi",
-  "慧": "hui", "懂": "dong", "戈": "ge", "戏": "xi", "成": "cheng",
-  "手": "shou", "扑": "pu", "承": "cheng", "技": "ji", "抖": "dou",
-  "抚": "fu", "报": "bao", "拉": "la", "招": "zhao", "持": "chi",
-  "振": "zhen", "控": "kong", "播": "bo", "擎": "qing", "支": "zhi",
-  "放": "fang", "政": "zheng", "教": "jiao", "文": "wen", "斗": "dou",
-  "斯": "si", "新": "xin", "方": "fang", "施": "shi", "旅": "lv",
-  "族": "zu", "无": "wu", "日": "ri", "旦": "dan", "旭": "xu",
-  "旱": "han", "时": "shi", "明": "ming", "昆": "kun", "易": "yi",
-  "星": "xing", "春": "chun", "昱": "yu", "晋": "jin", "晨": "chen",
-  "普": "pu", "智": "zhi", "暨": "ji", "暴": "bao", "曲": "qu",
-  "月": "yue", "有": "you", "朗": "lang", "朝": "chao", "木": "mu",
-  "本": "ben", "术": "shu", "机": "ji", "村": "cun", "条": "tiao",
-  "杨": "yang", "杭": "hang", "杰": "jie", "极": "ji", "构": "gou",
-  "林": "lin", "枝": "zhi", "枣": "zao", "染": "ran", "柳": "liu",
-  "柴": "chai", "标": "biao", "格": "ge", "桂": "gui", "梦": "meng",
-  "梵": "fan", "森": "sen", "植": "zhi", "樊": "fan", "橙": "cheng",
-  "欧": "ou", "正": "zheng", "武": "wu", "比": "bi", "毛": "mao",
-  "氏": "shi", "民": "min", "气": "qi", "氧": "yang", "氪": "ke",
-  "水": "shui", "汇": "hui", "汉": "han", "江": "jiang", "污": "wu",
-  "汤": "tang", "汽": "qi", "沂": "yi", "沙": "sha", "沧": "cang",
-  "河": "he", "油": "you", "治": "zhi", "沿": "yan", "泉": "quan",
-  "法": "fa", "波": "bo", "泰": "tai", "泸": "lu", "洁": "jie",
-  "洋": "yang", "洛": "luo", "津": "jin", "洪": "hong", "流": "liu",
-  "测": "ce", "济": "ji", "浓": "nong", "浙": "zhe", "浦": "pu",
-  "浩": "hao", "浪": "lang", "浮": "fu", "海": "hai", "消": "xiao",
-  "涝": "lao", "润": "run", "液": "ye", "深": "shen", "混": "hun",
-  "清": "qing", "渤": "bo", "温": "wen", "港": "gang", "湖": "hu",
-  "湘": "xiang", "湾": "wan", "源": "yuan", "溪": "xi", "滇": "dian",
-  "滨": "bin", "漾": "yang", "潍": "wei", "潮": "chao", "澳": "ao",
-  "火": "huo", "灰": "hui", "灵": "ling", "灾": "zai", "炎": "yan",
-  "烟": "yan", "热": "re", "焦": "jiao", "照": "zhao", "爱": "ai",
-  "牌": "pai", "牙": "ya", "牛": "niu", "物": "wu", "玉": "yu",
-  "玖": "jiu", "玛": "ma", "现": "xian", "珀": "po", "珊": "shan",
-  "珠": "zhu", "球": "qiu", "理": "li", "瑚": "hu", "瑞": "rui",
-  "瓜": "gua", "瓣": "ban", "甘": "gan", "生": "sheng", "用": "yong",
-  "电": "dian", "画": "hua", "疆": "jiang", "疗": "liao", "白": "bai",
-  "百": "bai", "的": "de", "皇": "huang", "盈": "ying", "益": "yi",
-  "盘": "pan", "盛": "sheng", "目": "mu", "知": "zhi", "石": "shi",
-  "研": "yan", "础": "chu", "碧": "bi", "磁": "ci", "社": "she",
-  "祉": "zhi", "祥": "xiang", "福": "fu", "秀": "xiu", "秋": "qiu",
-  "科": "ke", "秦": "qin", "积": "ji", "移": "yi", "程": "cheng",
-  "稠": "chou", "究": "jiu", "穷": "qiong", "穹": "qiong", "空": "kong",
-  "立": "li", "童": "tong", "竹": "zhu", "等": "deng", "米": "mi",
-  "粤": "yue", "粮": "liang", "系": "xi", "紫": "zi", "红": "hong",
-  "约": "yue", "纪": "ji", "纸": "zhi", "线": "xian", "绍": "shao",
-  "经": "jing", "结": "jie", "续": "xu", "维": "wei", "绵": "mian",
-  "网": "wang", "罗": "luo", "美": "mei", "羽": "yu", "翻": "fan",
-  "老": "lao", "联": "lian", "肃": "su", "肌": "ji", "股": "gu",
-  "肤": "fu", "育": "yu", "能": "neng", "脉": "mai", "脑": "nao",
-  "腾": "teng", "臣": "chen", "自": "zi", "臭": "chou", "舒": "shu",
-  "航": "hang", "良": "liang", "节": "jie", "芙": "fu", "芝": "zhi",
-  "芦": "lu", "芭": "ba", "芯": "xin", "花": "hua", "苏": "su",
-  "茂": "mao", "范": "fan", "茱": "zhu", "茵": "yin", "茶": "cha",
-  "草": "cao", "荣": "rong", "药": "yao", "莉": "li", "莎": "sha",
-  "莞": "guan", "莫": "mo", "莱": "lai", "莲": "lian", "营": "ying",
-  "萨": "sa", "葫": "hu", "蒙": "meng", "蓄": "xu", "蓝": "lan",
-  "蔻": "kou", "藏": "cang", "虎": "hu", "蚁": "yi", "蚂": "ma",
-  "蜓": "ting", "蜻": "qing", "蝶": "die", "融": "rong", "螺": "luo",
-  "行": "xing", "衡": "heng", "西": "xi", "视": "shi", "计": "ji",
-  "讯": "xun", "设": "she", "识": "shi", "译": "yi", "诗": "shi",
-  "语": "yu", "诺": "nuo", "谜": "mi", "谢": "xie", "谱": "pu",
-  "豆": "dou", "负": "fu", "贡": "gong", "财": "cai", "责": "ze",
-  "货": "huo", "质": "zhi", "贫": "pin", "贵": "gui", "贸": "mao",
-  "费": "fei", "资": "zi", "赛": "sai", "赫": "he", "超": "chao",
-  "路": "lu", "跳": "tiao", "车": "che", "辽": "liao", "达": "da",
-  "迈": "mai", "运": "yun", "进": "jin", "远": "yuan", "连": "lian",
-  "迪": "di", "适": "shi", "通": "tong", "遂": "sui", "道": "dao",
-  "邢": "xing", "邮": "you", "邯": "han", "郑": "zheng", "部": "bu",
-  "郸": "dan", "都": "du", "鄂": "e", "酷": "ku", "里": "li",
-  "重": "zhong", "金": "jin", "钉": "ding", "钥": "yao", "铁": "tie",
-  "铭": "ming", "银": "yin", "链": "lian", "锁": "suo", "锦": "jin",
-  "长": "chang", "门": "men", "问": "wen", "阜": "fu", "防": "fang",
-  "阳": "yang", "阿": "a", "际": "ji", "陆": "lu", "降": "jiang",
-  "限": "xian", "陕": "shan", "院": "yuan", "险": "xian", "隆": "long",
-  "雅": "ya", "集": "ji", "雨": "yu", "雪": "xue", "零": "ling",
-  "雷": "lei", "雹": "bao", "雾": "wu", "霜": "shuang", "霾": "mai",
-  "青": "qing", "靖": "jing", "面": "mian", "鞍": "an", "韦": "wei",
-  "音": "yin", "韵": "yun", "顶": "ding", "顺": "shun", "频": "pin",
-  "颜": "yan", "额": "e", "风": "feng", "飞": "fei", "饥": "ji",
-  "饮": "yin", "饶": "rao", "饿": "e", "首": "shou", "香": "xiang",
-  "马": "ma", "骄": "jiao", "鱼": "yu", "鲁": "lu", "鸣": "ming",
-  "鹅": "e", "鹏": "peng", "麟": "lin", "麻": "ma", "黄": "huang",
-  "黎": "li", "黛": "dai", "齐": "qi", "龙": "long"
-};
-
-/**
- * Convert Chinese text to pinyin (full, no tones).
- * Non-Chinese characters are kept as-is.
- * Example: "小米" → "xiaomi", "华为" → "huawei"
+/*
+ * [INPUT]: 无运行时依赖，内置紧凑汉字拼音表并按需解包缓存
+ * [OUTPUT]: 对外提供 pinyinMatch，支持标题原文/全拼/首字母匹配
+ * [POS]: utils 的拼音搜索核心，仅在用户触发搜索时动态加载
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
-export function toPinyin(text: string): string {
-  let result = '';
-  for (const ch of text) {
-    const py = PINYIN_MAP[ch];
-    result += py || ch;
+
+const PACKED =
+  "ding:丁定钉顶|wan:万丸湾|san:三|shang:上商|xia:下厦夏峡|bu:不部|yu:与余宇昱玉羽育语雨鱼|shi:世事士实市师施时氏石视识诗适|ye:业液|dong:东冻动懂|yan:严沿炎烟研颜|zhong:中众重|feng:丰凤风|lin:临林麟|dan:丹旦郸|wei:为卫威微潍维韦|li:丽力哩理立莉里黎|yi:义医宜意易沂益移蚁译|zhi:之支智枝植治知祉纸芝质|wu:乌五无武污物雾|hu:乎互湖瑚葫虎|le:乐勒|jiu:九玖究|shu:书术舒|qian:乾千|yun:云运韵|ya:亚牙雅|jiao:交娇教焦骄|chan:产|jing:京经靖|liang:亮粮良|ren:人任|jin:今晋津进金锦|lun:仑|ta:他塔|fu:付复富府抚浮福肤芙负阜|fen:份|qi:企其奇契气汽齐|you:优友有油邮|huo:伙火货|hui:会徽慧汇灰|chuan:传川|ban:伴半瓣|di:低地帝迪|ti:体|zuo:作|cu:促|bao:保包宝报暴雹|xin:信新芯|bei:倍北呗|hou:候后|jie:借杰洁结节|jian:健减建|chu:储出初础|er:儿尔|yuan:元原源远院|guang:光广|ke:克刻可客氪科|gong:公工贡|liu:六柳流|lan:兰蓝|guan:关莞|xing:兴幸性星行邢|nei:内|zai:再灾|nong:农浓|bing:冰|leng:冷|fan:凡梵樊翻范|kai:凯开|dao:刀导岛道|chuang:创|bie:别|ju:剧巨|kan:勘|hua:化华画花|qu:区曲|nan:南|bo:博播波渤|ka:卡|ji:即吉基技暨机极济积纪肌计际集饥|juan:卷|chang:厂长|fa:发法|kou:口蔻|gu:古股|tai:台太泰|hao:号好浩|si:司四思斯|he:合和河赫|tong:同童通|yin:吟引茵银音饮|zhou:周宙州|ha:哈|bi:哔比碧|tang:唐堂汤|xi:喜希息戏溪系西|jia:嘉家|zui:嘴|tuan:团|guo:国|sheng:圣生盛|zhen:圳振|fang:坊放方防|cheng:城成承橙程|zeng:增|mo:墨莫|wai:外|duo:多|da:大达|tian:天|yang:央杨氧洋漾阳|tou:头|kua:夸|nai:奈|ao:奥澳|zhuang:妆庄|miao:妙庙|mu:姆木目|na:娜|mei:媒美|zi:子字紫自资|xue:学雪|ning:宁|an:安鞍|hong:宏洪红|hai:害海|rong:容荣融|bin:宾滨|mi:密米谜|han:寒旱汉邯|dui:对|shou:寿手首|xiao:小消|shao:少绍|chen:尘晨臣|ni:尼|zhan:展|shan:山珊陕|ling:岭灵零|ba:巴芭|gan:干甘|ping:平|qing:庆擎清蜻青|ku:库酷|du:度都|kang:康|lang:廊朗浪|zhang:张|qiang:强|cai:彩财|ying:影盈营|de:德的|kuai:快|heng:恒衡|yue:悦月粤约|ge:戈格|pu:扑普浦谱|dou:抖斗豆|la:拉|zhao:招照|chi:持|kong:控空|zheng:政正郑|wen:文温问|lv:旅|zu:族|ri:日|xu:旭续蓄|ming:明铭鸣|kun:昆|chun:春|chao:朝潮超|ben:本|cun:村|tiao:条跳|hang:杭航|gou:构|zao:枣|ran:染|chai:柴|biao:标|gui:桂贵|meng:梦蒙|sen:森|ou:欧|mao:毛茂贸|min:民|shui:水|jiang:江疆降|sha:沙莎|cang:沧藏|quan:泉|lu:泸芦路陆鲁|luo:洛罗螺|ce:测|zhe:浙|lao:涝老|run:润|shen:深|hun:混|gang:港|xiang:湘祥香|dian:滇电|re:热|ai:爱|pai:牌|niu:牛|ma:玛蚂马麻|xian:现线限险|po:珀|zhu:珠竹茱|qiu:球秋|rui:瑞|gua:瓜|yong:用|liao:疗辽|bai:白百|huang:皇黄|pan:盘|ci:磁|she:社设|xiu:秀|qin:秦|chou:稠臭|qiong:穷穹|deng:等|mian:绵面|wang:网|lian:联莲连链|su:肃苏|neng:能|mai:脉迈霾|nao:脑|teng:腾|cha:茶|cao:草|yao:药钥|lai:莱|sa:萨|ting:蜓|die:蝶|xun:讯|nuo:诺|xie:谢|ze:责|pin:贫频|fei:费飞|sai:赛|che:车|sui:遂|e:鄂额饿鹅|tie:铁|suo:锁|men:门|a:阿|long:隆龙|lei:雷|shuang:霜|shun:顺|rao:饶|peng:鹏|dai:黛";
+
+let map: Record<string, string> | null = null;
+const cache = new Map<string, [string, string]>();
+
+function getMap(): Record<string, string> {
+  if (map) return map;
+  map = {};
+  for (const part of PACKED.split("|")) {
+    const [py, chars] = part.split(":");
+    for (const ch of chars) map[ch] = py;
   }
-  return result.toLowerCase();
+  return map;
 }
 
-/**
- * Get pinyin initials (first letter of each Chinese character).
- * Example: "小米" → "xm", "华为" → "hw"
- */
-export function getPinyinInitials(text: string): string {
-  let result = '';
-  for (const ch of text) {
-    const py = PINYIN_MAP[ch];
-    if (py) {
-      result += py[0];
-    }
-  }
-  return result.toLowerCase();
-}
-
-/**
- * Check if a search query matches a title via pinyin.
- * Matches against: original title, full pinyin, pinyin initials.
- */
 export function pinyinMatch(title: string, query: string): boolean {
   const q = query.toLowerCase();
-  // Direct title match (original behavior)
-  if (title.toLowerCase().includes(q)) return true;
-  // Full pinyin match
-  if (toPinyin(title).includes(q)) return true;
-  // Pinyin initials match
-  if (getPinyinInitials(title).includes(q)) return true;
-  return false;
+  const lower = title.toLowerCase();
+  if (lower.includes(q)) return true;
+
+  let entry = cache.get(title);
+  if (!entry) {
+    const dict = getMap();
+    let full = "";
+    let initials = "";
+    for (const ch of title) {
+      const py = dict[ch];
+      full += py || ch;
+      if (py) initials += py[0];
+    }
+    entry = [full.toLowerCase(), initials.toLowerCase()];
+    cache.set(title, entry);
+  }
+  return entry[0].includes(q) || entry[1].includes(q);
 }

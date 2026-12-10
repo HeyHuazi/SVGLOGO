@@ -1,110 +1,118 @@
 <!--
-  [INPUT]: 依赖 @/utils/cn 的 className 合并，@/data/changelog 的更新日志，@/components 的 Navbar/Footer，$app/navigation 的 afterNavigate
-  [OUTPUT]: 对外提供关于页面渲染，展示项目说明与更新日志
+  [INPUT]: 依赖 @/data/changelog 的更新日志、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate
+  [OUTPUT]: 对外提供静态预渲染的关于页与更新日志，零 mdsvex/shiki/@tailwindcss/typography 依赖
   [POS]: routes/about 的静态内容页
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
-<script>
-    import { cn } from '@/utils/cn';
-    import { changelogEntries } from '@/data/changelog';
-    import Navbar from '@/components/navbar.svelte';
-    import Footer from '@/components/footer.svelte';
-    import { afterNavigate } from '$app/navigation';
-    import { tick } from 'svelte';
-    import { browser } from '$app/environment';
-    export let data;
+<script lang="ts">
+  import { changelogEntries } from "@/data/changelog";
+  import Navbar from "@/components/navbar.svelte";
+  import Footer from "@/components/footer.svelte";
+  import { afterNavigate } from "$app/navigation";
+  import { tick } from "svelte";
+  import { browser } from "$app/environment";
 
-    const scrollToHash = () => {
-      const hash = decodeURIComponent(window.location.hash.slice(1));
-      if (hash) {
-        const el = document.getElementById(hash);
-        if (el) {
-          const navbarHeight = window.innerWidth >= 768 ? 80 : 64;
-          const y = el.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-      }
-    };
+  const scrollToHash = () => {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (!hash) return;
+    const el = document.getElementById(hash);
+    if (!el) return;
+    const offset = (window.innerWidth >= 768 ? 80 : 64) + 16;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+  };
 
-    afterNavigate(async () => {
-      if (!browser) return;
-      await tick();
-      scrollToHash();
-      // Fallback for full page load where native hash scroll may interfere
-      setTimeout(scrollToHash, 300);
-    });
-  </script>
+  afterNavigate(async () => {
+    if (!browser) return;
+    await tick();
+    scrollToHash();
+    setTimeout(scrollToHash, 200);
+  });
 
-  <svelte:head>
-    <title>{data.meta.title}-SVGLOGO</title>
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={data.meta.title} />
-    <meta property="og:description" content={data.meta.description} />
-  </svelte:head>
+  const typeLabels = { add: "✨ 增加图标", fix: "🐞 修复", announce: "📢 公告", remove: "➖ 删除" } as const;
+</script>
 
-  <!-- Navbar -->
-  <Navbar currentPath="/about" />
+<svelte:head>
+  <title>关于本站-SVGLOGO</title>
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="关于本站" />
+  <meta property="og:description" content="专注收录国内矢量 LOGO" />
+</svelte:head>
 
-  <section
-    class="bg-white dark:bg-neutral-900 bg-[url('/images/hero-pattern_light.svg')] dark:bg-[url('/images/hero-pattern_dark.svg')]"
-  >
-    <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-20 z-10 relative">
-      <div class="flex items-center space-x-4 text-center justify-center">
-        <h1
-          class="mb-4 text-4xl font-bold tracking-tight leading-none text-neutral-900 md:text-5xl lg:text-6xl dark:text-white"
-        >
-          关于本站
-        </h1>
-      </div>
-      <p class="text-lg font-normal text-gray-500 lg:text-xl sm:px-16 lg:px-48 dark:text-gray-200">
-        SVGLOGO 将专注于收录国内矢量 LOGO
-      </p>
-    </div>
+<Navbar currentPath="/about" />
+
+<section class="bg-white bg-[url('/images/hero-pattern_light.svg')] dark:bg-neutral-900 dark:bg-[url('/images/hero-pattern_dark.svg')]">
+  <div class="relative z-10 mx-auto max-w-screen-xl px-4 py-8 text-center lg:py-20">
+    <h1 class="mb-4 text-4xl font-bold leading-none tracking-tight text-neutral-900 dark:text-white md:text-5xl lg:text-6xl">
+      关于本站
+    </h1>
+    <p class="text-lg font-normal text-gray-500 dark:text-gray-200 sm:px-16 lg:px-48 lg:text-xl">
+      SVGLOGO 将专注于收录国内矢量 LOGO
+    </p>
+  </div>
+</section>
+
+<article class="mx-auto max-w-3xl space-y-8 px-4 py-10 text-base leading-7 text-neutral-700 dark:text-neutral-300">
+  <section class="space-y-3">
+    <h2 class="text-2xl font-medium text-neutral-900 dark:text-white">关于</h2>
+    <p>
+      本站将专注收录国内矢量 LOGO 素材，目前包含国内社媒、大学校徽、气象预警及工具产品等。正持续收录中……
+      欢迎 <a class="text-[#06B30C] underline underline-offset-4" href="https://tally.so/r/3qOv78" target="_blank" rel="noopener noreferrer">提交or反馈</a> 你想要的 LOGO。
+      你可以在 <a class="text-[#06B30C] underline underline-offset-4" href="https://svgl.app/" target="_blank" rel="noopener noreferrer">svgl</a> 找到国外热门矢量 LOGO，本站也基于此开源项目开发。
+    </p>
   </section>
 
-  <article
-    class={cn(
-      'prose dark:prose-invert',
-      'mx-auto py-10 px-4 max-w-3xl',
-      'prose-h2:font-medium',
-      'prose-pre:m-0'
-    )}
-  >
-    <svelte:component this={data.content} />
-  </article>
+  <section class="space-y-3">
+    <h2 class="text-2xl font-medium text-neutral-900 dark:text-white">支持我</h2>
+    <p>
+      👋 嗨！我是 <strong class="font-semibold text-neutral-900 dark:text-white">Huazi</strong> 如果这个项目对你有帮助，欢迎通过
+      <a class="text-[#06B30C] underline underline-offset-4" href="https://afdian.com/a/heyhuazi" target="_blank" rel="noopener noreferrer">爱发电</a>支持我持续更新！
+    </p>
+    <iframe
+      src="https://ifdian.net/leaflet?slug=heyhuazi"
+      width="640"
+      height="200"
+      loading="lazy"
+      scrolling="no"
+      frameborder="0"
+      title="爱发电支持"
+      class="my-4 max-w-full"
+    ></iframe>
+  </section>
 
-  <!-- 更新日志模块 -->
-  <section class="max-w-3xl mx-auto px-4 pb-16">
-    <h2 class="text-2xl font-bold text-neutral-900 dark:text-white mb-8" id="更新日志">
-      更新日志
-    </h2>
+  <section class="space-y-3">
+    <h2 class="text-2xl font-medium text-neutral-900 dark:text-white">版权</h2>
+    <p>
+      本网站展示的矢量图形均为网络搜集、整理，仅供学习参考，不保证其权威性、准确性。其版权均严格归属于各自对应公司机构。严禁未经授权的复制、修改、传播或商业使用。本网站无法对用户使用LOGO后的具体行为及其法律后果承担责任。
+    </p>
+  </section>
 
-    <div class="space-y-8">
-      {#each changelogEntries as entry}
-        <div>
-          <h3 class="text-lg font-semibold text-neutral-900 dark:text-white mb-3">
-            {entry.date}
-          </h3>
-          <div class="pl-4">
-            <h4 class="text-base font-medium text-neutral-800 dark:text-neutral-200 mb-2">
-              {#if entry.type === 'add'}✨ 增加图标
-              {:else if entry.type === 'fix'}🐞 修复
-              {:else if entry.type === 'announce'}📢 公告
-              {:else}➖ 删除{/if}
-            </h4>
-            <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              {entry.description}
-              {#if entry.contributor}
-                <strong class="text-neutral-800 dark:text-neutral-200 ml-1">
-                  {entry.contributor}
-                </strong>
-              {/if}
-            </p>
-          </div>
+  <section class="space-y-2">
+    <h2 class="text-2xl font-medium text-neutral-900 dark:text-white">感谢以下朋友和开源项目</h2>
+    <p>感谢 <strong class="font-semibold text-neutral-900 dark:text-white">@猫柚 @小柒</strong> 教我如何部署项目</p>
+    <p>本站基于开源项目 <a class="text-[#06B30C] underline underline-offset-4" href="https://github.com/pheralb/svgl" target="_blank" rel="noopener noreferrer">svgl</a> 开发制作</p>
+    <p><a class="text-[#06B30C] underline underline-offset-4" href="https://www.figma.com/community/file/916515339708288305" target="_blank" rel="noopener noreferrer">中国大学矢量校徽合集</a> @普鲁文</p>
+    <p><a class="text-[#06B30C] underline underline-offset-4" href="https://www.figma.com/community/file/1133299341246601360" target="_blank" rel="noopener noreferrer">预警信号ICON</a> @岩鸣杨子</p>
+  </section>
+</article>
+
+<section class="mx-auto max-w-3xl px-4 pb-16">
+  <h2 class="mb-8 text-2xl font-bold text-neutral-900 dark:text-white" id="更新日志">更新日志</h2>
+  <div class="space-y-8">
+    {#each changelogEntries as entry}
+      <div>
+        <h3 class="mb-3 text-lg font-semibold text-neutral-900 dark:text-white">{entry.date}</h3>
+        <div class="pl-4">
+          <h4 class="mb-2 text-base font-medium text-neutral-800 dark:text-neutral-200">{typeLabels[entry.type]}</h4>
+          <p class="leading-relaxed text-neutral-700 dark:text-neutral-300">
+            {entry.description}
+            {#if entry.contributor}
+              <strong class="ml-1 text-neutral-800 dark:text-neutral-200">{entry.contributor}</strong>
+            {/if}
+          </p>
         </div>
-      {/each}
-    </div>
-  </section>
+      </div>
+    {/each}
+  </div>
+</section>
 
-  <!-- Footer -->
-  <Footer />
+<Footer />

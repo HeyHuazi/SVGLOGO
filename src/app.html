@@ -3,68 +3,90 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="@Huazi" />
   <meta name="description" content="免费下载矢量LOGO素材，专注收录国内矢量LOGO" />
-  <meta name="keywords" content="矢量Logo素材下载, Logo素材免费, SVG格式Logo素材，国内矢量LOGO，企业LOGO，矢量图标，SVG，LOGO下载，AI，AILogo，AILogo素材，AILogo下载，AILogo图标，AILogo矢量图标，AILogo矢量素材，AILogo矢量图标下载，AILogo矢量素材下载"/>
+  <meta name="keywords" content="矢量Logo素材下载, Logo素材免费, SVG格式Logo素材，国内矢量LOGO，企业LOGO，矢量图标，SVG，LOGO下载，AI，AILogo，AILogo素材，AILogo下载，AILogo图标，AILogo矢量图标，AILogo矢量素材，AILogo矢量图标下载，AILogo矢量素材下载" />
   <meta name="msvalidate.01" content="A95592A640FDAA6838A243B73D86A54B" />
   <meta name="google-site-verification" content="HrfuhYS0GZ7ztlJarcMbwy6Pa7GEw4kGTcL7AKP61Uw" />
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/images/logo.svg" />
-
-  <!-- Preconnect: 提前建立外部域名连接 -->
-  <link rel="preconnect" href="https://www.clarity.ms" />
-  <link rel="preconnect" href="https://tally.so" />
-  <link rel="preconnect" href="https://vibecafe.ai" />
-  <link rel="preconnect" href="https://huazispace.s3.bitiful.net" />
-
-  <!-- Font preload: 首屏字体提前加载 -->
-  <link rel="preload" href="%sveltekit.assets%/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-  
-  <!-- Theme Color -->
   <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
 
-  <!-- OG -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SVGLOGO" />
   <meta property="og:description" content="免费下载矢量LOGO素材，专注收录国内矢量LOGO" />
   <meta property="og:url" content="https://svglogo.top/" />
   <meta property="og:image" content="https://huazispace.s3.bitiful.net/SVGLOGO/svglogo.png" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SVGLOGO" />
   <meta name="twitter:description" content="免费下载矢量LOGO素材，专注收录国内矢量LOGO" />
   <meta name="twitter:creator" content="@HeyHuazi" />
   <meta name="twitter:image" content="https://huazispace.s3.bitiful.net/SVGLOGO/svglogo.png" />
 
-  <!-- Analytics -->
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "non5oxt2pr");
+  <!-- 首帧同步主题，避免深色模式闪烁 -->
+  <script>
+    (function () {
+      var s = localStorage.getItem('mode-watcher-mode');
+      var d = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', d);
+    })();
   </script>
-  <!-- VibeCafé Telemetry: 作品数据统计 -->
-  <script
-    defer
-    src="https://vibecafe.ai/telemetry/v1.js"
-    data-vc-product-id="cmr29genb00000ajftf88cty2"
-    data-vc-auth-key="vc_web_P5-fWOW1mb1Rfoffv__R3mu8DRM_hESerEjdNOu3WlI"
-  ></script>
-  <!-- Tally Popup Script -->
-  <script async src="https://tally.so/widgets/embed.js"></script>
-  <!-- Title -->
   <title>收录国内矢量 LOGO - SVGLOGO</title>
   %sveltekit.head%
 </head>
 
 <body data-sveltekit-preload-data="hover"
-  class="min-h-[100dvh] bg-white font-sans text-mini dark:bg-dark dark:text-white antialiased selection:bg-neutral-200 scroll-smooth [text-rendering:optimizeLegibility;] dark:selection:bg-neutral-700">
+  class="min-h-[100dvh] bg-white font-sans text-mini dark:bg-dark dark:text-white antialiased selection:bg-neutral-200 scroll-smooth dark:selection:bg-neutral-700">
   <div>%sveltekit.body%</div>
+
+  <!-- 统计脚本延迟到首屏空闲执行；Tally 表单仅在点击按钮时按需加载 -->
+  <script>
+    (function () {
+      var loadAnalytics = function () {
+        var c = document.createElement('script');
+        c.async = true;
+        c.src = 'https://www.clarity.ms/tag/non5oxt2pr';
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        document.head.appendChild(c);
+
+        var v = document.createElement('script');
+        v.defer = true;
+        v.src = 'https://vibecafe.ai/telemetry/v1.js';
+        v.dataset.vcProductId = 'cmr29genb00000ajftf88cty2';
+        v.dataset.vcAuthKey = 'vc_web_P5-fWOW1mb1Rfoffv__R3mu8DRM_hESerEjdNOu3WlI';
+        document.head.appendChild(v);
+      };
+      window.addEventListener('load', function () {
+        if (window.requestIdleCallback) requestIdleCallback(loadAnalytics, { timeout: 2500 });
+        else setTimeout(loadAnalytics, 800);
+      }, { once: true });
+
+      var tallyLoading = null;
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest && e.target.closest('[data-tally-open]');
+        if (!btn || window.Tally) return;
+        e.preventDefault();
+        tallyLoading = tallyLoading || new Promise(function (resolve) {
+          var s = document.createElement('script');
+          s.src = 'https://tally.so/widgets/embed.js';
+          s.onload = resolve;
+          document.head.appendChild(s);
+        });
+        tallyLoading.then(function () {
+          if (window.Tally) {
+            window.Tally.openPopup(btn.dataset.tallyOpen, {
+              alignLeft: btn.dataset.tallyAlignLeft === '1',
+              hideTitle: btn.dataset.tallyHideTitle === '1',
+              overlay: btn.dataset.tallyOverlay === '1'
+            });
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
