@@ -3,30 +3,40 @@ items:
   - title: 阿维塔
     file: avatr.svg
     url: https://www.avatr.com/
+    id: avatr
   - title: 比亚迪
     file: byd.svg
     url: https://www.byd.com/cn
+    id: byd
   - title: 长安汽车
     file: chanan.svg
     url: https://www.changan.com.cn/
+    id: chanan
   - title: 奇瑞汽车
     file: chery.svg
     url: https://www.chery.cn/
+    id: chery
   - title: 上汽集团
     file: saicMotor.svg
     url: https://www.saicmotor.com/chinese/
+    id: saicmotor
   - title: 小鹏
     file: xpeng.svg
     url: https://www.xiaopeng.com/
+    id: xpeng
   - title: 极氪
     file: zeekr.svg
     url: https://www.zeekrlife.com/
+    id: zeekr
   - title: 萤火虫
     file: Firefly.svg
     url: https://www.firefly.com.cn/
+    id: firefly
   - title: 蔚来
     file: Nio.svg
     url: https://www.nio.cn/
+    id: nio
   - title: 极狐
     file: arcfox.svg
     url: https://www.arcfox.com.cn/
+    id: arcfox

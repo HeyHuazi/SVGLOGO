@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 src/data/changelog.json 的结构化版本与历史日志
- * [OUTPUT]: 对外提供 ReleaseEntry、LegacyChangelogEntry、releaseData、legacyChangelogData、changelogEntries（releases 归一化为 legacy 形状后与 legacy 合并，按日期倒序）与兼容 changelogData
+ * [OUTPUT]: 对外提供 ReleaseEntry、LegacyChangelogEntry 与 changelogEntries（releases 归一化为 legacy 形状后与 legacy 合并，按日期倒序）
  * [POS]: data 的更新日志门面，被 about 页面与版本批次展示消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -33,13 +33,8 @@ export interface LegacyChangelogEntry {
   contributor?: string;
 }
 
-export const releaseData = data.releases as ReleaseEntry[];
-export const legacyChangelogData = data.legacy as LegacyChangelogEntry[];
-export const changelogData = legacyChangelogData;
-
-export function getLatestChangelog(count = 5): LegacyChangelogEntry[] {
-  return legacyChangelogData.slice(0, count);
-}
+const releaseData = data.releases as ReleaseEntry[];
+const legacyChangelogData = data.legacy as LegacyChangelogEntry[];
 
 function titles(items: ReleaseChangeItem[]) {
   return items.map((item) => item.title);

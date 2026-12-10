@@ -23,12 +23,6 @@ export interface BrandResources<T> {
   wordmark?: AssetVariant<T>;
 }
 
-export function isThemedVariant<T>(
-  variant: AssetVariant<T>,
-): variant is Extract<AssetVariant<T>, { kind: "themed" }> {
-  return variant.kind === "themed";
-}
-
 export function parseStoredVariant(
   value: StoredAssetFile,
   context = "主题资源",

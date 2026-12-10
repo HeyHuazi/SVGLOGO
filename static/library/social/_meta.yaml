@@ -3,96 +3,127 @@ items:
   - title: 微信
     file: weiXin.svg
     url: https://weixin.qq.com/
+    id: weixin
   - title: QQ
     file: QQ.svg
     url: https://im.qq.com/
+    id: qq
   - title: 快手
     file: kuaiShou.svg
     url: https://www.kuaishou.com/
     wordmark: kuaiShou_wordmark.svg
+    id: kuaishou
   - title: 公众号
     file: gongZhongHao.svg
     url: https://mp.weixin.qq.com/?token=&lang=zh_CN
+    id: gongzhonghao
   - title: 抖音
     file: douYin.svg
     url: https://douyin.com/
+    id: douyin
   - title: TikTok
     file: Tiktok.svg
     url: https://www.TikTok.cn/
+    id: tiktok
   - title: 小宇宙
     file: xiaoYuZhou.svg
     url: https://xiaoyuzhoufm.com/
+    id: xiaoyuzhou
   - title: 脉脉
     file: maiMai.svg
     url: https://maimai.cn/
+    id: maimai
   - title: 播客
     file: applePodcast.svg
     url: https://podcasts.apple.com/cn/browse
+    id: applepodcast
   - title: 小报童
     file: xiaoBot.svg
     url: https://xiaobot.net/p/DesignStroll
     wordmark: xiaobot_wordmark.svg
+    id: xiaobot
   - title: 斗鱼
     file: douYu.svg
     url: https://douyu.com/
+    id: douyu
   - title: 小红书
     file: xiaoHongShu.svg
     url: https://xiaohongshu.com/
     wordmark: xiaoHongShu_wordmark.svg
+    id: xiaohongshu
   - title: Dribbble
     file: dribbble.svg
     url: https://dribbble.com/
+    id: dribbble
   - title: 懂球帝
     file: dongqiudi.svg
     url: https://dongqiudi.com/
+    id: dongqiudi
   - title: Keep
     file: keep.svg
     url: https://keep.com/
+    id: keep
   - title: 竹白
     file: zhuBai.svg
     url: https://zhubai.com/
+    id: zhubai
   - title: 视频号
     file: shiPingHao.svg
     url: https://channels.weixin.qq.com/
+    id: shipinghao
   - title: Lofter
     file: lofter.svg
     url: https://lofter.com/
+    id: lofter
   - title: 虎扑
     file: huPu.svg
     url: https://hupu.com/
+    id: hupu
   - title: 今日头条
     file: jinRiTouTiao.svg
     url: https://toutiao.com/
+    id: jinritoutiao
   - title: 蜻蜓 FM
     file: qingTingFM.svg
     url: https://qingting.fm/
+    id: qingtingfm
   - title: 虎牙
     file: huYa.svg
     url: https://huya.com/
+    id: huya
   - title: 哔哩哔哩
     file: bilibili.svg
     url: https://bilibili.com/
+    id: bilibili
   - title: 豆瓣
     file: douBan.svg
     url: https://douban.com/
+    id: douban
   - title: 喜马拉雅
     file: xiMaLaYa.svg
     url: https://ximalaya.com/
+    id: ximalaya
   - title: 钉钉
     file: dingDing.svg
     url: https://dingtalk.com/
+    id: dingding
   - title: 知识星球
     file: zhiShiXingQiu.svg
     url: https://zsxq.com/
+    id: zhishixingqiu
   - title: 微博
     file: weiBo.svg
     url: https://weibo.com/
+    id: weibo
   - title: 飞书
     file: feiShu.svg
     url: https://feishu.cn/
+    id: feishu
   - title: 西瓜视频
     file: xiGuaShiPing.svg
     url: https://ixigua.com/
+    id: xiguashiping
   - title: 企业微信
     file: qiyeweixin.svg
     url: https://work.weixin.qq.com/
+    id: qiyeweixin

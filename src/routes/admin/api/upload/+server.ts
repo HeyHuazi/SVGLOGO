@@ -11,142 +11,63 @@ import { json } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { assertAdminRequest } from "../../lib/guard";
 
-interface SingleResourceMeta {
-  kind: "single";
-  filename: string;
-}
-
-interface ThemedResourceMeta {
-  kind: "themed";
-  lightFilename: string;
-  darkFilename: string;
-}
-
-type ResourceMeta = SingleResourceMeta | ThemedResourceMeta;
-
-interface DraftMeta {
-  id: string;
-  operation: "add" | "update";
-  target?: { category: string; primary: StoredAssetFile };
-  title: string;
-  primary: ResourceMeta;
-  wordmark?: ResourceMeta;
-  category: string;
-  url?: string;
-  contributor?: string;
-}
-
-function parseDrafts(form: FormData): DraftMeta[] {
-  const raw = form.get("drafts");
-  if (typeof raw !== "string") throw new Error("缺少上传草稿");
-  const drafts = JSON.parse(raw);
-  if (!Array.isArray(drafts) || !drafts.length)
-    throw new Error("请选择至少一个品牌资产");
-  return drafts;
-}
+type ResourceMeta = { kind: "single"; filename: string } | { kind: "themed"; lightFilename: string; darkFilename: string };
+interface DraftMeta { id: string; operation: "add" | "update"; target?: { id?: string; category: string; primary: StoredAssetFile }; title: string; primary: ResourceMeta; wordmark?: ResourceMeta; category: string; url?: string; contributor?: string }
 
 function requireSvg(files: Map<string, File>, key: string, label: string) {
   const file = files.get(key);
   if (!file) throw new Error(`${label}: 缺少 SVG 文件`);
-  if (file.size > SVG_SIZE_LIMIT_BYTES)
-    throw new Error(`${file.name}: SVG 文件超过 200KB`);
+  if (file.size > SVG_SIZE_LIMIT_BYTES) throw new Error(`${file.name}: SVG 文件超过 200KB`);
   return file;
 }
 
-async function parseResource(
-  files: Map<string, File>,
-  draftId: string,
-  role: "primary" | "wordmark",
-  meta: ResourceMeta,
-  label: string,
-): Promise<AssetVariant<{ svg: string; filename: string }>> {
-  if (!meta || (meta.kind !== "single" && meta.kind !== "themed")) {
-    throw new Error(`${label}: 资源类型无效`);
-  }
+async function parseResource(files: Map<string, File>, id: string, role: "primary" | "wordmark", meta: ResourceMeta, label: string): Promise<AssetVariant<{ svg: string; filename: string }>> {
+  if (!meta || (meta.kind !== "single" && meta.kind !== "themed")) throw new Error(`${label}: 资源类型无效`);
   if (meta.kind === "single") {
-    const file = requireSvg(files, `${role}:single:${draftId}`, label);
-    return {
-      kind: "single",
-      file: {
-        svg: await file.text(),
-        filename: String(meta.filename ?? "").trim(),
-      },
-    };
+    const file = requireSvg(files, `${role}:single:${id}`, label);
+    return { kind: "single", file: { svg: await file.text(), filename: String(meta.filename ?? "").trim() } };
   }
-  const light = requireSvg(
-    files,
-    `${role}:light:${draftId}`,
-    `${label}（亮色界面）`,
-  );
-  const dark = requireSvg(
-    files,
-    `${role}:dark:${draftId}`,
-    `${label}（暗色界面）`,
-  );
+  const [light, dark] = [requireSvg(files, `${role}:light:${id}`, `${label}（亮色界面）`), requireSvg(files, `${role}:dark:${id}`, `${label}（暗色界面）`)];
   return {
     kind: "themed",
-    light: {
-      svg: await light.text(),
-      filename: String(meta.lightFilename ?? "").trim(),
-    },
-    dark: {
-      svg: await dark.text(),
-      filename: String(meta.darkFilename ?? "").trim(),
-    },
+    light: { svg: await light.text(), filename: String(meta.lightFilename ?? "").trim() },
+    dark: { svg: await dark.text(), filename: String(meta.darkFilename ?? "").trim() },
   };
 }
 
 export const POST: RequestHandler = async ({ request }) => {
   assertAdminRequest(request, true);
-
   try {
     const form = await request.formData();
-    const drafts = parseDrafts(form);
+    const raw = form.get("drafts");
+    if (typeof raw !== "string") throw new Error("缺少上传草稿");
+    const drafts = JSON.parse(raw) as DraftMeta[];
+    if (!Array.isArray(drafts) || !drafts.length) throw new Error("请选择至少一个品牌资产");
+
     const files = new Map<string, File>();
-    for (const [key, value] of form.entries())
-      if (value instanceof File) files.set(key, value);
+    for (const [k, v] of form.entries()) if (v instanceof File) files.set(k, v);
 
     const inputs = await Promise.all(
-      drafts.map(async (draft) => {
-        if (draft.operation !== "add" && draft.operation !== "update")
-          throw new Error("操作类型无效");
-        if (draft.operation === "update" && !draft.target)
-          throw new Error("更新草稿缺少既有品牌目标");
-        const title = String(draft.title ?? "").trim();
-        const primary = await parseResource(
-          files,
-          draft.id,
-          "primary",
-          draft.primary,
-          title || "草稿主 Logo",
-        );
-        const wordmark = draft.wordmark
-          ? await parseResource(
-              files,
-              draft.id,
-              "wordmark",
-              draft.wordmark,
-              `${title || "草稿"} Wordmark`,
-            )
-          : undefined;
+      drafts.map(async (d) => {
+        if (d.operation !== "add" && d.operation !== "update") throw new Error("操作类型无效");
+        if (d.operation === "update" && !d.target) throw new Error("更新草稿缺少既有品牌目标");
+        const title = String(d.title ?? "").trim();
         return {
-          operation: draft.operation,
-          ...(draft.target ? { target: draft.target } : {}),
-          primary,
-          ...(wordmark ? { wordmark } : {}),
+          operation: d.operation,
+          ...(d.target ? { target: d.target } : {}),
+          primary: await parseResource(files, d.id, "primary", d.primary, title || "草稿主 Logo"),
+          ...(d.wordmark ? { wordmark: await parseResource(files, d.id, "wordmark", d.wordmark, `${title || "草稿"} Wordmark`) } : {}),
           title,
-          category: String(draft.category ?? "").trim(),
-          url: String(draft.url ?? "").trim(),
-          contributor: String(draft.contributor ?? "").trim(),
+          category: String(d.category ?? "").trim(),
+          url: String(d.url ?? "").trim(),
+          contributor: String(d.contributor ?? "").trim(),
         };
       }),
     );
 
     const { ingestSvgAssets } = await import("../../lib/library");
-    const result = await ingestSvgAssets(inputs);
-    return json({ ok: true, ...result });
+    return json({ ok: true, ...(await ingestSvgAssets(inputs)) });
   } catch (cause) {
-    const message = cause instanceof Error ? cause.message : "上传失败";
-    return json({ ok: false, error: message }, { status: 400 });
+    return json({ ok: false, error: cause instanceof Error ? cause.message : "上传失败" }, { status: 400 });
   }
 };

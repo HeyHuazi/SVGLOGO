@@ -5,77 +5,24 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import {
-  listStoredAssetFiles,
-  listVariantValues,
-  parseStoredVariant,
-  type AssetVariant,
-} from "@/types/assets";
+import { listStoredAssetFiles, listVariantValues, mapVariant, parseStoredVariant, type AssetVariant } from "@/types/assets";
 import type { Draft, ExistingAsset, SvgResource } from "../types";
-import {
-  cleanTitle,
-  findExistingAssetByPrimaryFilename,
-  pairSvgFiles,
-  pairingKey,
-  safeFilename,
-  variantFilenames,
-} from "./draft-rules";
+import { baseName, cleanTitle, findExistingAssetByPrimaryFilename, normalizedKey, pairSvgFiles, pairingKey, safeFilename, variantFilenames } from "./draft-rules";
 
-interface DraftDefaults {
-  category: string;
-  contributor: string;
+interface DraftDefaults { category: string; contributor: string }
+
+export const resource = (file: File): SvgResource => ({ file, preview: URL.createObjectURL(file), filename: safeFilename(file.name) });
+const resourceVariant = (files: AssetVariant<File>): AssetVariant<SvgResource> => mapVariant(files, resource);
+const firstFile = (v: AssetVariant<File>) => (v.kind === "single" ? v.file : v.light);
+
+function canonicalResourceVariant(files: AssetVariant<File>, names: ReturnType<typeof parseStoredVariant>): AssetVariant<SvgResource> {
+  if (files.kind !== names.kind) throw new Error("更新资源形态与既有品牌不一致");
+  return files.kind === "single" && names.kind === "single"
+    ? { kind: "single", file: { ...resource(files.file), filename: names.file } }
+    : { kind: "themed", light: { ...resource((files as Extract<AssetVariant<File>, { kind: "themed" }>).light), filename: (names as Extract<AssetVariant<string>, { kind: "themed" }>).light }, dark: { ...resource((files as Extract<AssetVariant<File>, { kind: "themed" }>).dark), filename: (names as Extract<AssetVariant<string>, { kind: "themed" }>).dark } };
 }
 
-export function resource(file: File): SvgResource {
-  return {
-    file,
-    preview: URL.createObjectURL(file),
-    filename: safeFilename(file.name),
-  };
-}
-
-function resourceVariant(files: AssetVariant<File>): AssetVariant<SvgResource> {
-  return files.kind === "single"
-    ? { kind: "single", file: resource(files.file) }
-    : {
-        kind: "themed",
-        light: resource(files.light),
-        dark: resource(files.dark),
-      };
-}
-
-function canonicalResourceVariant(
-  files: AssetVariant<File>,
-  filenames: ReturnType<typeof parseStoredVariant>,
-): AssetVariant<SvgResource> {
-  if (files.kind !== filenames.kind) {
-    throw new Error("更新资源形态与既有品牌不一致");
-  }
-  return files.kind === "single" && filenames.kind === "single"
-    ? {
-        kind: "single",
-        file: { ...resource(files.file), filename: filenames.file },
-      }
-    : files.kind === "themed" && filenames.kind === "themed"
-      ? {
-          kind: "themed",
-          light: { ...resource(files.light), filename: filenames.light },
-          dark: { ...resource(files.dark), filename: filenames.dark },
-        }
-      : (() => {
-          throw new Error("更新资源形态与既有品牌不一致");
-        })();
-}
-
-function firstFile(variant: AssetVariant<File>) {
-  return variant.kind === "single" ? variant.file : variant.light;
-}
-
-export function createDraft(
-  primaryFiles: AssetVariant<File>,
-  defaults: DraftDefaults,
-  wordmarkFiles?: AssetVariant<File>,
-): Draft {
+export function createDraft(primaryFiles: AssetVariant<File>, defaults: DraftDefaults, wordmarkFiles?: AssetVariant<File>): Draft {
   return {
     id: crypto.randomUUID(),
     primary: resourceVariant(primaryFiles),
@@ -88,28 +35,14 @@ export function createDraft(
   };
 }
 
-export function createUpdateDraft(
-  primaryFiles: AssetVariant<File>,
-  asset: ExistingAsset,
-  wordmarkFiles?: AssetVariant<File>,
-): Draft {
+export function createUpdateDraft(primaryFiles: AssetVariant<File>, asset: ExistingAsset, wordmarkFiles?: AssetVariant<File>): Draft {
   return {
     id: crypto.randomUUID(),
-    primary: canonicalResourceVariant(
-      primaryFiles,
-      parseStoredVariant(asset.file, `${asset.title} 主 Logo`),
-    ),
+    primary: canonicalResourceVariant(primaryFiles, parseStoredVariant(asset.file, `${asset.title} 主 Logo`)),
     ...(wordmarkFiles
-      ? {
-          wordmark: asset.wordmark
-            ? canonicalResourceVariant(
-                wordmarkFiles,
-                parseStoredVariant(asset.wordmark, `${asset.title} Wordmark`),
-              )
-            : resourceVariant(wordmarkFiles),
-        }
+      ? { wordmark: asset.wordmark ? canonicalResourceVariant(wordmarkFiles, parseStoredVariant(asset.wordmark, `${asset.title} Wordmark`)) : resourceVariant(wordmarkFiles) }
       : {}),
-    target: { category: asset.category, primary: asset.file },
+    target: { ...(asset.id ? { id: asset.id } : {}), category: asset.category, primary: asset.file },
     operation: "update",
     title: asset.title,
     category: asset.category,
@@ -118,214 +51,85 @@ export function createUpdateDraft(
   };
 }
 
-function releaseVariant(variant: AssetVariant<SvgResource> | undefined) {
-  if (!variant) return;
-  listVariantValues(variant).forEach((item) =>
-    URL.revokeObjectURL(item.preview),
-  );
-}
+const releaseVariant = (v: AssetVariant<SvgResource> | undefined) => v && listVariantValues(v).forEach((i) => URL.revokeObjectURL(i.preview));
+const namesOf = (v: AssetVariant<SvgResource>) => mapVariant(v, (r) => r.filename);
 
-function replacePrimary(
-  draft: Draft,
-  files: AssetVariant<File>,
-  wordmarkFiles?: AssetVariant<File>,
-) {
-  const currentFilenames =
-    draft.primary.kind === "single"
-      ? ({ kind: "single", file: draft.primary.file.filename } as const)
-      : ({
-          kind: "themed",
-          light: draft.primary.light.filename,
-          dark: draft.primary.dark.filename,
-        } as const);
+function replacePrimary(draft: Draft, files: AssetVariant<File>, wordmarkFiles?: AssetVariant<File>): Draft {
+  const primaryNames = namesOf(draft.primary);
+  const wmNames = draft.wordmark ? namesOf(draft.wordmark) : undefined;
   releaseVariant(draft.primary);
   if (wordmarkFiles) releaseVariant(draft.wordmark);
-
-  const primary = canonicalResourceVariant(files, currentFilenames);
-  let wordmark = draft.wordmark;
-  if (wordmarkFiles) {
-    const existingWordmark = draft.wordmark
-      ? draft.wordmark.kind === "single"
-        ? ({ kind: "single", file: draft.wordmark.file.filename } as const)
-        : ({
-            kind: "themed",
-            light: draft.wordmark.light.filename,
-            dark: draft.wordmark.dark.filename,
-          } as const)
-      : undefined;
-    wordmark = existingWordmark
-      ? canonicalResourceVariant(wordmarkFiles, existingWordmark)
-      : resourceVariant(wordmarkFiles);
-  }
+  const primary = canonicalResourceVariant(files, primaryNames);
+  const wordmark = wordmarkFiles ? (wmNames ? canonicalResourceVariant(wordmarkFiles, wmNames) : resourceVariant(wordmarkFiles)) : draft.wordmark;
   return { ...draft, primary, ...(wordmark ? { wordmark } : {}) };
 }
 
 function sameTarget(draft: Draft, asset: ExistingAsset) {
   if (draft.operation !== "update" || !draft.target) return false;
-  const left = listStoredAssetFiles(draft.target.primary).map((item) =>
-    item.normalize("NFKC").toLocaleLowerCase(),
-  );
-  const right = listStoredAssetFiles(asset.file).map((item) =>
-    item.normalize("NFKC").toLocaleLowerCase(),
-  );
-  return (
-    draft.target.category === asset.category &&
-    left.length === right.length &&
-    left.every((filename) => right.includes(filename))
-  );
+  if (draft.target.id) return Boolean(asset.id) && normalizedKey(draft.target.id) === normalizedKey(asset.id!);
+  const l = listStoredAssetFiles(draft.target.primary).map(normalizedKey);
+  const r = listStoredAssetFiles(asset.file).map(normalizedKey);
+  return draft.target.category === asset.category && l.length === r.length && l.every((f) => r.includes(f));
 }
 
-export function upsertUpdateDraft(
-  drafts: Draft[],
-  primaryFiles: AssetVariant<File>,
-  asset: ExistingAsset,
-  wordmarkFiles?: AssetVariant<File>,
-) {
-  const target = drafts.find((draft) => sameTarget(draft, asset));
-  if (!target) {
-    return [...drafts, createUpdateDraft(primaryFiles, asset, wordmarkFiles)];
-  }
-  return drafts.map((draft) =>
-    draft.id === target.id
-      ? replacePrimary(draft, primaryFiles, wordmarkFiles)
-      : draft,
-  );
+export function upsertUpdateDraft(drafts: Draft[], primaryFiles: AssetVariant<File>, asset: ExistingAsset, wordmarkFiles?: AssetVariant<File>) {
+  const target = drafts.find((d) => sameTarget(d, asset));
+  return target
+    ? drafts.map((d) => (d.id === target.id ? replacePrimary(d, primaryFiles, wordmarkFiles) : d))
+    : [...drafts, createUpdateDraft(primaryFiles, asset, wordmarkFiles)];
 }
 
-function addPrimaryPair(
-  drafts: Draft[],
-  primary: AssetVariant<File>,
-  defaults: DraftDefaults,
-  existingAssets: ExistingAsset[],
-  wordmark?: AssetVariant<File>,
-) {
-  if (primary.kind === "single") {
-    const filename = safeFilename(primary.file.name);
-    const existing = findExistingAssetByPrimaryFilename(
-      existingAssets,
-      filename,
-    );
-    if (existing) {
-      return upsertUpdateDraft(drafts, primary, existing, wordmark);
-    }
-  }
-  return [...drafts, createDraft(primary, defaults, wordmark)];
-}
+const samePairingKey = (draft: Draft, key: string) => variantFilenames(draft.primary).some((f) => pairingKey(f) === key);
 
-function samePairingKey(draft: Draft, key: string) {
-  return variantFilenames(draft.primary).some(
-    (filename) => pairingKey(filename) === key,
-  );
-}
-
-export function addFilesToDrafts(
-  drafts: Draft[],
-  fileList: FileList | File[],
-  defaults: DraftDefaults,
-  existingAssets: ExistingAsset[] = [],
-) {
-  const pairs = pairSvgFiles(fileList);
+export function addFilesToDrafts(drafts: Draft[], fileList: FileList | File[], defaults: DraftDefaults, existingAssets: ExistingAsset[] = []) {
   let next = [...drafts];
-
-  for (const pair of pairs) {
+  for (const pair of pairSvgFiles(fileList)) {
+    const match = next.find((d) => samePairingKey(d, pair.key) && !d.wordmark);
     if (pair.primary) {
-      const matchingDraft = next.find(
-        (draft) => samePairingKey(draft, pair.key) && !draft.wordmark,
-      );
-      if (matchingDraft && pair.wordmark) {
-        next = next.map((draft) =>
-          draft.id === matchingDraft.id
-            ? matchingDraft.operation === "update"
-              ? replacePrimary(draft, pair.primary!, pair.wordmark)
-              : { ...draft, wordmark: resourceVariant(pair.wordmark!) }
-            : draft,
+      if (match && pair.wordmark) {
+        next = next.map((d) =>
+          d.id !== match.id ? d : match.operation === "update" ? replacePrimary(d, pair.primary!, pair.wordmark) : { ...d, wordmark: resourceVariant(pair.wordmark!) },
         );
       } else {
-        next = addPrimaryPair(
-          next,
-          pair.primary,
-          defaults,
-          existingAssets,
-          pair.wordmark,
-        );
+        const existing = pair.primary.kind === "single" ? findExistingAssetByPrimaryFilename(existingAssets, safeFilename(pair.primary.file.name)) : undefined;
+        next = existing ? upsertUpdateDraft(next, pair.primary, existing, pair.wordmark) : [...next, createDraft(pair.primary, defaults, pair.wordmark)];
       }
-      continue;
-    }
-
-    if (!pair.wordmark) continue;
-    const matchingDraft = next.find(
-      (draft) => samePairingKey(draft, pair.key) && !draft.wordmark,
-    );
-    if (matchingDraft) {
-      next = next.map((draft) =>
-        draft.id === matchingDraft.id
-          ? { ...draft, wordmark: resourceVariant(pair.wordmark!) }
-          : draft,
-      );
-    } else {
-      next.push(createDraft(pair.wordmark, defaults));
+    } else if (pair.wordmark) {
+      next = match
+        ? next.map((d) => (d.id === match.id ? { ...d, wordmark: resourceVariant(pair.wordmark!) } : d))
+        : [...next, createDraft(pair.wordmark, defaults)];
     }
   }
-
   return next;
 }
 
-export function releaseDraftPreviews(draft: Draft) {
-  releaseVariant(draft.primary);
-  releaseVariant(draft.wordmark);
-}
+export const releaseDraftPreviews = (draft: Draft) => { releaseVariant(draft.primary); releaseVariant(draft.wordmark); };
+export const replacePrimaryVariant = (drafts: Draft[], id: string, files: AssetVariant<File>) => drafts.map((d) => (d.id === id ? replacePrimary(d, files) : d));
+export const replaceWordmark = (drafts: Draft[], id: string, files: AssetVariant<File>) => drafts.map((d) => (d.id === id ? (releaseVariant(d.wordmark), { ...d, wordmark: resourceVariant(files) }) : d));
+export const removeWordmarkFromDraft = (drafts: Draft[], id: string) => drafts.map((d) => (d.id === id ? (releaseVariant(d.wordmark), { ...d, wordmark: undefined }) : d));
+export const convertDraftToUpdate = (drafts: Draft[], id: string, asset: ExistingAsset) =>
+  drafts.map((d) => (d.id === id ? { ...d, operation: "update" as const, category: asset.category, target: { ...(asset.id ? { id: asset.id } : {}), category: asset.category, primary: asset.file } } : d));
 
-export function replacePrimaryVariant(
-  drafts: Draft[],
-  id: string,
-  files: AssetVariant<File>,
-) {
-  return drafts.map((draft) => {
-    if (draft.id !== id) return draft;
-    return replacePrimary(draft, files);
+const refixFilenames = (v: AssetVariant<SvgResource>, base: string, role: "primary" | "wordmark") =>
+  mapVariant(v, (item) => {
+    const theme = item.filename.match(/_(light|dark)\.svg$/i)?.[1];
+    return { ...item, filename: `${base}${role === "wordmark" ? "_wordmark" : ""}${theme ? `_${theme}` : ""}.svg` };
   });
-}
 
-export function replaceWordmark(
-  drafts: Draft[],
-  id: string,
-  files: AssetVariant<File>,
-) {
-  return drafts.map((draft) => {
-    if (draft.id !== id) return draft;
-    releaseVariant(draft.wordmark);
-    return { ...draft, wordmark: resourceVariant(files) };
-  });
-}
-
-export function removeWordmarkFromDraft(drafts: Draft[], id: string) {
-  return drafts.map((draft) => {
-    if (draft.id !== id) return draft;
-    releaseVariant(draft.wordmark);
-    return { ...draft, wordmark: undefined };
+export function swapPrimaryWordmark(drafts: Draft[], id: string) {
+  return drafts.map((d) => {
+    if (d.id !== id || !d.wordmark) return d;
+    const base = baseName(d.wordmark.kind === "single" ? d.wordmark.file.filename : d.wordmark.light.filename);
+    return { ...d, primary: refixFilenames(d.wordmark, base, "primary"), wordmark: refixFilenames(d.primary, base, "wordmark") };
   });
 }
 
 export function removeDraftFromList(drafts: Draft[], id: string) {
-  const target = drafts.find((draft) => draft.id === id);
+  const target = drafts.find((d) => d.id === id);
   if (target) releaseDraftPreviews(target);
-  return drafts.filter((draft) => draft.id !== id);
+  return drafts.filter((d) => d.id !== id);
 }
 
-export function clearDraftList(drafts: Draft[]) {
-  drafts.forEach(releaseDraftPreviews);
-  return [] as Draft[];
-}
-
-export function applyDefaultsToDrafts(
-  drafts: Draft[],
-  defaults: DraftDefaults,
-) {
-  return drafts.map((draft) => ({
-    ...draft,
-    category: defaults.category,
-    ...(defaults.contributor.trim()
-      ? { contributor: defaults.contributor.trim() }
-      : {}),
-  }));
-}
+export const clearDraftList = (drafts: Draft[]) => { drafts.forEach(releaseDraftPreviews); return [] as Draft[]; };
+export const applyDefaultsToDrafts = (drafts: Draft[], defaults: DraftDefaults) =>
+  drafts.map((d) => ({ ...d, category: defaults.category, ...(defaults.contributor.trim() ? { contributor: defaults.contributor.trim() } : {}) }));

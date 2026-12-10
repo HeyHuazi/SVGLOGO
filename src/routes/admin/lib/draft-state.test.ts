@@ -10,7 +10,10 @@ import type { AssetVariant } from "@/types/assets";
 import type { ExistingAsset } from "../types";
 import {
   addFilesToDrafts,
+  convertDraftToUpdate,
+  createDraft,
   createUpdateDraft,
+  swapPrimaryWordmark,
   upsertUpdateDraft,
 } from "./draft-state";
 
@@ -144,5 +147,71 @@ describe("admin draft state", () => {
     expect(() =>
       createUpdateDraft(themed("Brand_light.svg", "Brand_dark.svg"), existing),
     ).toThrow("更新资源形态与既有品牌不一致");
+  });
+
+  it("converts a title-conflicted add draft into an explicit update", () => {
+    const [base] = [createDraft(single("Renamed.svg"), defaults)];
+    const conflicted = [{ ...base, title: "示例品牌" }];
+    const [converted] = convertDraftToUpdate(
+      conflicted,
+      conflicted[0].id,
+      existing,
+    );
+    expect(converted).toMatchObject({
+      operation: "update",
+      category: "company",
+      target: { category: "company", primary: "Brand.svg" },
+      title: "示例品牌",
+    });
+    expect(converted.target?.id).toBeUndefined();
+  });
+
+  it("converts with the stable brand id when the asset has one", () => {
+    const branded = { ...existing, id: "demo-brand" };
+    const drafts = [createDraft(single("Renamed.svg"), defaults)];
+    const [converted] = convertDraftToUpdate(drafts, drafts[0].id, branded);
+    expect(converted.operation).toBe("update");
+    expect(converted.target?.id).toBe("demo-brand");
+    expect(converted.category).toBe("company");
+  });
+
+  it("swaps slots and refixes filenames around the new primary base", () => {
+    const drafts = [
+      createDraft(single("Alpha.svg"), defaults, single("Beta_wordmark.svg")),
+    ];
+    const [swapped] = swapPrimaryWordmark(drafts, drafts[0].id);
+    expect(swapped.primary).toMatchObject({
+      kind: "single",
+      file: { filename: "Beta.svg" },
+    });
+    expect(swapped.wordmark).toMatchObject({
+      kind: "single",
+      file: { filename: "Beta_wordmark.svg" },
+    });
+  });
+
+  it("swaps themed slots with per-theme canonical filenames", () => {
+    const drafts = [
+      createDraft(
+        themed("Gamma_light.svg", "Gamma_dark.svg"),
+        defaults,
+        single("Delta_wordmark.svg"),
+      ),
+    ];
+    const [swapped] = swapPrimaryWordmark(drafts, drafts[0].id);
+    expect(swapped.primary).toMatchObject({
+      kind: "single",
+      file: { filename: "Delta.svg" },
+    });
+    expect(swapped.wordmark).toMatchObject({
+      kind: "themed",
+      light: { filename: "Delta_wordmark_light.svg" },
+      dark: { filename: "Delta_wordmark_dark.svg" },
+    });
+  });
+
+  it("leaves drafts without wordmark untouched on swap", () => {
+    const drafts = [createDraft(single("Solo.svg"), defaults)];
+    expect(swapPrimaryWordmark(drafts, drafts[0].id)[0]).toBe(drafts[0]);
   });
 });

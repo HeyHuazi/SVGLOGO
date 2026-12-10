@@ -28,9 +28,6 @@ export type CategoryName = CategoryConfig['dataName'];
 export const getCategoryByFolder = (folder: string) =>
   categoriesConfig.find((category) => category.folder === folder);
 
-export const getCategoryByDataName = (dataName: string) =>
-  categoriesConfig.find((category) => category.dataName === dataName);
-
 export const isCategoryFolder = (folder: string): folder is CategoryFolder =>
   getCategoryByFolder(folder) !== undefined;
 

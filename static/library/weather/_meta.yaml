@@ -2,438 +2,656 @@ order: 2
 items:
   - title: 霾_橙
     file: haze_orange.svg
+    id: haze_orange
   - title: 霾_红
     file: haze_red.svg
+    id: haze_red
   - title: 霾_蓝
     file: haze_blue.svg
+    id: haze_blue
   - title: 霾_黄
     file: haze_yellow.svg
+    id: haze_yellow
   - title: 严寒_橙
     file: severeCold_orange.svg
+    id: severecold_orange
   - title: 严寒_红
     file: severeCold_red.svg
+    id: severecold_red
   - title: 严寒_蓝
     file: severeCold_blue.svg
+    id: severecold_blue
   - title: 严寒_黄
     file: severeCold_yellow.svg
+    id: severecold_yellow
   - title: 低温_橙
     file: coldSpell_orange.svg
     url: 低温_橙
+    id: coldspell_orange
   - title: 低温_红
     file: coldSpell_red.svg
+    id: coldspell_red
   - title: 低温_蓝
     file: coldSpell_blue.svg
+    id: coldspell_blue
   - title: 低温_黄
     file: coldSpell_yellow.svg
+    id: coldspell_yellow
   - title: 其他_橙
     file: other_orange.svg
+    id: other_orange
   - title: 其他_红
     file: other_red.svg
+    id: other_red
   - title: 其他_蓝
     file: other_blue.svg
+    id: other_blue
   - title: 其他_黄
     file: other_yellow.svg
+    id: other_yellow
   - title: 内涝_橙
     file: waterLogging_orange.svg
+    id: waterlogging_orange
   - title: 内涝_红
     file: waterLogging_red.svg
+    id: waterlogging_red
   - title: 内涝_蓝
     file: waterLogging_blue.svg
+    id: waterlogging_blue
   - title: 内涝_黄
     file: waterLogging_yellow.svg
+    id: waterlogging_yellow
   - title: 冰冻_橙
     file: frozen_orange.svg
+    id: frozen_orange
   - title: 冰冻_红
     file: frozen_red.svg
+    id: frozen_red
   - title: 冰冻_蓝
     file: frozen_blue.svg
+    id: frozen_blue
   - title: 冰冻_黄
     file: frozen_yellow.svg
+    id: frozen_yellow
   - title: 冰雹_橙
     file: thunderStorm_orange.svg
+    id: thunderstorm_orange
   - title: 冰雹_红
     file: thunderStorm_red.svg
+    id: thunderstorm_red
   - title: 冰雹_蓝
     file: thunderStorm_blue.svg
+    id: thunderstorm_blue
   - title: 冰雹_黄
     file: thunderStorm_yellow.svg
+    id: thunderstorm_yellow
   - title: 台风_橙
     file: typhoon_orange.svg
+    id: typhoon_orange
   - title: 台风_红
     file: typhoon_red.svg
+    id: typhoon_red
   - title: 台风_蓝
     file: typhoon_blue.svg
+    id: typhoon_blue
   - title: 台风_黄
     file: typhoon_yellow.svg
+    id: typhoon_yellow
   - title: 大雪_橙
     file: heavySnow_orange.svg
+    id: heavysnow_orange
   - title: 大雪_红
     file: heavySnow_red.svg
+    id: heavysnow_red
   - title: 大雪_蓝
     file: heavySnow_blue.svg
+    id: heavysnow_blue
   - title: 大雪_黄
     file: heavySnow_yellow.svg
+    id: heavysnow_yellow
   - title: 大雾_橙
     file: heavyFog_orange.svg
+    id: heavyfog_orange
   - title: 大雾_红
     file: heavyFog_red.svg
+    id: heavyfog_red
   - title: 大雾_蓝
     file: heavyFog_blue.svg
+    id: heavyfog_blue
   - title: 大雾_黄
     file: heavyFog_yellow.svg
+    id: heavyfog_yellow
   - title: 大风_橙
     file: gale_orange.svg
+    id: gale_orange
   - title: 大风_红
     file: gale_red.svg
+    id: gale_red
   - title: 大风_蓝
     file: gale_blue.svg
+    id: gale_blue
   - title: 大风_黄
     file: gale_yellow.svg
+    id: gale_yellow
   - title: 寒冷_橙
     file: cold_orange.svg
+    id: cold_orange
   - title: 寒冷_红
     file: cold_red.svg
+    id: cold_red
   - title: 寒冷_蓝
     file: cold_blue.svg
+    id: cold_blue
   - title: 寒冷_黄
     file: cold_yellow.svg
+    id: cold_yellow
   - title: 寒潮_橙
     file: coldWave_orange.svg
+    id: coldwave_orange
   - title: 寒潮_红
     file: coldWave_red.svg
+    id: coldwave_red
   - title: 寒潮_蓝
     file: coldWave_blue.svg
+    id: coldwave_blue
   - title: 寒潮_黄
     file: coldWave_yellow.svg
+    id: coldwave_yellow
   - title: 干旱_橙
     file: drought_orange.svg
+    id: drought_orange
   - title: 干旱_红
     file: drought_red.svg
+    id: drought_red
   - title: 干旱_蓝
     file: drought_blue.svg
+    id: drought_blue
   - title: 干旱_黄
     file: drought_yellow.svg
+    id: drought_yellow
   - title: 暴雨_橙
     file: rainStrom_orange.svg
+    id: rainstrom_orange
   - title: 暴雨_红
     file: rainStrom_red.svg
+    id: rainstrom_red
   - title: 暴雨_蓝
     file: rainStrom_blue.svg
+    id: rainstrom_blue
   - title: 暴雨_黄
     file: rainStrom_yellow.svg
+    id: rainstrom_yellow
   - title: 暴雪_橙
     file: snowStrom_orange.svg
+    id: snowstrom_orange
   - title: 暴雪_红
     file: snowStrom_red.svg
+    id: snowstrom_red
   - title: 暴雪_蓝
     file: snowStrom_blue.svg
+    id: snowstrom_blue
   - title: 暴雪_黄
     file: snowStrom_yellow.svg
+    id: snowstrom_yellow
   - title: 沙尘_橙
     file: dust_orange.svg
+    id: dust_orange
   - title: 沙尘_红
     file: dust_red.svg
+    id: dust_red
   - title: 沙尘_蓝
     file: dust_blue.svg
+    id: dust_blue
   - title: 沙尘_黄
     file: dust_yellow.svg
+    id: dust_yellow
   - title: 海浪_橙
     file: seaWave_orange.svg
+    id: seawave_orange
   - title: 海浪_红
     file: seaWave_red.svg
+    id: seawave_red
   - title: 海浪_蓝
     file: seaWave_blue.svg
+    id: seawave_blue
   - title: 海浪_黄
     file: seaWave_yellow.svg
+    id: seawave_yellow
   - title: 灰霾_橙
     file: haze_orange.svg
+    id: haze_orange-2
   - title: 灰霾_红
     file: haze_red.svg
+    id: haze_red-2
   - title: 灰霾_蓝
     file: haze_blue.svg
+    id: haze_blue-2
   - title: 灰霾_黄
     file: haze_yellow.svg
+    id: haze_yellow-2
   - title: 臭氧_橙
     file: ozone_orange.svg
+    id: ozone_orange
   - title: 臭氧_红
     file: ozone_red.svg
+    id: ozone_red
   - title: 臭氧_蓝
     file: ozone_blue.svg
+    id: ozone_blue
   - title: 臭氧_黄
     file: ozone_yellow.svg
+    id: ozone_yellow
   - title: 降温_橙
     file: cooling_orange.svg
+    id: cooling_orange
   - title: 降温_红
     file: cooling_red.svg
+    id: cooling_red
   - title: 降温_蓝
     file: cooling_blue.svg
+    id: cooling_blue
   - title: 降温_黄
     file: cooling_yellow.svg
+    id: cooling_yellow
   - title: 雪灾_橙
     file: snowStorm_orange.svg
+    id: snowstorm_orange
   - title: 雪灾_红
     file: snowStorm_red.svg
+    id: snowstorm_red
   - title: 雪灾_蓝
     file: snowStorm_blue.svg
+    id: snowstorm_blue
   - title: 雪灾_黄
     file: snowStorm_yellow.svg
+    id: snowstorm_yellow
   - title: 雷暴_橙
     file: thunderStorm_orange.svg
+    id: thunderstorm_orange-2
   - title: 雷暴_红
     file: thunderStorm_red.svg
+    id: thunderstorm_red-2
   - title: 雷暴_蓝
     file: thunderStorm_blue.svg
+    id: thunderstorm_blue-2
   - title: 雷暴_黄
     file: thunderStorm_yellow.svg
+    id: thunderstorm_yellow-2
   - title: 雷电_橙
     file: lightning_orange.svg
+    id: lightning_orange
   - title: 雷电_红
     file: lightning_red.svg
+    id: lightning_red
   - title: 雷电_蓝
     file: lightning_blue.svg
+    id: lightning_blue
   - title: 雷电_黄
     file: lightning_yellow.svg
+    id: lightning_yellow
   - title: 霜冻_橙
     file: frost_orange.svg
+    id: frost_orange
   - title: 霜冻_红
     file: frost_red.svg
+    id: frost_red
   - title: 霜冻_蓝
     file: frost_blue.svg
+    id: frost_blue
   - title: 霜冻_黄
     file: frost_yellow.svg
+    id: frost_yellow
   - title: 高温_橙
     file: heatWave_orange.svg
+    id: heatwave_orange
   - title: 高温_红
     file: heatWave_red.svg
+    id: heatwave_red
   - title: 高温_蓝
     file: heatWave_blue.svg
+    id: heatwave_blue
   - title: 高温_黄
     file: heatWave_yellow.svg
+    id: heatwave_yellow
   - title: 干热风_橙
     file: dhWind_orange.svg
+    id: dhwind_orange
   - title: 干热风_红
     file: dhWind_red.svg
+    id: dhwind_red
   - title: 干热风_蓝
     file: dhWind_blue.svg
+    id: dhwind_blue
   - title: 干热风_黄
     file: dhWind_yellow.svg
+    id: dhwind_yellow
   - title: 强对流_橙
     file: strongConvection_orange.svg
+    id: strongconvection_orange
   - title: 强对流_红
     file: strongConvection_red.svg
+    id: strongconvection_red
   - title: 强对流_蓝
     file: strongConvection_blue.svg
+    id: strongconvection_blue
   - title: 强对流_黄
     file: strongConvection_yellow.svg
+    id: strongconvection_yellow
   - title: 强降温_橙
     file: strongCooling_orange.svg
+    id: strongcooling_orange
   - title: 强降温_红
     file: strongCooling_red.svg
+    id: strongcooling_red
   - title: 强降温_蓝
     file: strongCooling_blue.svg
+    id: strongcooling_blue
   - title: 强降温_黄
     file: strongCooling_yellow.svg
+    id: strongcooling_yellow
   - title: 强降雨_橙
     file: heavyRainfall_orange.svg
+    id: heavyrainfall_orange
   - title: 强降雨_红
     file: heavyRainfall_red.svg
+    id: heavyrainfall_red
   - title: 强降雨_蓝
     file: heavyRainfall_blue.svg
+    id: heavyrainfall_blue
   - title: 强降雨_黄
     file: heavyRainfall_yellow.svg
+    id: heavyrainfall_yellow
   - title: 沙尘暴_橙
     file: sandStrom_orange.svg
+    id: sandstrom_orange
   - title: 沙尘暴_红
     file: sandStrom_red.svg
+    id: sandstrom_red
   - title: 沙尘暴_蓝
     file: sandStrom_blue.svg
+    id: sandstrom_blue
   - title: 沙尘暴_黄
     file: sandStrom_yellow.svg
+    id: sandstrom_yellow
   - title: 浓浮尘_橙
     file: denseDust_orange.svg
+    id: densedust_orange
   - title: 浓浮尘_红
     file: denseDust_red.svg
+    id: densedust_red
   - title: 浓浮尘_蓝
     file: denseDust_blue.svg
+    id: densedust_blue
   - title: 浓浮尘_黄
     file: denseDust_yellow.svg
+    id: densedust_yellow
   - title: 风暴潮_橙
     file: strormSurge_orange.svg
+    id: strormsurge_orange
   - title: 风暴潮_红
     file: strormSurge_red.svg
+    id: strormsurge_red
   - title: 风暴潮_蓝
     file: strormSurge_blue.svg
+    id: strormsurge_blue
   - title: 风暴潮_黄
     file: strormSurge_yellow.svg
+    id: strormsurge_yellow
   - title: 龙卷风_橙
     file: tornado_orange.svg
+    id: tornado_orange
   - title: 龙卷风_红
     file: tornado_red.svg
+    id: tornado_red
   - title: 龙卷风_蓝
     file: tornado_blue.svg
+    id: tornado_blue
   - title: 龙卷风_黄
     file: tornado_yellow.svg
+    id: tornado_yellow
   - title: 地质灾害_橙
     file: geologicalHazad_orange.svg
+    id: geologicalhazad_orange
   - title: 地质灾害_红
     file: geologicalHazad_red.svg
+    id: geologicalhazad_red
   - title: 地质灾害_蓝
     file: geologicalHazad_blue.svg
+    id: geologicalhazad_blue
   - title: 地质灾害_黄
     file: geologicalHazad_yellow.svg
+    id: geologicalhazad_yellow
   - title: 山洪灾害_橙
     file: mountainTorrents_orange.svg
+    id: mountaintorrents_orange-2
   - title: 山洪灾害_红
     file: mountainTorrents_red.svg
+    id: mountaintorrents_red-2
   - title: 山洪灾害_蓝
     file: mountainTorrents_blue.svg
+    id: mountaintorrents_blue-2
   - title: 山洪灾害_黄
     file: mountainTorrents_yellow.svg
+    id: mountaintorrents_yellow-2
   - title: 持续低温_橙
     file: coldSpell_orange.svg
+    id: coldspell_orange-3
   - title: 持续低温_红
     file: coldSpell_red.svg
+    id: coldspell_red-3
   - title: 持续低温_蓝
     file: coldSpell_blue.svg
+    id: coldspell_blue-3
   - title: 持续低温_黄
     file: coldSpell_yellow.svg
+    id: coldspell_yellow-3
   - title: 森林火险_橙
     file: wildFire_orange.svg
+    id: wildfire_orange-3
   - title: 低温冻害_橙
     file: coldInjury_orange.svg
+    id: coldinjury_orange
   - title: 低温冻害_红
     file: coldInjury_red.svg
+    id: coldinjury_red
   - title: 低温冻害_蓝
     file: coldInjury_blue.svg
+    id: coldinjury_blue
   - title: 低温冻害_黄
     file: coldInjury_yellow.svg
+    id: coldinjury_yellow
   - title: 山洪灾害_橙
     file: mountainTorrents_orange.svg
+    id: mountaintorrents_orange-2
   - title: 山洪灾害_红
     file: mountainTorrents_red.svg
+    id: mountaintorrents_red-2
   - title: 山洪灾害_蓝
     file: mountainTorrents_blue.svg
+    id: mountaintorrents_blue-2
   - title: 山洪灾害_黄
     file: mountainTorrents_yellow.svg
+    id: mountaintorrents_yellow-2
   - title: 持续低温_橙
     file: coldSpell_orange.svg
+    id: coldspell_orange-3
   - title: 持续低温_红
     file: coldSpell_red.svg
+    id: coldspell_red-3
   - title: 持续低温_蓝
     file: coldSpell_blue.svg
+    id: coldspell_blue-3
   - title: 持续低温_黄
     file: coldSpell_yellow.svg
+    id: coldspell_yellow-3
   - title: 森林火险_橙
     file: wildFire_orange.svg
+    id: wildfire_orange-3
   - title: 森林火险_橙
     file: wildFire_orange.svg
+    id: wildfire_orange-3
   - title: 森林火险_红
     file: wildFire_red.svg
+    id: wildfire_red
   - title: 森林火险_蓝
     file: wildFire_blue.svg
+    id: wildfire_blue
   - title: 森林火险_黄
     file: wildFire_yellow.svg
+    id: wildfire_yellow
   - title: 海上台风_橙
     file: seaTyphoon_orange.svg
+    id: seatyphoon_orange
   - title: 海上台风_红
     file: seaTyphoon_red.svg
+    id: seatyphoon_red
   - title: 海上台风_蓝
     file: seaTyphoon_blue.svg
+    id: seatyphoon_blue
   - title: 海上台风_黄
     file: seaTyphoon_yellow.svg
+    id: seatyphoon_yellow
   - title: 海上大雾_橙
     file: seaFog_orange.svg
+    id: seafog_orange
   - title: 海上大雾_红
     file: seaFog_red.svg
+    id: seafog_red
   - title: 海上大雾_蓝
     file: seaFog_blue.svg
+    id: seafog_blue
   - title: 海上大雾_黄
     file: seaFog_yellow.svg
+    id: seafog_yellow
   - title: 海上大风_橙
     file: seaGale_orange.svg
+    id: seagale_orange
   - title: 海上大风_红
     file: seaGale_red.svg
+    id: seagale_red
   - title: 海上大风_蓝
     file: seaGale_blue.svg
+    id: seagale_blue
   - title: 海上大风_黄
     file: seaGale_yellow.svg
+    id: seagale_yellow
   - title: 海上雷电_橙
     file: seaLightning_orange.svg
+    id: sealightning_orange
   - title: 海上雷电_红
     file: seaLightning_red.svg
+    id: sealightning_red
   - title: 海上雷电_蓝
     file: seaLightning_blue.svg
+    id: sealightning_blue
   - title: 海上雷电_黄
     file: seaLightning_yellow.svg
+    id: sealightning_yellow
   - title: 电线积冰_橙
     file: wireIcing_orange.svg
+    id: wireicing_orange
   - title: 电线积冰_红
     file: wireIcing_red.svg
+    id: wireicing_red
   - title: 电线积冰_蓝
     file: wireIcing_blue.svg
+    id: wireicing_blue
   - title: 电线积冰_黄
     file: wireIcing_yellow.svg
+    id: wireicing_yellow
   - title: 道路冰雪_橙
     file: roadIceSnow_orange.svg
+    id: roadicesnow_orange
   - title: 道路冰雪_红
     file: roadIceSnow_red.svg
+    id: roadicesnow_red
   - title: 道路冰雪_蓝
     file: roadIceSnow_blue.svg
+    id: roadicesnow_blue
   - title: 道路冰雪_黄
     file: roadIceSnow_yellow.svg
+    id: roadicesnow_yellow
   - title: 道路结冰_橙
     file: roadIcing_orange.svg
+    id: roadicing_orange
   - title: 道路结冰_红
     file: roadIcing_red.svg
+    id: roadicing_red
   - title: 道路结冰_蓝
     file: roadIcing_blue.svg
+    id: roadicing_blue
   - title: 道路结冰_黄
     file: roadIcing_yellow.svg
+    id: roadicing_yellow
   - title: 雷暴大风_橙
     file: thunderGust_orange.svg
+    id: thundergust_orange
   - title: 雷暴大风_红
     file: thunderGust_red.svg
+    id: thundergust_red
   - title: 雷暴大风_蓝
     file: thunderGust_blue.svg
+    id: thundergust_blue
   - title: 雷暴大风_黄
     file: thunderGust_yellow.svg
+    id: thundergust_yellow
   - title: 雷雨大风_橙
     file: lightningGale_orange.svg
+    id: lightninggale_orange
   - title: 雷雨大风_红
     file: lightningGale_red.svg
+    id: lightninggale_red
   - title: 雷雨大风_蓝
     file: lightningGale_blue.svg
+    id: lightninggale_blue
   - title: 雷雨大风_黄
     file: lightningGale_yellow.svg
+    id: lightninggale_yellow
   - title: 空气重污染_橙
     file: heavyPollution_orange.svg
+    id: heavypollution_orange
   - title: 空气重污染_红
     file: heavyPollution_red.svg
+    id: heavypollution_red
   - title: 空气重污染_蓝
     file: heavyPollution_blue.svg
+    id: heavypollution_blue
   - title: 空气重污染_黄
     file: heavyPollution_yellow.svg
+    id: heavypollution_yellow
   - title: 低温雨雪冰冻_橙
     file: coldRainSnow_orange.svg
+    id: coldrainsnow_orange
   - title: 低温雨雪冰冻_红
     file: coldRainSnow_red.svg
+    id: coldrainsnow_red
   - title: 低温雨雪冰冻_蓝
     file: coldRainSnow_blue.svg
+    id: coldrainsnow_blue
   - title: 低温雨雪冰冻_黄
     file: coldRainSnow_yellow.svg
+    id: coldrainsnow_yellow
   - title: 森林草原火险_橙
     file: garsslandFireRisk_orange.svg
+    id: garsslandfirerisk_orange
   - title: 森林草原火险_红
     file: garsslandFireRisk_red.svg
+    id: garsslandfirerisk_red
   - title: 森林草原火险_蓝
     file: garsslandFireRisk_blue.svg
+    id: garsslandfirerisk_blue
   - title: 森林草原火险_黄
     file: garsslandFireRisk_yellow.svg
+    id: garsslandfirerisk_yellow
   - title: 海上雷雨大风_橙
     file: sealightningGale_orange.svg
+    id: sealightninggale_orange
   - title: 海上雷雨大风_红
     file: sealightningGale_red.svg
+    id: sealightninggale_red
   - title: 海上雷雨大风_蓝
     file: sealightningGale_blue.svg
+    id: sealightninggale_blue
   - title: 海上雷雨大风_黄
     file: sealightningGale_yellow.svg
+    id: sealightninggale_yellow

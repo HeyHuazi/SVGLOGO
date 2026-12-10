@@ -177,7 +177,7 @@ describe("admin library brand asset ingest", () => {
         },
         options(),
       ),
-    ).rejects.toThrow("必须沿用现有资源形态和文件名");
+    ).rejects.toThrow("必须沿用现有资源形态");
   });
 
   it("keeps the existing wordmark submitter and addedAt while updating only the primary logo", async () => {
@@ -199,6 +199,7 @@ describe("admin library brand asset ingest", () => {
     await ingestSvgAsset(
       {
         operation: "update",
+        target: { category: "company", primary: "Example.svg" },
         primary: asset(
           "Example.svg",
           '<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"/></svg>',
@@ -240,6 +241,7 @@ describe("admin library brand asset ingest", () => {
     await ingestSvgAsset(
       {
         operation: "update",
+        target: { category: "company", primary: "Example.svg" },
         primary: asset(
           "Example.svg",
           '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/></svg>',
@@ -379,6 +381,7 @@ describe("admin library brand asset ingest", () => {
       ingestSvgAsset(
         {
           operation: "update",
+          target: { category: "company", primary: "Example.svg" },
           primary: asset(
             "Example.svg",
             '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/></svg>',
@@ -493,5 +496,136 @@ describe("admin library brand asset ingest", () => {
     expect(await readFile(categoriesOutput, "utf8")).toBe(
       "original category index",
     );
+  });
+
+  it("assigns a stable brand id derived from the primary filename", async () => {
+    await ingestSvgAsset(
+      {
+        operation: "add",
+        primary: asset("Example.svg"),
+        category: "company",
+        title: "示例品牌",
+      },
+      options(),
+    );
+
+    const item = YAML.parse(
+      await readFile(join(companyDir, "_meta.yaml"), "utf8"),
+    ).items[0];
+    expect(item.id).toBe("example");
+  });
+
+  it("uniquifies brand ids when seeds collide", async () => {
+    await ingestSvgAssets(
+      [
+        {
+          operation: "add",
+          primary: asset("Example.svg"),
+          category: "company",
+          title: "品牌甲",
+        },
+        {
+          operation: "add",
+          primary: {
+            kind: "themed",
+            light: asset("Example_light.svg"),
+            dark: asset("Example_dark.svg", validSvg),
+          },
+          category: "tools",
+          title: "品牌乙",
+        },
+      ],
+      options(),
+    );
+
+    const companyItem = YAML.parse(
+      await readFile(join(companyDir, "_meta.yaml"), "utf8"),
+    ).items[0];
+    const toolsItem = YAML.parse(
+      await readFile(join(toolsDir, "_meta.yaml"), "utf8"),
+    ).items[0];
+    expect(companyItem.id).toBe("example");
+    expect(toolsItem.id).toBe("example-2");
+  });
+
+  it("renames the primary file via an id target and removes the stale file", async () => {
+    await ingestSvgAsset(
+      {
+        operation: "add",
+        primary: asset("Example.svg"),
+        category: "company",
+        title: "示例品牌",
+      },
+      options(),
+    );
+    const brandId = YAML.parse(
+      await readFile(join(companyDir, "_meta.yaml"), "utf8"),
+    ).items[0].id;
+
+    await ingestSvgAsset(
+      {
+        operation: "update",
+        target: { id: brandId, category: "company", primary: "Example.svg" },
+        primary: asset(
+          "Renamed.svg",
+          '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/></svg>',
+        ),
+        category: "company",
+        title: "示例品牌",
+      },
+      options(),
+    );
+
+    const item = YAML.parse(
+      await readFile(join(companyDir, "_meta.yaml"), "utf8"),
+    ).items[0];
+    expect(item.id).toBe(brandId);
+    expect(item.file).toBe("Renamed.svg");
+    expect(await readdir(companyDir)).toEqual(
+      expect.arrayContaining(["Renamed.svg", "_meta.yaml"]),
+    );
+    expect(await readdir(companyDir)).not.toContain("Example.svg");
+  });
+
+  it("rejects cross-category updates even when the brand id matches", async () => {
+    await ingestSvgAsset(
+      {
+        operation: "add",
+        primary: asset("Example.svg"),
+        category: "company",
+        title: "示例品牌",
+      },
+      options(),
+    );
+    const brandId = YAML.parse(
+      await readFile(join(companyDir, "_meta.yaml"), "utf8"),
+    ).items[0].id;
+
+    await expect(
+      ingestSvgAsset(
+        {
+          operation: "update",
+          target: { id: brandId, category: "company", primary: "Example.svg" },
+          primary: asset("Example.svg"),
+          category: "tools",
+          title: "示例品牌",
+        },
+        options(),
+      ),
+    ).rejects.toThrow("不允许跨分类更新品牌");
+  });
+
+  it("rejects updates without an explicit brand target", async () => {
+    await expect(
+      ingestSvgAsset(
+        {
+          operation: "update",
+          primary: asset("Example.svg"),
+          category: "company",
+          title: "孤儿更新",
+        },
+        options(),
+      ),
+    ).rejects.toThrow("更新请求缺少既有品牌目标");
   });
 });

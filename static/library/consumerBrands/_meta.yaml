@@ -4,21 +4,27 @@ items:
     file: sanfu.svg
     url: https://www.sanfu.com/
     wordmark: sanfu_wordmark.svg
+    id: sanfu
   - title: 比格比萨
     file: Bigpizza.svg
     url: https://www.bigpizza.bj.cn/
     wordmark: Bigpizza_wordmark.svg
+    id: bigpizza
   - title: 万达影视
     file: wandaCinema.svg
     url: https://www.wandacinemas.com/
     wordmark: wandaCinema_wordmark.svg
+    id: wandacinema
   - title: 胖东来
     file: dl.svg
     url: null
+    id: dl
   - title: 盒马
     file: hema.svg
     url: https://www.freshippo.com/
+    id: hema
   - title: 艾美特
     file: aimeite.svg
     url: https://www.airmate-china.com/
     addedAt: 2026-08-09
+    id: aimeite

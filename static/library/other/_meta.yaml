@@ -3,61 +3,72 @@ items:
   - title: 联合国
     file: UnitedNations.svg
     url: https://www.un.org/zh
+    id: unitednations
   - title: 联合国发展目标-01-无贫穷
     file: unitedNationsDevelopmentGoals_ZH_1.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_1
   - title: 联合国发展目标-02-零饥饿
     file: unitedNationsDevelopmentGoals_ZH_2.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_2
   - title: 联合国发展目标-03-良好健康与福祉
     file: unitedNationsDevelopmentGoals_ZH_3.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_3
   - title: 联合国发展目标-04-优质教育
     file: unitedNationsDevelopmentGoals_ZH_4.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_4
   - title: 联合国发展目标-05-性别平等
     file: unitedNationsDevelopmentGoals_ZH_5.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_5
   - title: 联合国发展目标-06-清洁饮水和卫生设施
     file: unitedNationsDevelopmentGoals_ZH_6.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_6
   - title: 联合国发展目标-07-经济适用的清洁能源
     file: unitedNationsDevelopmentGoals_ZH_7.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_7
   - title: 联合国发展目标-08-体面工作和经济增长
     file: unitedNationsDevelopmentGoals_ZH_8.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_8
   - title: 联合国发展目标-09-产业、创新和基础设施
     file: unitedNationsDevelopmentGoals_ZH_9.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_9
   - title: 联合国发展目标-10-减少不平等
     file: unitedNationsDevelopmentGoals_ZH_10.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_10
   - title: 联合国发展目标-11-可持续城市和社区
     file: unitedNationsDevelopmentGoals_ZH_11.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_11
   - title: 联合国发展目标-12-负责任消费和生产
     file: unitedNationsDevelopmentGoals_ZH_12.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_12
   - title: 联合国发展目标-13-气候行动
     file: unitedNationsDevelopmentGoals_ZH_13.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_13
   - title: 联合国发展目标-14-水下生物
     file: unitedNationsDevelopmentGoals_ZH_14.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_14
   - title: 联合国发展目标-15-陆地生物
     file: unitedNationsDevelopmentGoals_ZH_15.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_15
   - title: 联合国发展目标-16-和平、正义与强大机构
     file: unitedNationsDevelopmentGoals_ZH_16.svg
     url: https://www.un.org/zh
-
+    id: unitednationsdevelopmentgoals_zh_16
   - title: 联合国发展目标-17-促进目标实现的伙伴关系
     file: unitedNationsDevelopmentGoals_ZH_17.svg
     url: https://www.un.org/zh
+    id: unitednationsdevelopmentgoals_zh_17

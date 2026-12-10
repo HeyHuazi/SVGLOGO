@@ -4,466 +4,583 @@ items:
     file: OpenAI.svg
     url: https://openai.com/
     wordmark: OpenAI_wordmark.svg
+    id: openai-2
   - title: Claude
     file: Claude.svg
     url: https://claude.ai/
     wordmark: Claude_wordmark.svg
+    id: claude
   - title: Anthropic
     file: Anthropic.svg
     url: https://anthropic.com/
     wordmark: Anthropic_wordmark.svg
+    id: anthropic
   - title: Gemini
     file: Gemini.svg
     url: https://deepmind.google/technologies/gemini
     wordmark: Gemini_wordmark.svg
+    id: gemini
   - title: Ollama
     file: Ollama.svg
     url: https://ollama.ai/
     wordmark: Ollama_wordmark.svg
+    id: ollama
   - title: Meta
     file: Meta.svg
     url: https://llama.meta.com/
     wordmark: Meta_wordmark.svg
+    id: meta
   - title: Midjourney
     file: Midjourney.svg
     url: https://midjourney.com/
     wordmark: Midjourney_wordmark.svg
+    id: midjourney
   - title: Mistral
     file: Mistral.svg
     url: https://mistral.ai/
     wordmark: Mistral_wordmark.svg
+    id: mistral
   - title: Stability
     file: Stability.svg
     url: https://deepmind.google/technologies/gemini
     wordmark: Stability_wordmark.svg
+    id: stability
   - title: HuggingFace
     file: HuggingFace.svg
     url: https://huggingface.co/
     wordmark: HuggingFace_wordmark.svg
+    id: huggingface
   - title: DALL·E
     file: DALL·E.svg
     url: https://openai.com/dall-e-3
     wordmark: DALL·E_wordmark.svg
+    id: dall·e
   - title: OpenRouter
     file: OpenRouter.svg
     url: https://openrouter.ai/
     wordmark: OpenRouter_wordmark.svg
+    id: openrouter
   - title: Cohere
     file: Cohere.svg
     url: https://cohere.com/
     wordmark: Cohere_wordmark.svg
+    id: cohere
   - title: Replicate
     file: Replicate.svg
     url: https://replicate.com/
     wordmark: Replicate_wordmark.svg
+    id: replicate
   - title: 智谱
     file: Zhipu.svg
     url: https://zhipuai.cn/
     wordmark: Zhipu_wordmark.svg
+    id: zhipu
   - title: Runway
     file: Runway.svg
     url: https://runwayml.com/
     wordmark: Runway_wordmark.svg
+    id: runway
   - title: Perplexity
     file: Perplexity.svg
     url: https://perplexity.ai/
     wordmark: Perplexity_wordmark.svg
+    id: perplexity
   - title: Gemma
     file: Gemma.svg
     url: https://ai.google.dev/gemma
     wordmark: Gemma_wordmark.svg
+    id: gemma
   - title: ChatGLM (智谱)
     file: ChatGLM.svg
     url: https://github.com/THUDM/ChatGLM-6B
     wordmark: ChatGLM_wordmark.svg
+    id: chatglm
   - title: Flux
     file: Flux.svg
     url: https://blackforestlabs.ai/
     wordmark: Flux_wordmark.svg
+    id: flux
   - title: Grok
     file: Grok.svg
     url: https://grok.x.ai/
     wordmark: Grok_wordmark.svg
+    id: grok
   - title: Suno
     file: Suno.svg
     url: https://app.suno.ai/
     wordmark: Suno_wordmark.svg
+    id: suno
   - title: Groq
     file: Groq.svg
     url: https://wow.groq.com/
     wordmark: Groq_wordmark.svg
+    id: groq
   - title: 通义千问
     file: Qwen.svg
     url: https://huggingface.co/Qwen
     wordmark: Qwen_wordmark.svg
+    id: qwen
   - title: together.ai
     file: TogetherAI.svg
     url: https://together.ai/
     wordmark: TogetherAI_wordmark.svg
+    id: togetherai
   - title: Fireworks
     file: Fireworks.svg
     url: https://fireworks.ai/
     wordmark: Fireworks_wordmark.svg
+    id: fireworks
   - title: 豆包
     file: Doubao.svg
     url: https://team.doubao.com/
     wordmark: Doubao_wordmark.svg
+    id: doubao
   - title: AzureAI
     file: AzureAI.svg
     url: https://ai.azure.com/
     wordmark: AzureAI_wordmark.svg
+    id: azureai
   - title: VertexAI
     file: VertexAI.svg
     url: https://cloud.google.com/generative-ai-studio
     wordmark: VertexAI_wordmark.svg
+    id: vertexai
   - title: BedrockAWS
     file: BedrockAWS.svg
     url: https://aws.amazon.com/bedrock
     wordmark: BedrockAWS_wordmark.svg
+    id: bedrockaws
   - title: Luma
     file: Luma.svg
     url: https://lumalabs.ai/
     wordmark: Luma_wordmark.svg
+    id: luma
   - title: 可灵
     file: Kling.svg
     url: https://klingai.com/
     wordmark: Kling_wordmark.svg
+    id: kling
   - title: AlephAlpha
     file: AlephAlpha.svg
     url: https://aleph-alpha.com/
     wordmark: AlephAlpha_wordmark.svg
+    id: alephalpha
   - title: AionLabs
     file: AionLabs.svg
     url: https://aionlabs.ai/
     wordmark: AionLabs_wordmark.svg
+    id: aionlabs
   - title: Google AI Studio
     file: AIStudio.svg
     url: https://aistudio.google.com/
     wordmark: AIStudio_wordmark.svg
+    id: aistudio
   - title: 紫东太初
     file: AiMass.svg
     url: https://ai-maas.wair.ac.cn/
     wordmark: AiMass_wordmark.svg
+    id: aimass
   - title: AiHubMix
     file: AiHubMix.svg
     url: https://aihubmix.com/
     wordmark: AiHubMix_wordmark.svg
+    id: aihubmix
   - title: 360智脑
     file: Ai360.svg
     url: https://ai.360.com/
     wordmark: Ai360_wordmark.svg
+    id: ai360
   - title: 302AI
     file: 302AI.svg
     url: https://302.ai/
     wordmark: 302AI_wordmark.svg
+    id: 302ai
   - title: Ai21Labs
     file: Ai21Labs.svg
     url: https://huggingface.co/ai21labs
     wordmark: Ai21Labs_wordmark.svg
+    id: ai21labs
   - title: AG-UI
     file: AGUI.svg
     url: https://ag-ui.com/
     wordmark: AGUI_wordmark.svg
+    id: agui
   - title: AdobeFirefly
     file: AdobeFirefly.svg
     url: https://firefly.adobe.com/
     wordmark: AdobeFirefly_wordmark.svg
+    id: adobefirefly
   - title: 百度智能云
     file: BaiduCloud.svg
     url: https://cloud.baidu.com/
     wordmark: BaiduCloud_wordmark.svg
+    id: baiducloud
   - title: 百川
     file: Baichuan.svg
     url: hhttps://baichuan-ai.com/
     wordmark: Baichuan_wordmark.svg
+    id: baichuan
   - title: 智源研究院
     file: BAAI.svg
     url: https://baai.ac.cn/
     wordmark: BAAI_wordmark.svg
+    id: baai
   - title: Microsoft Azure
     file: MicrosoftAzure.svg
     url: https://azure.microsoft.com/
     wordmark: MicrosoftAzure_wordmark.svg
+    id: microsoftazure
   - title: Aya
     file: Aya.svg
     url: https://cohere.com/research/aya
     wordmark: Aya_wordmark.svg
+    id: aya
   - title: Automatic1111
     file: Automatic1111.svg
     url: https://github.com/AUTOMATIC1111/stable-diffusion-webui
     wordmark: Automatic1111_wordmark.svg
+    id: automatic1111
   - title: AssemblyAI
     file: AssemblyAI.svg
     url: https://assemblyai.com/
     wordmark: AssemblyAI_wordmark.svg
+    id: assemblyai
   - title: Anyscale
     file: Anyscale.svg
     url: https://anyscale.com/
     wordmark: Anyscale_wordmark.svg
+    id: anyscale
   - title: OpenAI
     file: OpenAI.svg
     url: https://openai.com/
     wordmark: OpenAI_wordmark.svg
+    id: openai-2
   - title: Baseten
     file: Baseten.svg
     url: https://baseten.co/
     wordmark: Baseten_wordmark.svg
+    id: baseten
   - title: Microsoft Bing
     file: Bing.svg
     url: https://bing.com/
     wordmark: Bing_wordmark.svg
+    id: bing
   - title: BurnCloud
     file: BurnCloud.svg
     url: https://ai.burncloud.com/
     wordmark: BurnCloud_wordmark.svg
+    id: burncloud
   - title: CentML
     file: CentML.svg
     url: https://centml.ai/
     wordmark: CentML_wordmark.svg
+    id: centml
   - title: Cerebras
     file: Cerebras.svg
     url: https://cerebras.ai/
     wordmark: Cerebras_wordmark.svg
+    id: cerebras
   - title: Civitai
     file: Civitai.svg
     url: https://civitai.com/
     wordmark: Civitai_wordmark.svg
+    id: civitai
   - title: Cline
     file: Cline.svg
     url: https://cline.bot/
     wordmark: Cline_wordmark.svg
+    id: cline
   - title: Coze
     file: Coze.svg
     url: https://coze.com/
     wordmark: Coze_wordmark.svg
+    id: coze
   - title: Coqui
     file: Coqui.svg
     url: https://github.com/coqui-ai/TTS
     wordmark: Coqui_wordmark.svg
+    id: coqui
   - title: CopilotKit
     file: CopilotKit.svg
     url: https://copilotkit.ai/
     wordmark: CopilotKit_wordmark.svg
+    id: copilotkit
   - title: ComfyUI
     file: ComfyUI.svg
     url: https://comfy.org/
     wordmark: ComfyUI_wordmark.svg
+    id: comfyui
   - title: Google Colab
     file: Colab.svg
     url: https://colab.research.google.com/
     wordmark: Colab_wordmark.svg
+    id: colab
   - title: CogView
     file: CogView.svg
     url: https://github.com/THUDM/CogView3
     wordmark: CogView_wordmark.svg
+    id: cogview
   - title: CogVideo
     file: CogVideo.svg
     url: https://github.com/THUDM/CogVideo
     wordmark: CogVideo_wordmark.svg
+    id: cogvideo
   - title: CodeGeeX
     file: CodeGeeX.svg
     url: https://codegeex.cn/
     wordmark: CodeGeeX_wordmark.svg
+    id: codegeex
   - title: Cloudflare
     file: Cloudflare.svg
     url: https://cloudflare.com/
     wordmark: Cloudflare_wordmark.svg
+    id: cloudflare
   - title: Clipdrop
     file: Clipdrop.svg
     url: https://clipdrop.co/
     wordmark: Clipdrop_wordmark.svg
+    id: clipdrop
   - title: DreamMachine
     file: DreamMachine.svg
     url: https://lumalabs.ai/dream-machine
     wordmark: DreamMachine_wordmark.svg
+    id: dreammachine
   - title: DocSearch
     file: DocSearch.svg
     url: https://docsearch.algolia.com/
     wordmark: DocSearch_wordmark.svg
+    id: docsearch
   - title: Doc2X
     file: Doc2X.svg
     url: https://doc2x.noedgeai.com/
     wordmark: Doc2X_wordmark.svg
+    id: doc2x
   - title: Dify
     file: Dify.svg
     url: https://dify.ai/
     wordmark: Dify_wordmark.svg
+    id: dify
   - title: DeepMind
     file: DeepMind.svg
     url: https://deepmind.google/
     wordmark: DeepMind_wordmark.svg
+    id: deepmind
   - title: DeepInfra
     file: DeepInfra.svg
     url: https://deepinfra.com/
     wordmark: DeepInfra_wordmark.svg
+    id: deepinfra
   - title: DeepAI
     file: DeepAI.svg
     url: hhttps://deepai.org
     wordmark: DeepAI_wordmark.svg
+    id: deepai
   - title: DBRX
     file: DBRX.svg
     url: https://databricks.com/
     wordmark: DBRX_wordmark.svg
+    id: dbrx
   - title: Cursor
     file: Cursor.svg
     url: https://cursor.com/
     wordmark: Cursor_wordmark.svg
+    id: cursor
   - title: Crusoe
     file: Crusoe.svg
     url: https://crusoe.ai/
     wordmark: Crusoe_wordmark.svg
+    id: crusoe
   - title: CrewAI
     file: CrewAI.svg
     url: https://crewai.com/
     wordmark: CrewAI_wordmark.svg
+    id: crewai
   - title: ElevenLabs
     file: ElevenLabs.svg
     url: https://elevenlabs.io/
     wordmark: ElevenLabs_wordmark.svg
+    id: elevenlabs
   - title: 11x
     file: 11x.svg
     url: https://11x.ai/
     wordmark: 11x_wordmark.svg
+    id: 11x
   - title: Exa
     file: Exa.svg
     url: https://exa.ai/
     wordmark: Exa_wordmark.svg
+    id: exa
   - title: Fal
     file: Fal.svg
     url: https://fal.ai/
     wordmark: Fal_wordmark.svg
+    id: fal
   - title: FastGPT
     file: FastGPT.svg
     url: https://tryfastgpt.ai/
     wordmark: FastGPT_wordmark.svg
+    id: fastgpt
   - title: Featherless.ai
     file: FeatherlessAI.svg
     url: https://featherless.ai/
     wordmark: FeatherlessAI_wordmark.svg
+    id: featherlessai
   - title: FishAudio
     file: FishAudio.svg
     url: https://github.com/fishaudio
     wordmark: FishAudio_wordmark.svg
+    id: fishaudio
   - title: Flora
     file: Flora.svg
     url: https://florafauna.ai/
     wordmark: Flora_wordmark.svg
+    id: flora
   - title: Flowith
     file: Flowith.svg
     url: https://flowith.io/
     wordmark: Flowith_wordmark.svg
+    id: flowith
   - title: Gradio
     file: Gradio.svg
     url: https://gradio.app/
     wordmark: Gradio_wordmark.svg
+    id: gradio
   - title: Goose
     file: Goose.svg
     url: https://block.github.io/goose
     wordmark: Goose_wordmark.svg
+    id: goose
   - title: Glif
     file: Glif.svg
     url: https://glif.app/
     wordmark: Glif_wordmark.svg
+    id: glif
   - title: Glama
     file: Glama.svg
     url: https://glama.ai/
     wordmark: Glama_wordmark.svg
+    id: glama
   - title: Github Copilot
     file: GithubCopilot.svg
     url: https://github.com/features/copilot
     wordmark: GithubCopilot_wordmark.svg
+    id: githubcopilot
   - title: GiteeAI
     file: GiteeAI.svg
     url: https://ai-assets.gitee.com/
     wordmark: GiteeAI_wordmark.svg
+    id: giteeai
   - title: Friendli
     file: Friendli.svg
     url: https://friendli.ai/
     wordmark: Friendli_wordmark.svg
+    id: friendli
   - title: Kimi
     file: Kimi.svg
     url: https://kimi.moonshot.cn/
     wordmark: Kimi_wordmark.svg
+    id: kimi
   - title: Kera
     file: Kera.svg
     url: https://kera.ai/
     wordmark: Kera_wordmark.svg
+    id: kera
   - title: Jina AI
     file: JinaAI.svg
     url: https://jina.ai/
     wordmark: JinaAI_wordmark.svg
+    id: jinaai
   - title: 即梦
     file: Jimeng.svg
     url: https://jimeng.jianying.com/
     wordmark: Jimeng_wordmark.svg
+    id: jimeng
   - title: 书生
     file: InternLM.svg
     url: https://internlm.intern-ai.org.cn/
     wordmark: InternLM_wordmark.svg
+    id: internlm
   - title: Inflection
     file: Inflection.svg
     url: https://inflection.ai/
     wordmark: Inflection_wordmark.svg
+    id: inflection
   - title: 无问芯穹
     file: Infinigence.svg
     url: https://cloud.infini-ai.com/
     wordmark: Infinigence_wordmark.svg
+    id: infinigence
   - title: Infermatic
     file: Infermatic.svg
     url: https://infermatic.ai/
     wordmark: Infermatic_wordmark.svg
+    id: infermatic
   - title: Inference
     file: Inference.svg
     url: https://inference.net/
     wordmark: Inference_wordmark.svg
+    id: inference
   - title: Ideogram
     file: Ideogram.svg
     url: https://ideogram.ai/
     wordmark: Ideogram_wordmark.svg
+    id: ideogram
   - title: 讯飞开放平台
     file: IFlyTekCloud.svg
     url: https://xfyun.cn/
     wordmark: IFlyTekCloud_wordmark.svg
+    id: iflytekcloud
   - title: Hyperbolic
     file: Hyperbolic.svg
     url: https://hyperbolic.xyz/
     wordmark: Hyperbolic_wordmark.svg
+    id: hyperbolic
   - title: 腾讯混元
     file: Hunyuan.svg
     url: https://hunyuan.tencent.com/
     wordmark: Hunyuan_wordmark.svg
+    id: hunyuan
   - title: Higress
     file: Higress.svg
     url: https://higress.cn/
     wordmark: Higress_wordmark.svg
+    id: higress
   - title: Hedra
     file: Hedra.svg
     url: https://hedra.com/
     wordmark: Hedra_wordmark.svg
+    id: hedra
   - title: Haiper
     file: Haiper.svg
     url: https://haiper.ai/
     wordmark: Haiper_wordmark.svg
+    id: haiper
   - title: 海螺
     file: Hailuo.svg
     url: https://hailuoai.video/
     wordmark: Hailuo_wordmark.svg
+    id: hailuo
   - title: Greptile
     file: Greptile.svg
     url: https://greptile.com/
     wordmark: Greptile_wordmark.svg
+    id: greptile
   - title: 蚂蚁百灵
     file: AntLing.svg
     url: https://www.ant-ling.com/zh/
     wordmark: AntLing_wordmark.svg
+    id: antling
   - title: 文心
     file: wenxin.svg
     url: https://chat.baidu.com/
+    id: wenxin
   - title: Qoder
     file: Qoder.svg
     url: https://qoder.com/
     wordmark: Qoder_wordmark.svg
+    id: qoder
   - title: Qianwenai
     file: qianwenai.svg
     url: https://www.qianwenai.com/
     wordmark: qianwenai_wordmark.svg
+    id: qianwenai

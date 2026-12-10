@@ -4,240 +4,316 @@ items:
     file: KamyangTechnology.svg
     url: https://www.kamyang.com/
     wordmark: KamyangTechnology_wordmark.svg
+    id: kamyangtechnology
   - title: 深物业集团
     file: SZPRD.svg
     url: https://www.szwuye.com.cn/
     wordmark: SZPRD_wordmark.svg
+    id: szprd
   - title: 小米
     file: xiaomi.svg
     url: https://www.mi.com/
+    id: xiaomi
   - title: 中国石化
     file: Sinopec.svg
     url: http://www.sinopec.com/
+    id: sinopec
   - title: 五粮液
     file: Wuliangye.svg
     url: https://www.wuliangye.com.cn/
     wordmark: Wuliangye_wordmark.svg
+    id: wuliangye
   - title: 浪潮
     file: inspur.svg
     url: https://www.inspur.com/
+    id: inspur
   - title: 字节跳动
     file: bytedance.svg
     url: https://www.bytedance.com/
     wordmark: bytedance_wordmark.svg
+    id: bytedance
   - title: 腾讯
     file: Tencent.svg
     url: https://www.tencent.com.cn/
+    id: tencent
   - title: 中国移动
     file: chinaMobile.svg
     url: https://www.chinamobileltd.com/
     wordmark: chinaMobile_wordmark.svg
+    id: chinamobile
   - title: 中国人寿
     file: chinaLife.svg
     url: https://www.chinalife.com.cn/
     wordmark: chinaLife_wordmark.svg
+    id: chinalife
   - title: 国家电网
     file: stateGrid.svg
     url: http://www.sgcc.com.cn:8000/
     wordmark: stateGrid_wordmark.svg
+    id: stategrid
   - title: 奈雪的茶
     file: NaiXueDeCha.svg
     url: https://www.naixue.com/
+    id: naixuedecha
   - title: 中国电信
     file: chinatelecom.svg
     url: http://www.chinatelecom.com.cn/
+    id: chinatelecom
   - title: 中国联通
     file: chinaunicom.svg
     url: https://www.chinaunicom.com.cn/
+    id: chinaunicom
   - title: 增长超人
     file: zengzhangchaoren.svg
     url: https://www.growthman.cn/
     wordmark: zengzhangchaoren_wordmark.svg
+    id: zengzhangchaoren
   - title: 凡科互动
     file: fankehudong.svg
     url: https://hd.fkw.com/
     wordmark: fankehudong_wordmark.svg
+    id: fankehudong
   - title: 华为
     file: huawei.svg
     url: https://www.huawei.com/cn/
     wordmark: huawei_wordmark.svg
+    id: huawei
   - title: 蚂蚁集团
     file: AntGroup.svg
     url: https://www.antgroup.com/
     wordmark: AntGroup_wordmark.svg
+    id: antgroup
   - title: 蚂蚁公益基金会
     file: AntFoundation.svg
     url: https://www.antfoundation.org.cn/
     wordmark: AntFoundation_wordmark.svg
+    id: antfoundation
   - title: 京东科技
     file: JDT.svg
     url: https://www.jdt.com.cn/
     wordmark: JDT_wordmark.svg
+    id: jdt
   - title: 亚太财险
     file: API.svg
     url: https://www.apiins.com/
     wordmark: API_wordmark.svg
+    id: api
   - title: 昱宁
     file: yndm.svg
+    id: yndm
   - title: 花再
     file: huazai.svg
     url: http://www.huazai.store/
+    id: huazai
   - title: 爱旭股份
     file: AixuShare.svg
     url: https://aikosolar.com/cn/
+    id: aixushare
   - title: 北方华创
     file: BeifangHuachuang.svg
     url: https://www.naura.com/
+    id: beifanghuachuang
   - title: 汤臣倍健
     file: Byhealth.svg
     url: https://www.by-health.com
+    id: byhealth
   - title: 中国南方电网
     file: CSG.svg
     url: https://www.csg.cn
+    id: csg
   - title: 晨鸣集团
     file: ChenmingGroup.svg
     url: http://www.chenmingpaper.com/
+    id: chenminggroup
   - title: 招商港口
     file: ChinaMerchantsPort.svg
     url: https://www.cmport.com.hk/Default.aspx
+    id: chinamerchantsport
   - title: 中国中铁股份有限公司
     file: ChinaRailway.svg
     url: https://www.crecg.com
+    id: chinarailway
   - title: 正泰安能
     file: ChintAneng.svg
     url: https://www.chint.com
+    id: chintaneng
   - title: 正泰集团
     file: ChintGroup.svg
     url: https://www.chint.com
+    id: chintgroup
   - title: 正泰新能
     file: ChintNewEnergy.svg
     url: https://www.chint.com
+    id: chintnewenergy
   - title: 大疆
     file: DJI.svg
     url: https://www.dji.com
+    id: dji
   - title: 富士康
     file: Foxconn.svg
     url: https://www.foxconn.com/zh-cn
+    id: foxconn
   - title: 金风科技
     file: GoldwindTechnology.svg
     url: https://www.goldwind.com
+    id: goldwindtechnology
   - title: 海尔
     file: Haier.svg
     url: https://www.haier.com
+    id: haier
   - title: 海尔智家
     file: HaierSmartHome.svg
     url: https://smart-home.haier.com/cn
+    id: haiersmarthome
   - title: 海亮集团
     file: HailiangGroup.svg
     url: https://www.hailiang.com
+    id: hailianggroup
   - title: 杭实集团
     file: HangshiGroup.svg
     url: https://www.hangshigroup.com
+    id: hangshigroup
   - title: 海康威视
     file: Hikvision.svg
     url: https://www.hikvision.com
+    id: hikvision
   - title: 华东医药
     file: HuadongMedicine.svg
     url: https://www.eastchinapharm.com
+    id: huadongmedicine
   - title: 华南勘测
     file: HuananSurvey.svg
     url: https://www.cccc-survey.com/
+    id: huanansurvey
   - title: 华润电力
     file: HuarunPower.svg
     url: https://www.crpower.com.hk/
+    id: huarunpower
   - title: 杰牌传动
     file: JiepaiTransmission.svg
     url: https://jie.com.cn/
+    id: jiepaitransmission
   - title: 京博控股集团
     file: JingboGroup.svg
     url: https://www.chambroad.com/
+    id: jingbogroup
   - title: 技研新阳集团
     file: JiyanXinyang.svg
     url: https://www.giyantech.com
+    id: jiyanxinyang
   - title: 中国巨石股份
     file: JushiShare.svg
     url: https://www.jushi.com
+    id: jushishare
   - title: 科远智慧
     file: KeyuanSmart.svg
     url: https://www.sciyon.cn/
+    id: keyuansmart
   - title: 金蝶
     file: Kingdee.svg
     url: https://www.kingdee.com
+    id: kingdee
   - title: 柳工
     file: Liugong.svg
     url: https://www.liugong.com
+    id: liugong
   - title: 迈为股份
     file: MaxwellShare.svg
     url: https://www.maxwell.com
+    id: maxwellshare
   - title: 美的
     file: Midea.svg
     url: https://www.midea.com
+    id: midea
   - title: 东莞铭普光磁股份有限公司
     file: MingpuGuangci.svg
     url: https://www.mentech.cn/
+    id: mingpuguangci
   - title: 玖龙纸业
     file: NineDragonsPaper.svg
     url: https://www.ndpaper.com/tc/global/home.php
+    id: ninedragonspaper
   - title: 欧姆龙
     file: Omron.svg
     url: https://www.omron.com.cn/
+    id: omron
   - title: 平安健康
     file: PinganHealth.svg
+    id: pinganhealth
   - title: 乾程集团
     file: QianchengGroup.svg
     url: https://www.qiancheng.com
+    id: qianchenggroup
   - title: 容百科技
     file: RonbayTechnology.svg
+    id: ronbaytechnology
   - title: 赛意
     file: Saiyi.svg
     url: https://www.chinasie.com/
+    id: saiyi
   - title: 阳光电源
     file: SunshinePower.svg
     url: https://cn.sungrowpower.com/
+    id: sunshinepower
   - title: 泰尔茂
     file: Terumo.svg
     url: https://www.terumo.com.cn/
+    id: terumo
   - title: 天合光能
     file: TrinaSolar.svg
     url: https://www.trinasolar.com
+    id: trinasolar
   - title: 潍柴集团
     file: Weichai.svg
     url: https://www.weichai.com
+    id: weichai
   - title: 韦尔半导体有限公司
     file: WillSemiconductor.svg
     url: https://www.willsemi.com
+    id: willsemiconductor
   - title: 物产中大
     file: WuchanZhongda.svg
     url: https://www.zjmi.com
+    id: wuchanzhongda
   - title: 新安化工
     file: XinanChemical.svg
     url: https://www.wynca.com/
+    id: xinanchemical
   - title: 炎黄盈动
     file: YanhuangYingdong.svg
     url: https://www.actionsoft.com.cn/
+    id: yanhuangyingdong
   - title: 洋马
     file: Yanmar.svg
     url: https://www.yanmar.com/
+    id: yanmar
   - title: 云南白药
     file: YunnanBaiyao.svg
     url: https://www.yunnanbaiyao.com.cn/
+    id: yunnanbaiyao
   - title: 振德医疗
     file: ZhendeMedical.svg
     url: https://www.zhende.com
+    id: zhendemedical
   - title: 正浩创新EcoFlow
     file: ZhenghaoEcoFlow.svg
     url: https://www.ecoflow.com
+    id: zhenghaoecoflow
   - title: 万达
     file: wanda.svg
     url: https://www.wanda.cn/
+    id: wanda
   - title: Insta360
     file: insta360.svg
     url: https://www.insta360.com/cn/
+    id: insta360
   - title: 华友钴业
     file: Huayoucobalt.svg
     addedAt: 2026-07-10
+    id: huayoucobalt
   - title: 中国科学技术协会
     file: cast.svg
     wordmark: cast_wordmark.svg
     url: https://www.cast.org.cn/
     addedAt: 2026-08-16
+    id: cast
