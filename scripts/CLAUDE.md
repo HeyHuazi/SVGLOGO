@@ -1,15 +1,15 @@
-# scripts/
-> L2 | 父级: ../CLAUDE.md
-
-成员清单
-check-generated.ts: TypeScript 生成漂移门禁，调用共享编译器在内存中比较当前索引，保证 CI 绝对只读
-check-size.ts: TypeScript 尺寸门禁，递归检查 static/library 中超过 200KB 的 SVG，prebuild 调用
-fix-viewbox.ts: TypeScript 资产修复器，为缺少 viewBox 的 SVG 依据 width/height 补齐
-generate-svgs.ts: TypeScript 薄 CLI，调用 src/server/library-index 原子生成 src/data/svgs.ts 与 categories.ts
-migrate-svgs.ts: TypeScript 迁移脚本，辅助旧 SVG 元数据迁移到当前 library 结构
-scan-svgs.ts: TypeScript 资产扫描器，默认供 check:library 只读检查，--write 仅供 repair:library-meta 维护恢复；存在性检查基于 readdir 真实文件名（大小写敏感，防 Linux 部署 404），并对大小写折叠的重复文件引用给出提示（不计入退出码）
-title-mappings.json: 标题映射表，为生成器提供品牌标题规范化数据
-
-法则: 成员完整·一行一文件·父级链接·技术词前置
+module: scripts/
+level: L2
+parent: ../CLAUDE.md
+members:
+  assets.ts: TypeScript 统一资产 CLI（pnpm assets），串联只读门禁（check）、索引再生（sync）与全库健康扫描（summary）
+  check-generated.ts: TypeScript 索引漂移门禁，调用 src/server/library-index 内存编译并比对当前 src/data 索引
+  check-size.ts: TypeScript SVG 体积门禁，递归校验 static/library 文件不超过 200KB，由 prebuild 调用
+  check-urls.ts: TypeScript 官网链接校验 CLI，仅将 HTTP 404/410 判为死链，超时与反爬降级为警告
+  fix-viewbox.ts: TypeScript viewBox 补齐工具，依据 width/height 为缺失 viewBox 的 SVG 补充视口属性
+  generate-svgs.ts: TypeScript 索引生成 CLI，调用 src/server/library-index 原子输出 src/data/svgs.ts 与 categories.ts
+  migrate-brand-ids.ts: TypeScript 品牌 id 补写 CLI，为缺失 id 的 _meta.yaml 条目生成稳定 id（默认 dry-run，--write 落盘）
+  scan-svgs.ts: TypeScript 资产扫描器，基于 readdir 做大小写敏感存在性校验（check:library），--write 供 repair:library-meta 写回
+  title-mappings.json: JSON 品牌标题映射表，为生成器与文件名推导提供标准显示名
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

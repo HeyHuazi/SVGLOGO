@@ -1,21 +1,18 @@
-# src/
-
-> L2 | 父级: ../CLAUDE.md
-
-成员清单
-app.css: Tailwind 全局样式入口，定义基础滚动条、焦点态、动效降级与页面级视觉原语
-app.d.ts: SvelteKit 全局类型声明入口，承载应用命名空间扩展
-app.html: SvelteKit HTML 外壳，提供根挂载节点与全局 head 模板
-components/: Svelte 视图组件层，封装导航、搜索、卡片、页脚、访问量展示与状态反馈
-config/: 运行时静态配置层，保存分类、友情链接与 SVG 质量真相源
-data/: 生成数据与版本记录层，暴露 SVG/分类索引、更新日志和 dev-only 发布草稿
-docs/: Markdown 内容层，承载 about 等静态文档
-routes/: SvelteKit 路由层，承载新版首页、兼容目录、API 与仅开发环境可用的投稿管理工具
-server/: 服务端共享领域层，编译 static/library YAML 真相源并原子写入前端派生索引
-ui/: 低层 UI primitive 层，封装 dialog、popover 与样式工厂
-utils/: 通用浏览器工具层，封装剪贴板、SVG 读取、拼音匹配与样式辅助
-index.test.ts: Vitest 冒烟测试入口，验证数据索引基本可用
-
-法则: 成员完整·一行一文件·父级链接·技术词前置
+module: src/
+level: L2
+parent: ../CLAUDE.md
+members:
+  app.css: Tailwind 全局样式入口，定义滚动条变量、焦点轮廓、动效降级与 GeistMono 字体声明
+  app.d.ts: SvelteKit 全局类型声明入口，承载 App 命名空间扩展
+  app.html: SvelteKit HTML 壳文件，同步首帧主题、延后统计脚本并按需加载 Tally 表单
+  components/: Svelte 视图组件层，封装导航、Hero、赞助区、搜索、侧栏、Logo 卡片、复制、页级下载弹窗、轻提示与页脚
+  config/: 静态配置真相源，集中维护分类、友链、赞助商与 SVG 质量阈值
+  data/: 编译产物与版本日志层，暴露首屏 SVG 切片、全量懒加载器、分类索引、changelog 与 dev-only 发布草稿
+  routes/: SvelteKit 路由层，承载预渲染首页与关于页、分类目录 301 重定向、公共 API 与 dev-only 后台
+  server/: 服务端领域层，编译 static/library YAML 真相源并输出首屏切片与静态全量 JSON，提供 AI 元数据建议
+  types/: 共享类型与资产本体层，定义 single/themed 资源模型、分类联合类型与 SVG 条目契约
+  ui/: 底层 UI 组件层，提供原生 dialog Modal、轻量化 Icon 与 Tailwind 样式工厂
+  utils/: 浏览器通用工具层，提供剪贴板、类名拼接、主题状态、轻提示、SVG 缓存拉取、导出管线与按需拼音匹配
+  index.test.ts: Vitest 冒烟测试，验证生成 JSON 全量索引与首屏切片契约
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
