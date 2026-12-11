@@ -56,7 +56,7 @@ async function summary(): Promise<number> {
 
 const cmd = process.argv[2];
 (async () => {
-  if (cmd === "check") return runAll(["check:library", "check:generated", "check:size"]);
+  if (cmd === "check") return runAll(["check:library", "check:generated", "check:size", "check:static"]);
   if (cmd === "sync") return runAll(["generate:svg"]);
   if (cmd === "summary") return summary();
   console.log("用法: pnpm assets <check|sync|summary>");

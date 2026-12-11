@@ -5,6 +5,7 @@ members:
   assets.ts: TypeScript 统一资产 CLI（pnpm assets），串联只读门禁（check）、索引再生（sync）与全库健康扫描（summary）
   check-generated.ts: TypeScript 索引漂移门禁，调用 src/server/library-index 内存编译并比对当前 src/data 索引
   check-size.ts: TypeScript SVG 体积门禁，递归校验 static/library 文件不超过 200KB，由 prebuild 调用
+  check-static.ts: TypeScript 静态资产孤儿门禁，扫描 static/images、static/fonts、static/data 中的零引用文件并拦截提交
   check-urls.ts: TypeScript 官网链接校验 CLI，仅将 HTTP 404/410 判为死链，超时与反爬降级为警告
   fix-viewbox.ts: TypeScript viewBox 补齐工具，依据 width/height 为缺失 viewBox 的 SVG 补充视口属性
   generate-svgs.ts: TypeScript 索引生成 CLI，调用 src/server/library-index 原子输出 src/data/svgs.ts 与 categories.ts

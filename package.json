@@ -22,6 +22,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "check:size": "tsx scripts/check-size.ts",
+    "check:static": "tsx scripts/check-static.ts",
     "check:links": "tsx scripts/check-urls.ts",
     "fix:viewbox": "tsx scripts/fix-viewbox.ts",
     "test": "vitest run",

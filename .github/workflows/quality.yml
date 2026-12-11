@@ -23,5 +23,6 @@ jobs:
       - run: pnpm check:library
       - run: pnpm check:generated
       - run: pnpm check:size
+      - run: pnpm check:static
       - run: pnpm onlybuild
       - run: git diff --exit-code
