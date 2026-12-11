@@ -33,5 +33,6 @@ build/
 # Alma
 .alma-snapshots/
 
-# Agent worktrees
+# Agent 本地配置与 worktree 缓存
+.claude/settings.local.json
 .claude/worktrees/
