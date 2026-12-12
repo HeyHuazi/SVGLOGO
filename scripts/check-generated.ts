@@ -10,15 +10,20 @@ import { buildLibraryIndex } from "../src/server/library-index";
 
 async function main() {
   const build = await buildLibraryIndex();
-  const [svgSource, svgJsonSource, categoriesSource] = await Promise.all([
-    readFile(build.svgOutput, "utf8"),
-    readFile(build.svgJsonOutput, "utf8"),
-    readFile(build.categoriesOutput, "utf8"),
-  ]);
+  const [svgSource, svgJsonSource, categoriesSource, sitemapSource, redirectsSource] =
+    await Promise.all([
+      readFile(build.svgOutput, "utf8"),
+      readFile(build.svgJsonOutput, "utf8"),
+      readFile(build.categoriesOutput, "utf8"),
+      readFile(build.sitemapOutput, "utf8"),
+      readFile(build.redirectsOutput, "utf8"),
+    ]);
   if (
     svgSource !== build.svgSource ||
     svgJsonSource !== build.svgJsonSource ||
-    categoriesSource !== build.categoriesSource
+    categoriesSource !== build.categoriesSource ||
+    sitemapSource !== build.sitemapSource ||
+    redirectsSource !== build.redirectsSource
   ) {
     throw new Error("生成数据已漂移，请运行 pnpm generate:svg 并提交结果");
   }

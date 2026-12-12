@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 SvelteKit dev 标识、@/utils/cn、@/utils/theme 与 @/ui/styles 统一按钮配方
+  [INPUT]: 依赖 SvelteKit dev 标识、@/config/links 主导航配置、@/utils/cn、@/utils/theme 与 @/ui/styles 统一按钮配方
   [OUTPUT]: 对外提供 Navbar 主导航组件，复用静态 logo.svg 消除重复内联矢量
   [POS]: components 层的主导航，被首页、关于页、错误页与后台消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -9,6 +9,7 @@
 
   import { dev } from "$app/environment";
   import { onMount } from "svelte";
+  import { primaryNavLinks } from "@/config/links";
   import { cn } from "@/utils/cn";
   import { toggleMode, mode } from "@/utils/theme";
   import { buttonClass, navLinkStyles } from "@/ui/styles";
@@ -18,9 +19,7 @@
   let menuOpen = false;
 
   const navLinks = [
-    { name: "首页", url: "/", external: false },
-    { name: "关于", url: "/about", external: false },
-    { name: "赞助支持", url: "https://afdian.com/a/heyhuazi", external: true },
+    ...primaryNavLinks,
     ...(dev ? [{ name: "后台", url: "/admin", external: false }] : []),
   ];
 

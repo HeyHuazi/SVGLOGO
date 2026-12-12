@@ -310,6 +310,8 @@ export function ingestSvgAssets(inputs: IngestAssetInput[], options: IngestOptio
       snap(paths.svgOutput),
       snap(paths.svgJsonOutput),
       snap(paths.categoriesOutput),
+      snap(paths.sitemapOutput),
+      snap(paths.redirectsOutput),
     ]);
 
     const token = `${process.pid}-${Date.now()}`;
@@ -324,7 +326,14 @@ export function ingestSvgAssets(inputs: IngestAssetInput[], options: IngestOptio
       await Promise.all(temps.map((w) => writeFile(w.temp, w.content, { encoding: "utf8", flag: "wx" })));
       for (const w of temps) await rename(w.temp, w.path);
       await Promise.all([...staleTargets].map((p) => rm(p, { force: true })));
-      await generateIndex({ libraryDir, svgOutput: paths.svgOutput, svgJsonOutput: paths.svgJsonOutput, categoriesOutput: paths.categoriesOutput });
+      await generateIndex({
+        libraryDir,
+        svgOutput: paths.svgOutput,
+        svgJsonOutput: paths.svgJsonOutput,
+        categoriesOutput: paths.categoriesOutput,
+        sitemapOutput: paths.sitemapOutput,
+        redirectsOutput: paths.redirectsOutput,
+      });
       return {
         count: prepared.length,
         fileCount: resources.length,

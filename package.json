@@ -35,8 +35,7 @@
     "assets": "tsx scripts/assets.ts"
   },
   "dependencies": {
-    "jszip": "3.10.1",
-    "lucide-svelte": "0.376.1"
+    "jszip": "3.10.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^7.2.4",

@@ -1,11 +1,34 @@
 /**
- * Footer 友情链接配置
- * 所有链接默认在新窗口打开
+ * [INPUT]: 无运行时依赖，集中声明主导航、页脚导航与友情链接配置
+ * [OUTPUT]: 对外提供 NavLink/FriendLink 类型、primaryNavLinks、footerNavLinks 与 friendLinks
+ * [POS]: config 的站点链接单一真相源，被 Navbar 与 Footer 共同消费
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
+export interface NavLink {
+  name: string;
+  url: string;
+  external?: boolean;
+}
+
 export interface FriendLink {
   name: string;
   url: string;
 }
+
+export const primaryNavLinks: NavLink[] = [
+  { name: '首页', url: '/', external: false },
+  { name: '关于', url: '/about', external: false },
+  { name: '赞助支持', url: 'https://afdian.com/a/heyhuazi', external: true },
+];
+
+export const footerNavLinks: NavLink[] = [
+  ...primaryNavLinks,
+  {
+    name: '交换友链',
+    url: 'https://full-avatar-ae8.notion.site/33b8b338846a8042ab06dbd6add9fae6?pvs=105',
+    external: true,
+  },
+];
 
 export const friendLinks: FriendLink[] = [
   { name: 'RiveCool', url: 'https://rive.cool/' },

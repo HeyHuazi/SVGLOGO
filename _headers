@@ -19,11 +19,6 @@
 /images/*
   Cache-Control: public, max-age=86400
 
-# API 端点 - 不缓存 + 允许跨域
-/api/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: no-cache
-
 # 预渲染 HTML - 边缘高速缓存，部署自动失效
 /*
   Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400

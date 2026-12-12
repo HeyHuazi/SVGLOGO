@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 static/library 分类 YAML、src/config/categories 分类真相源、types/assets 资源规范与 Node 文件系统
- * [OUTPUT]: 对外提供 buildLibraryIndex、writeLibraryIndex 与索引路径解析能力；原子输出首屏精简索引 src/data/svgs.ts、全量 static/data/svgs.json 与 categories.ts
+ * [OUTPUT]: 对外提供 buildLibraryIndex、writeLibraryIndex 与索引路径解析能力；原子输出首屏精简索引 src/data/svgs.ts、全量 static/data/svgs.json、categories.ts、static/sitemap.xml 与根目录 _redirects
  * [POS]: server 的资产编译核心，被 Admin 入库事务、CLI 生成入口与生成漂移门禁共同消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -41,6 +41,8 @@ export interface LibraryIndexOptions {
   svgOutput?: string;
   svgJsonOutput?: string;
   categoriesOutput?: string;
+  sitemapOutput?: string;
+  redirectsOutput?: string;
 }
 
 export interface LibraryIndexPaths {
@@ -48,16 +50,21 @@ export interface LibraryIndexPaths {
   svgOutput: string;
   svgJsonOutput: string;
   categoriesOutput: string;
+  sitemapOutput: string;
+  redirectsOutput: string;
 }
 
 export interface LibraryIndexBuild extends LibraryIndexPaths {
   svgSource: string;
   svgJsonSource: string;
   categoriesSource: string;
+  sitemapSource: string;
+  redirectsSource: string;
   count: number;
 }
 
 const PROJECT_ROOT = process.cwd();
+const SITE_ORIGIN = "https://svglogo.top";
 const INITIAL_COUNT = 20;
 
 export function resolveLibraryIndexPaths(
@@ -74,6 +81,16 @@ export function resolveLibraryIndexPaths(
         : resolve(PROJECT_ROOT, "static/data/svgs.json")),
     categoriesOutput:
       options.categoriesOutput ?? resolve(PROJECT_ROOT, "src/data/categories.ts"),
+    sitemapOutput:
+      options.sitemapOutput ??
+      (options.svgOutput
+        ? resolve(dirname(options.svgOutput), "sitemap.xml")
+        : resolve(PROJECT_ROOT, "static/sitemap.xml")),
+    redirectsOutput:
+      options.redirectsOutput ??
+      (options.svgOutput
+        ? resolve(dirname(options.svgOutput), "_redirects")
+        : resolve(PROJECT_ROOT, "_redirects")),
   };
 }
 
@@ -144,13 +161,12 @@ function readLastUpdated(changelogPath = resolve(PROJECT_ROOT, "src/data/changel
   }
 }
 
-function generateSvgsModule(svgs: GeneratedSvg[]) {
+function generateSvgsModule(svgs: GeneratedSvg[], lastUpdated: string) {
   const initialSvgs = sortByLatest(svgs).slice(0, INITIAL_COUNT);
   const heroSvgs = svgs.slice(-INITIAL_COUNT).map(({ title, route }) => ({ title, route }));
   const exampleTitles = [
     ...new Set(svgs.map((s) => s.title).filter((t) => /^[一-龥A-Za-z0-9]{2,5}$/.test(t))),
   ].slice(0, 30);
-  const lastUpdated = readLastUpdated();
 
   return `/**
  * [INPUT]: 依赖 src/server/library-index 生成的首屏切片与 static/data/svgs.json 全量索引
@@ -217,6 +233,42 @@ ${entries.join(",\n")}
 `;
 }
 
+function toIsoDate(value: string): string | null {
+  const normalized = value.trim().replace(/\./g, "-");
+  return /^\d{4}-\d{2}-\d{2}$/.test(normalized) ? normalized : null;
+}
+
+function generateSitemap(lastUpdated: string) {
+  const lastmod = toIsoDate(lastUpdated);
+  const routes = [
+    { loc: `${SITE_ORIGIN}/`, changefreq: "daily", priority: "1.0" },
+    { loc: `${SITE_ORIGIN}/about`, changefreq: "monthly", priority: "0.8" },
+  ];
+  const entries = routes.map(
+    (r) => `  <url>
+    <loc>${r.loc}</loc>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}
+  </url>`,
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join("\n")}
+</urlset>
+`;
+}
+
+function generateRedirects() {
+  const rules = categoriesConfig.map(
+    (c) =>
+      `/directory/${encodeURIComponent(c.dataName)} /?category=${encodeURIComponent(c.displayName)} 301`,
+  );
+  return `# 自动生成，请勿手动编辑（真相源: src/config/categories.ts）
+# 旧分类目录外链兼容（Cloudflare Pages 边缘 301，零 Worker 冷启动）
+${rules.join("\n")}
+`;
+}
+
 export async function buildLibraryIndex(
   options: LibraryIndexOptions = {},
 ): Promise<LibraryIndexBuild> {
@@ -231,11 +283,14 @@ export async function buildLibraryIndex(
   const svgs: GeneratedSvg[] = categories
     .flatMap((category) => category.items)
     .map((item, index) => ({ id: index + 1, ...item }));
+  const lastUpdated = readLastUpdated();
   return {
     ...paths,
-    svgSource: generateSvgsModule(svgs),
+    svgSource: generateSvgsModule(svgs, lastUpdated),
     svgJsonSource: JSON.stringify(svgs),
     categoriesSource: generateCategories(svgs),
+    sitemapSource: generateSitemap(lastUpdated),
+    redirectsSource: generateRedirects(),
     count: svgs.length,
   };
 }
@@ -255,6 +310,8 @@ export async function writeLibraryIndex(options: LibraryIndexOptions = {}) {
     { path: build.svgOutput, content: build.svgSource },
     { path: build.svgJsonOutput, content: build.svgJsonSource },
     { path: build.categoriesOutput, content: build.categoriesSource },
+    { path: build.sitemapOutput, content: build.sitemapSource },
+    { path: build.redirectsOutput, content: build.redirectsSource },
   ];
   const originals = await Promise.all(targets.map((t) => readOptional(t.path)));
   const token = `${process.pid}-${Date.now()}`;

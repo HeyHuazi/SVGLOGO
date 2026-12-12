@@ -7,7 +7,7 @@ members:
   download-assets.test.ts: Vitest 下载视图模型单测，覆盖单一/主题主 Logo 与 Wordmark 的条目、文件名与预览选择
   downloadSvg.svelte: Svelte 全页单实例下载弹窗，基于 ui/modal 与 svgExport 导出 SVG、PNG 与动态 JSZip 主题包
   emptyState.svelte: Svelte 空状态组件，复用静态 /images/empty.svg 渲染搜索无匹配提示
-  footer.svelte: Svelte 页脚组件，复用静态 logo.svg 展示版权、导航、友链与空闲拉取的 51LA 访问量
+  footer.svelte: Svelte 页脚组件，复用静态 logo.svg 与 config/links 展示版权、导航与友链
   githubStarButton.svelte: Svelte GitHub 星标按钮组件，悬停切换星标动效并展示实时 stars 数
   heroSection.svelte: Svelte 首页 Hero 组件，消费 20 条精简切片并按空闲回调加载装饰轮播图
   homeSearch.svelte: Svelte 首页底部悬浮搜索框，支持 ⌘/Ctrl+F 聚焦与预生成示例词占位

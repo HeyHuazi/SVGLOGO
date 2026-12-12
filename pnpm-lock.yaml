@@ -11,9 +11,6 @@ importers:
       jszip:
         specifier: 3.10.1
         version: 3.10.1
-      lucide-svelte:
-        specifier: 0.376.1
-        version: 0.376.1(svelte@4.2.15)
     devDependencies:
       '@sveltejs/adapter-cloudflare':
         specifier: ^7.2.4
@@ -1365,11 +1362,6 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
-
-  lucide-svelte@0.376.1:
-    resolution: {integrity: sha512-+GkCTB8WFz+Xz+6SO00zwob1OjpT2YrWHh5Dl1QYkT78SrDHjYo6QJuvqX2zo8Z7Fft00hUEJYFMIf8o38PE8Q==}
-    peerDependencies:
-      svelte: ^3 || ^4 || ^5.0.0-next.42
 
   magic-string@0.30.9:
     resolution: {integrity: sha512-S1+hd+dIrC8EZqKyT9DstTH/0Z+f76kmmvZnkfQVmOpDEF9iVgdYif3Q/pIWHmCoo59bQVGW0kVL3e2nl+9+Sw==}
@@ -3260,10 +3252,6 @@ snapshots:
     dependencies:
       yallist: 3.1.1
     optional: true
-
-  lucide-svelte@0.376.1(svelte@4.2.15):
-    dependencies:
-      svelte: 4.2.15
 
   magic-string@0.30.9:
     dependencies:

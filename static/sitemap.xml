@@ -1,22 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://svglogo.top</loc>
+    <loc>https://svglogo.top/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-08-16</lastmod>
   </url>
   <url>
     <loc>https://svglogo.top/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2024-01-01</lastmod>
-  </url>
-
-  <url>
-    <loc>https://svglogo.top/landing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-08-16</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,15 @@
+# 自动生成，请勿手动编辑（真相源: src/config/categories.ts）
+# 旧分类目录外链兼容（Cloudflare Pages 边缘 301，零 Worker 冷启动）
+/directory/AI%E4%BA%A7%E5%93%81 /?category=AI%20%E4%BA%A7%E5%93%81 301
+/directory/%E8%88%AA%E7%A9%BA%E5%85%AC%E5%8F%B8 /?category=%E8%88%AA%E7%A9%BA%E5%85%AC%E5%8F%B8 301
+/directory/%E6%B1%BD%E8%BD%A6%E5%93%81%E7%89%8C /?category=%E6%B1%BD%E8%BD%A6%E5%93%81%E7%89%8C 301
+/directory/%E4%BC%81%E4%B8%9A%E7%BB%84%E7%BB%87 /?category=%E4%BC%81%E4%B8%9A%E7%BB%84%E7%BB%87 301
+/directory/%E6%B6%88%E8%B4%B9%E5%93%81%E7%89%8C /?category=%E6%B6%88%E8%B4%B9%E5%93%81%E7%89%8C 301
+/directory/%E7%BE%8E%E5%A6%86%E5%93%81%E7%89%8C /?category=%E7%BE%8E%E5%A6%86%E5%93%81%E7%89%8C 301
+/directory/%E9%BB%84%E9%87%91%E7%8F%A0%E5%AE%9D /?category=%E9%BB%84%E9%87%91%E7%8F%A0%E5%AE%9D 301
+/directory/%E5%85%B6%E4%BB%96 /?category=%E5%85%B6%E4%BB%96 301
+/directory/%E9%87%91%E8%9E%8D%E6%94%AF%E4%BB%98 /?category=%E9%87%91%E8%9E%8D%E6%94%AF%E4%BB%98 301
+/directory/%E5%A4%A7%E5%AD%A6%E6%A0%A1%E5%BE%BD /?category=%E5%A4%A7%E5%AD%A6%E6%A0%A1%E5%BE%BD 301
+/directory/%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93 /?category=%E7%A4%BE%E4%BA%A4%E5%AA%92%E4%BD%93 301
+/directory/%E5%B7%A5%E5%85%B7%E4%BA%A7%E5%93%81 /?category=%E5%B7%A5%E5%85%B7%E4%BA%A7%E5%93%81 301
+/directory/%E6%B0%94%E8%B1%A1%E9%A2%84%E8%AD%A6 /?category=%E6%B0%94%E8%B1%A1%E9%A2%84%E8%AD%A6 301

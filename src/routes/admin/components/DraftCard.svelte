@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { listVariantValues, type AssetVariant } from "@/types/assets";
-  import { AlertCircle, ArrowLeftRight, CheckCircle2, ChevronDown, FileImage, Link2, RefreshCw, Sparkles, Trash2, Type, Upload } from "lucide-svelte";
+  import AdminIcon from "./AdminIcon.svelte";
   import type { AdminCategory, Draft, ExistingAsset, SvgResource } from "../types";
   import type { AiSuggestion } from "../lib/admin-api";
   import { diagnoseSvgLayout, layoutHint, type SvgLayoutDiagnostic } from "../lib/svg-layout";
@@ -70,7 +70,7 @@
           <h3 class="truncate text-sm font-semibold">{draft.title || "未命名品牌"}</h3>
           <span class:badge-update={draft.operation === "update"} class="admin-badge">{draft.operation === "update" ? "更新" : "新增"}</span>
           <span class:status-error={errors.length} class="status-badge">
-            {#if errors.length}<AlertCircle size={13} />需修正{:else}<CheckCircle2 size={13} />可入库{/if}
+            {#if errors.length}<AdminIcon name="alert-circle" size={13} />需修正{:else}<AdminIcon name="check-circle" size={13} />可入库{/if}
           </span>
         </div>
         <p class="mt-0.5 text-xs text-neutral-400">{fileCount} 个 SVG · {draft.primary.kind === "themed" ? "主题主 Logo" : "单一主 Logo"}{draft.wordmark ? " + Wordmark" : ""}</p>
@@ -78,11 +78,11 @@
     </div>
     {#if draft.operation === "add"}
       <button type="button" on:click={() => requestSuggestions(draft.id)} disabled={suggesting} title="AI 建议标题、分类与官网，需人工确认" class="admin-secondary-button shrink-0 self-end text-xs sm:self-auto">
-        <Sparkles size={14} />{suggesting ? "分析中…" : "AI 建议"}
+        <AdminIcon name="sparkles" size={14} />{suggesting ? "分析中…" : "AI 建议"}
       </button>
     {/if}
     <button type="button" aria-label={`移除 ${draft.title || "未命名品牌"} 草稿`} on:click={() => removeDraft(draft.id)} class="admin-icon-button self-end text-neutral-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:hover:border-red-900 dark:hover:bg-red-950/30 sm:self-auto">
-      <Trash2 size={16} />
+      <AdminIcon name="trash-2" size={16} />
     </button>
   </header>
 
@@ -91,13 +91,13 @@
       <section class:resource-error={slot.invalid} class="resource-card">
         <div class="mb-2.5 flex items-center justify-between gap-3">
           <span class="flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300">
-            {#if slot.role === "primary"}<FileImage size={14} />主 Logo{:else}<Type size={14} />Wordmark <span class="font-normal text-neutral-400">可选</span>{/if}
+            {#if slot.role === "primary"}<AdminIcon name="file-image" size={14} />主 Logo{:else}<AdminIcon name="type" size={14} />Wordmark <span class="font-normal text-neutral-400">可选</span>{/if}
           </span>
           {#if slot.role === "primary"}
             <span class="admin-badge">{draft.primary.kind === "themed" ? "亮暗双版本" : "单一版本"}</span>
           {:else if draft.wordmark}
             <span class="flex items-center gap-3">
-              <button type="button" on:click={() => swapSlots(draft.id)} class="flex items-center gap-1 text-xs font-medium text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200" title="两个槽位内容对调，文件名按新角色自动重派生"><ArrowLeftRight size={13} />与主 Logo 互换</button>
+              <button type="button" on:click={() => swapSlots(draft.id)} class="flex items-center gap-1 text-xs font-medium text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200" title="两个槽位内容对调，文件名按新角色自动重派生"><AdminIcon name="arrow-left-right" size={13} />与主 Logo 互换</button>
               <button type="button" on:click={() => removeWordmark(draft.id)} class="text-xs font-medium text-red-500 hover:text-red-700">移除关联</button>
             </span>
           {/if}
@@ -117,7 +117,7 @@
             {/each}
           </div>
         {:else}
-          <div class="wordmark-empty"><Upload size={18} /><span class="font-medium text-neutral-700 dark:text-neutral-200">添加关联 Wordmark</span><span>可选择单一版本或完整 light/dark 对</span></div>
+          <div class="wordmark-empty"><AdminIcon name="upload" size={18} /><span class="font-medium text-neutral-700 dark:text-neutral-200">添加关联 Wordmark</span><span>可选择单一版本或完整 light/dark 对</span></div>
         {/if}
 
         <div class="mt-3 grid grid-cols-2 gap-2">
@@ -136,14 +136,14 @@
         <label class="admin-label">展示名称<input value={draft.title} on:input={(e) => updateDraft(draft.id, { title: e.currentTarget.value })} placeholder="网站中展示的品牌名称" class={fieldClass(titleError)} /></label>
         <label class="admin-label">分类<select value={draft.category} disabled={draft.operation === "update"} on:change={(e) => updateDraft(draft.id, { category: e.currentTarget.value })} class="admin-field">{#each categories as c}<option value={c.folder}>{c.name}</option>{/each}</select></label>
         <label class="admin-label">官网 <span class="font-normal text-neutral-400">可选</span>
-          <span class="relative flex items-center"><Link2 size={14} class="pointer-events-none absolute left-3 text-neutral-400" /><input value={draft.url} on:input={(e) => updateDraft(draft.id, { url: e.currentTarget.value })} placeholder="https://example.com" class={`${fieldClass(urlError)} !mt-0 pl-9`} /></span>
+          <span class="relative flex items-center"><AdminIcon name="link-2" size={14} class="pointer-events-none absolute left-3 text-neutral-400" /><input value={draft.url} on:input={(e) => updateDraft(draft.id, { url: e.currentTarget.value })} placeholder="https://example.com" class={`${fieldClass(urlError)} !mt-0 pl-9`} /></span>
         </label>
         <label class="admin-label">贡献者 <span class="font-normal text-neutral-400">可选</span><input value={draft.contributor} on:input={(e) => updateDraft(draft.id, { contributor: e.currentTarget.value })} placeholder="GitHub 用户名或署名" class="admin-field" /></label>
       </div>
 
       {#if suggestions}
         <div class="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-3 dark:border-sky-900/60 dark:bg-sky-950/25">
-          <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300"><Sparkles size={14} />AI 建议（需确认后生效）</p>
+          <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300"><AdminIcon name="sparkles" size={14} />AI 建议（需确认后生效）</p>
           <ul class="space-y-1.5 text-xs text-sky-800 dark:text-sky-200">
             {#if suggestions.title && suggestions.title !== draft.title}
               <li class="flex items-center justify-between gap-2"><span>标题 → <b>{suggestions.title}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { title: String(suggestions?.title) })}>应用</button></li>
@@ -161,7 +161,7 @@
 
       <button type="button" on:click={() => (advancedOverride = !advancedVisible)} class="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-neutral-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 transition hover:text-neutral-600 dark:bg-neutral-900/70 dark:hover:text-neutral-300" aria-expanded={advancedVisible}>
         <span>高级选项（文件名与写入位置）{fileIssues ? " · 需要修正" : ""}</span>
-        <ChevronDown size={14} class="transition-transform {advancedVisible ? 'rotate-180' : ''}" />
+        <AdminIcon name="chevron-down" size={14} class="transition-transform {advancedVisible ? 'rotate-180' : ''}" />
       </button>
 
       {#if advancedVisible}
@@ -184,11 +184,11 @@
 
       {#if errors.length}
         <div class="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 dark:border-red-900/70 dark:bg-red-950/25">
-          <p class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-700 dark:text-red-300"><AlertCircle size={14} />入库前需要修正</p>
+          <p class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-700 dark:text-red-300"><AdminIcon name="alert-circle" size={14} />入库前需要修正</p>
           <ul class="space-y-1 text-xs text-red-600 dark:text-red-400">{#each errors as error}<li>• {error}</li>{/each}</ul>
           {#if conflictTarget && draft.operation === "add"}
             <button type="button" on:click={() => convertToUpdate(draft.id, conflictTarget)} class="mt-2.5 flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 dark:border-red-900/60 dark:bg-neutral-900 dark:text-red-400 dark:hover:bg-red-950/30">
-              <RefreshCw size={13} />转为更新“{conflictTarget.title}”（{categoryName(conflictTarget.category)}）
+              <AdminIcon name="refresh-cw" size={13} />转为更新“{conflictTarget.title}”（{categoryName(conflictTarget.category)}）
             </button>
           {/if}
         </div>

@@ -9,15 +9,16 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const SCAN_DIRS = ["static/images", "static/fonts", "static/data"] as const;
+const ROOT_STATIC_ASSETS = ["static/manifest.json"] as const;
 
 // 被压缩进 CSS 的字体引用（@font-face url）与运行时动态路径需要特殊别名
 const ALIASES: Record<string, string[]> = {
   "GeistMonoVariableVF.woff2": ["/fonts/GeistMonoVariableVF.woff2"],
 };
 
-// 站点代码与配置的引用源；扫描时排除生成产物自身与仓库文档
+// 站点代码与配置的引用源；只有自身被 src/scripts 引用的配置（如 manifest.json）才进入二次引用扫描
 const SOURCE_DIRS = ["src", "scripts"] as const;
-const SOURCE_FILES = ["static/manifest.json", "static/sitemap.xml", "README.md", ".gitignore"] as const;
+const SOURCE_FILES = ["static/sitemap.xml", "README.md", ".gitignore"] as const;
 
 // Tailwind 任意值（如 bg-[url('/images/x.svg')]）与 URL 引用统一按「文件名或带路径变体」匹配
 function referenced(corpus: string, dir: string, name: string) {
@@ -48,8 +49,19 @@ async function readAll() {
 }
 
 async function main() {
-  const corpus = await readAll();
+  const codeCorpus = await readAll();
   const orphans: string[] = [];
+
+  // 根级静态资产必须被 src/scripts 显式引用，只有被引用的清单才允许传递引用内部图标
+  let corpus = codeCorpus;
+  for (const file of ROOT_STATIC_ASSETS) {
+    const name = file.split("/").pop()!;
+    if (codeCorpus.includes(`/${name}`) || codeCorpus.includes(name)) {
+      corpus += `\n${await readFile(file, "utf8").catch(() => "")}`;
+    } else {
+      orphans.push(file);
+    }
+  }
 
   for (const dir of SCAN_DIRS) {
     for (const file of await listFiles(dir)) {

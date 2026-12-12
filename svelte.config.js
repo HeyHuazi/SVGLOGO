@@ -14,6 +14,7 @@ const config = {
           '/library/*',
           '/images/*',
           '/fonts/*',
+          '/directory/*',
           '/manifest.json',
           '/robots.txt',
           '/sitemap.xml'

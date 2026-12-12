@@ -9,7 +9,7 @@
   import { listVariantValues, type AssetVariant } from "@/types/assets";
   import { onDestroy } from "svelte";
   import { toast } from "@/utils/toast";
-  import { CheckCircle2, FileCheck2, GitBranch, Library, ShieldCheck, UploadCloud } from "lucide-svelte";
+  import AdminIcon from "./components/AdminIcon.svelte";
   import "./admin.css";
   import Navbar from "@/components/navbar.svelte";
   import AssetLibraryPanel from "./components/AssetLibraryPanel.svelte";
@@ -213,7 +213,7 @@
     <header class="flex flex-col gap-5 border-b border-black/10 pb-6 dark:border-white/10 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <div class="mb-2 flex items-center gap-2 text-xs font-medium text-neutral-500 dark:text-neutral-400">
-          <GitBranch size={14} class="text-[#06B30C]" /><span>本地资产后台</span><span class="text-neutral-300 dark:text-neutral-700">/</span><span>Git 是唯一真相源</span>
+          <AdminIcon name="git-branch" size={14} class="text-[#06B30C]" /><span>本地资产后台</span><span class="text-neutral-300 dark:text-neutral-700">/</span><span>Git 是唯一真相源</span>
         </div>
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">品牌资产工作台</h1>
         <p class="mt-2 max-w-2xl text-sm leading-6 text-neutral-500 dark:text-neutral-400">
@@ -221,11 +221,11 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-xs dark:border-neutral-800 dark:bg-neutral-800/70">
-        <span class="flex items-center gap-2"><Library size={15} class="text-neutral-400" /><b class="text-sm">{assets.length}</b><span class="text-neutral-500 dark:text-neutral-400">现有品牌</span></span>
+        <span class="flex items-center gap-2"><AdminIcon name="library" size={15} class="text-neutral-400" /><b class="text-sm">{assets.length}</b><span class="text-neutral-500 dark:text-neutral-400">现有品牌</span></span>
         <span class="h-4 w-px bg-neutral-200 dark:bg-neutral-700"></span>
-        <span class="flex items-center gap-2"><FileCheck2 size={15} class="text-neutral-400" /><b class="text-sm">{drafts.length}</b><span class="text-neutral-500 dark:text-neutral-400">待处理</span></span>
+        <span class="flex items-center gap-2"><AdminIcon name="file-check" size={15} class="text-neutral-400" /><b class="text-sm">{drafts.length}</b><span class="text-neutral-500 dark:text-neutral-400">待处理</span></span>
         <span class="h-4 w-px bg-neutral-200 dark:bg-neutral-700"></span>
-        <span class="flex items-center gap-2"><CheckCircle2 size={15} class="text-neutral-400" /><b class="text-sm">{release.active.items.length}</b><span class="text-neutral-500 dark:text-neutral-400">本次更新</span></span>
+        <span class="flex items-center gap-2"><AdminIcon name="check-circle" size={15} class="text-neutral-400" /><b class="text-sm">{release.active.items.length}</b><span class="text-neutral-500 dark:text-neutral-400">本次更新</span></span>
       </div>
     </header>
 
@@ -240,7 +240,7 @@
         on:dragleave|preventDefault={() => (dragging = false)}
         on:drop={dropFiles}
       >
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"><UploadCloud size={22} /></div>
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"><AdminIcon name="upload-cloud" size={22} /></div>
         <div class="min-w-0 flex-1 text-center sm:text-left">
           <h2 class="text-base font-semibold">拖放品牌 SVG，或从本地选择文件</h2>
           <p class="mt-1 text-xs leading-5 text-neutral-500 dark:text-neutral-400">
@@ -256,7 +256,7 @@
         <aside class="admin-panel p-4">
           <div class="flex items-center justify-between gap-3">
             <div><h2 class="text-sm font-semibold">批量默认值</h2><p class="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">只覆盖分类和非空贡献者。</p></div>
-            <ShieldCheck size={18} class="text-neutral-400" />
+            <AdminIcon name="shield-check" size={18} class="text-neutral-400" />
           </div>
           <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
             <label class="admin-label">分类<select bind:value={bulkCategory} class="admin-field">{#each categories as c}<option value={c.folder}>{c.name}</option>{/each}</select></label>
