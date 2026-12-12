@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/utils/pinyin 按需搜索与组件层视图
+  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/ui/styles、@/utils/pinyin 按需搜索与组件层视图
   [OUTPUT]: 对外提供静态预渲染首页，首屏零请求出图，支持按需拉取全量索引、搜索/分类/排序/渐进加载与单实例下载弹窗
   [POS]: routes 层的核心首页，协调首屏极速渲染、O(1) 分页切片与全站唯一 DownloadSvg 弹窗实例
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -11,6 +11,7 @@
   import { categories } from "@/data/categories";
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
+  import { buttonClass } from "@/ui/styles";
 
   import Navbar from "@/components/navbar.svelte";
   import HeroSection from "@/components/heroSection.svelte";
@@ -244,8 +245,9 @@
             {/if}
           </p>
           <button
+            type="button"
             on:click={toggleSort}
-            class="flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-neutral-500 transition-colors hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+            class={buttonClass("ghost", "sm")}
             aria-label={sortBy === "recent" ? "切换为默认排序" : "切换为最近更新"}
           >
             <Icon name={sortBy === "recent" ? "sort-desc" : "sort-asc"} size={16} strokeWidth={2} class="text-neutral-400 dark:text-neutral-500" />
@@ -271,8 +273,9 @@
         {#if totalCount > visibleSvgs.length}
           <div class="mt-8 flex items-center justify-center">
             <button
+              type="button"
               on:click={loadMore}
-              class="flex h-10 items-center gap-2 rounded-full border border-neutral-200 px-5 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-800"
+              class={buttonClass("surface", "md", "px-5")}
             >
               <span>加载更多</span>
               <span class="text-neutral-400 dark:text-neutral-500">（还剩 {totalCount - visibleSvgs.length}）</span>
@@ -291,8 +294,9 @@
 
 {#if showScrollTop}
   <button
+    type="button"
     on:click={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-    class="fixed bottom-24 right-6 z-40 rounded-full border border-neutral-200 bg-white p-3 shadow-lg transition-all duration-200 hover:scale-110 hover:shadow-xl dark:border-neutral-700 dark:bg-neutral-800 md:bottom-8 md:right-8"
+    class={buttonClass("surface", "md", "fixed bottom-24 right-6 z-40 w-10 px-0 transition-transform duration-200 hover:scale-105 active:scale-95 md:bottom-8 md:right-8")}
     aria-label="回到顶部"
   >
     <Icon name="arrow-up" size={20} class="text-neutral-600 dark:text-neutral-300" />

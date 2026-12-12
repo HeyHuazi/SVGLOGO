@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖原生 HTMLDialogElement、@/utils/cn 与外部 open/title/description 控制属性
+  [INPUT]: 依赖原生 HTMLDialogElement、@/utils/cn、@/ui/styles 与外部 open/title/description 控制属性
   [OUTPUT]: 对外提供轻量可访问 Modal 对话框组件，零依赖替代 bits-ui Dialog 全家桶
   [POS]: ui 的唯一弹窗原语，被首页共享下载弹窗与 Admin 发布确认弹窗共同消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,6 +7,7 @@
 <script lang="ts">
   import { createEventDispatcher } from "svelte";
   import { cn } from "@/utils/cn";
+  import { buttonClass } from "./styles";
 
   export let open = false;
   export let title = "";
@@ -47,7 +48,7 @@
       type="button"
       on:click={close}
       aria-label="关闭弹窗"
-      class="absolute -right-1 -top-1 rounded-md p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+      class={buttonClass("icon", "sm", "absolute -right-1 -top-1")}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <path d="M18 6 6 18M6 6l12 12" />

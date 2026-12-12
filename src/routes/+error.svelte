@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 $app/stores 的 page、$app/navigation 的 goto 与 svelte 生命周期
+  [INPUT]: 依赖 $app/stores 的 page、$app/navigation 的 goto、@/ui/styles 与 svelte 生命周期
   [OUTPUT]: 对外提供 SvelteKit 全局错误页，支持 404 倒计时回首页与插画拖拽彩蛋
   [POS]: routes 层的全局错误边界，承接 SvelteKit 异常
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -8,6 +8,7 @@
   import { page } from "$app/stores";
   import { goto } from "$app/navigation";
   import { onMount, onDestroy } from "svelte";
+  import { buttonClass } from "@/ui/styles";
   import Navbar from "@/components/navbar.svelte";
   import Footer from "@/components/footer.svelte";
 
@@ -83,10 +84,7 @@
       <div class="mb-6"></div>
     {/if}
 
-    <a
-      href="/"
-      class="flex h-8 items-center justify-center rounded-[10px] bg-[#01B30B] px-4 text-xs font-medium text-white shadow-[#FFFFFF40_0px_0.5px_0px_inset,#0A0A0B08_0px_-1px_0px_inset,#007D0559_0px_2px_5px_-2px,#0A0A0B12_0px_0.5px_0px,#0A0A0B03_0px_9px_5px_-2px,#0A0A0B05_0px_5px_4px_-1px,#0A0A0B0A_0px_2px_3px_-1px,#007D05_0px_0px_0px_0.5px] transition-colors duration-150 [text-shadow:#0A0A0B26_0px_0.5px_0px] hover:bg-[#02A50C]"
-    >
+    <a href="/" class={buttonClass("primary", "sm", "px-4")}>
       返回首页
     </a>
   </div>

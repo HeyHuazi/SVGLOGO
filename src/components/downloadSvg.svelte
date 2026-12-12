@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 @/types/svg、download-assets 下载视图模型、@/utils/svgExport、@/utils/toast、@/utils/theme 与 @/ui/modal
+  [INPUT]: 依赖 @/types/svg、download-assets 下载视图模型、@/ui/styles、@/utils/svgExport、@/utils/toast、@/utils/theme 与 @/ui/modal
   [OUTPUT]: 对外提供全页单实例 DownloadSvg 弹窗，支持单一与亮暗双版本 SVG/PNG 下载及按需动态加载 JSZip 打包
   [POS]: components 层的共享下载弹窗，提升至首页顶层单实例挂载，消除卡片级重复实例化
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -9,7 +9,7 @@
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
   import Modal from "@/ui/modal.svelte";
-  import { buttonStyles } from "@/ui/styles";
+  import { buttonClass } from "@/ui/styles";
   import { cn } from "@/utils/cn";
   import { mode } from "@/utils/theme";
   import { toast } from "@/utils/toast";
@@ -80,20 +80,20 @@
           <img src={group.preview} alt={`${svgInfo.title} ${group.label}`} class="mx-auto my-4 max-h-12 max-w-full" />
 
           {#if group.variant.kind === "themed"}
-            <button class={buttonStyles} on:click={() => downloadThemeZip(group, "svg")}>
+            <button type="button" class={buttonClass("surface", "md", "w-full")} on:click={() => downloadThemeZip(group, "svg")}>
               <Icon name="download" size={16} /><span>亮暗双版本 ZIP（SVG）</span>
             </button>
-            <button class={buttonStyles} on:click={() => downloadThemeZip(group, "png")}>
+            <button type="button" class={buttonClass("surface", "md", "w-full")} on:click={() => downloadThemeZip(group, "png")}>
               <Icon name="download" size={16} /><span>亮暗双版本 ZIP（PNG）</span>
             </button>
           {/if}
 
           {#each group.items as item}
             <div class="grid grid-cols-2 gap-2">
-              <button class={buttonStyles} title={`下载${item.label} SVG`} on:click={() => downloadSingle(item, "svg")}>
+              <button type="button" class={buttonClass("surface", "md", "w-full")} title={`下载${item.label} SVG`} on:click={() => downloadSingle(item, "svg")}>
                 <Icon name="download" size={16} /><span>{item.label} SVG</span>
               </button>
-              <button class={buttonStyles} title={`下载${item.label} PNG`} on:click={() => downloadSingle(item, "png")}>
+              <button type="button" class={buttonClass("surface", "md", "w-full")} title={`下载${item.label} PNG`} on:click={() => downloadSingle(item, "png")}>
                 <Icon name="download" size={16} /><span>{item.label} PNG</span>
               </button>
             </div>

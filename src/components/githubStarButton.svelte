@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 svelte/easing、lucide-svelte 的 Star 与 @/utils/cn
+  [INPUT]: 依赖 svelte/easing、@/ui/icon 与 @/ui/styles 统一按钮配方
   [OUTPUT]: 对外提供 GithubStarButton 悬停星标切换按钮组件
   [POS]: components 层的 GitHub 星标按钮视图，被 navbar 桌面端消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -7,7 +7,7 @@
 <script lang="ts">
   import { backOut, cubicOut } from "svelte/easing";
   import Icon from "@/ui/icon.svelte";
-  import { cn } from "@/utils/cn";
+  import { buttonClass } from "@/ui/styles";
 
   export let stars: number | null = null;
   export let className = "";
@@ -38,9 +38,10 @@
   on:mouseleave={() => (hovered = false)}
   on:focus={() => (hovered = true)}
   on:blur={() => (hovered = false)}
-  class={cn(
-    "flex h-8 items-center justify-center gap-1.5 rounded-[10px] bg-white px-3 shadow-[#0A0A0B08_0px_-1px_0px_inset,#0A0A0B12_0px_0.5px_0px,#0A0A0B03_0px_9px_5px_-2px,#0A0A0B05_0px_5px_4px_-1px,#0A0A0B0A_0px_2px_3px_-1px,#0A0A0B1A_0px_0px_0px_0.5px] transition-[color,background-color,transform] duration-150 hover:scale-[1.02] hover:bg-neutral-50 active:scale-[0.96] dark:bg-neutral-800 dark:hover:bg-neutral-700",
-    className,
+  class={buttonClass(
+    "surface",
+    "sm",
+    `transition-[color,background-color,transform] hover:scale-[1.02] active:scale-[0.96] ${className}`,
   )}
 >
   <span class="relative flex h-[16px] w-[16px] shrink-0 items-center justify-center">

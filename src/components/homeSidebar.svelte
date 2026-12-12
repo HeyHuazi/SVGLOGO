@@ -1,12 +1,13 @@
 <!--
-  [INPUT]: 依赖 svelte 的 createEventDispatcher/onMount/tick、@/utils/cn 与 @/data/categories
-  [OUTPUT]: 对外提供 HomeSidebar 分类侧栏组件，带滑动指示器并派发 select 事件
+  [INPUT]: 依赖 svelte 的 createEventDispatcher/onMount/tick、@/utils/cn、@/ui/styles 与 @/data/categories
+  [OUTPUT]: 对外提供 HomeSidebar 分类侧栏组件，带统一浮雕滑动指示器并派发 select 事件
   [POS]: components 层的首页分类导航，被 +page.svelte 消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
   import { createEventDispatcher, onMount, tick } from "svelte";
   import { cn } from "@/utils/cn";
+  import { segmentActiveClass } from "@/ui/styles";
   import { categories } from "@/data/categories";
 
   export let selectedCategory = "全部";
@@ -36,30 +37,41 @@
 </script>
 
 <aside class="sticky top-20 hidden w-[160px] flex-shrink-0 self-start bg-[#FAFAFA] dark:bg-neutral-900 md:block">
-  <nav bind:this={navElement} class="relative flex max-h-[calc(100vh-80px)] flex-col gap-1 overflow-y-auto pt-[6px]">
+  <nav bind:this={navElement} class="relative flex max-h-[calc(100vh-80px)] flex-col gap-1 overflow-y-auto px-0.5 py-1.5">
     {#if indicatorVisible}
       <div
-        class="pointer-events-none absolute left-0 right-0 z-0 rounded-[10px] bg-[#1C1F21] shadow-[#FFFFFF33_0px_0.5px_0px_inset,#0A0A0B12_0px_0.5px_0px,#0A0A0B0A_0px_1px_2px_-1px]"
+        class={cn("pointer-events-none absolute left-0.5 right-0.5 z-0", segmentActiveClass)}
         style="top: {indicatorY}px; height: {indicatorHeight}px; transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.2s ease;"
       />
     {/if}
 
     {#each allCategories as c}
       <button
+        type="button"
         data-category={c.name}
+        aria-current={selectedCategory === c.name ? "page" : undefined}
         on:click={() => {
           selectedCategory = c.name;
           dispatch("select", { category: c.name });
         }}
         class={cn(
-          "relative z-10 flex w-full items-center justify-between rounded-[10px] px-2.5 py-[10px] text-sm transition-colors duration-150",
+          "relative z-10 flex w-full items-center justify-between rounded-[10px] px-2.5 py-[9px] text-sm transition-colors duration-150",
           selectedCategory === c.name
-            ? "text-white"
-            : "text-[#8A8D8F] hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-300",
+            ? "text-neutral-950 dark:text-white"
+            : "text-neutral-500 hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/80 dark:hover:text-neutral-200",
         )}
       >
-        <span class="truncate font-medium">{c.name}</span>
-        <span class="ml-1 flex-shrink-0 font-light">{c.count}</span>
+        <span class={cn("truncate", selectedCategory === c.name ? "font-semibold" : "font-medium")}>{c.name}</span>
+        <span
+          class={cn(
+            "ml-1 flex-shrink-0 font-mono text-xs tabular-nums",
+            selectedCategory === c.name
+              ? "font-medium text-neutral-600 dark:text-neutral-300"
+              : "font-normal text-neutral-400 dark:text-neutral-500",
+          )}
+        >
+          {c.count}
+        </span>
       </button>
     {/each}
   </nav>

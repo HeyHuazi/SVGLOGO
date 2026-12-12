@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 SvelteKit dev 标识、@/utils/cn、@/utils/theme 与 @/ui/styles 导航样式
+  [INPUT]: 依赖 SvelteKit dev 标识、@/utils/cn、@/utils/theme 与 @/ui/styles 统一按钮配方
   [OUTPUT]: 对外提供 Navbar 主导航组件，复用静态 logo.svg 消除重复内联矢量
   [POS]: components 层的主导航，被首页、关于页、错误页与后台消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -11,7 +11,7 @@
   import { onMount } from "svelte";
   import { cn } from "@/utils/cn";
   import { toggleMode, mode } from "@/utils/theme";
-  import { navLinkStyles, navCtaStyles } from "@/ui/styles";
+  import { buttonClass, navLinkStyles } from "@/ui/styles";
   import GithubStarButton from "@/components/githubStarButton.svelte";
 
   let stars: number | null = null;
@@ -61,12 +61,13 @@
       <GithubStarButton {stars} className="hidden md:flex" />
 
       <button
+        type="button"
         data-tally-open="3qOv78"
         data-tally-align-left="1"
         data-tally-hide-title="1"
         data-tally-overlay="1"
         aria-label="提交图标"
-        class={cn(navCtaStyles, "hidden md:flex")}
+        class={buttonClass("primary", "sm", "hidden shrink-0 md:inline-flex")}
       >
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0">
           <polyline points="7.25 5.75 10 3 12.75 5.75" /><line x1="10" y1="13" x2="10" y2="3" />
@@ -76,9 +77,10 @@
       </button>
 
       <button
+        type="button"
         on:click={toggleMode}
         aria-label="切换深色模式"
-        class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[#0A0A0B08_0px_-1px_0px_inset,#0A0A0B12_0px_0.5px_0px,#0A0A0B03_0px_9px_5px_-2px,#0A0A0B05_0px_5px_4px_-1px,#0A0A0B0A_0px_2px_3px_-1px,#0A0A0B1A_0px_0px_0px_0.5px] transition-colors duration-150 hover:bg-neutral-50 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+        class={buttonClass("surface", "sm", "w-8 px-0")}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-neutral-400">
           {#if $mode === "light"}
@@ -90,9 +92,10 @@
       </button>
 
       <button
+        type="button"
         on:click={() => (menuOpen = !menuOpen)}
         aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
-        class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[#0A0A0B08_0px_-1px_0px_inset,#0A0A0B12_0px_0.5px_0px,#0A0A0B03_0px_9px_5px_-2px,#0A0A0B05_0px_5px_4px_-1px,#0A0A0B0A_0px_2px_3px_-1px,#0A0A0B1A_0px_0px_0px_0.5px] transition-colors duration-150 hover:bg-neutral-50 dark:bg-neutral-800 dark:hover:bg-neutral-700 md:hidden"
+        class={buttonClass("surface", "sm", "w-8 px-0 md:hidden")}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="2" stroke-linecap="round" class="dark:stroke-neutral-400">
           {#if menuOpen}

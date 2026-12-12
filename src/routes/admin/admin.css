@@ -13,18 +13,18 @@
 .admin-field[aria-invalid="true"]:focus, .admin-field-error:focus { border-color: rgb(239 68 68); box-shadow: 0 0 0 3px rgb(239 68 68 / 0.1); }
 select.admin-field { appearance: none; padding-right: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 0.75rem; }
 
-.admin-primary-button, .admin-secondary-button, .admin-danger-button, .admin-danger-ghost-button { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: 0.375rem; padding: 0.5625rem 0.875rem; border-radius: 0.625rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.25rem; transition: background-color 150ms, border-color 150ms, color 150ms, opacity 150ms; }
-.admin-primary-button { background: #06b30c; color: white; }
-.admin-primary-button:hover { background: #059a0a; }
-.admin-secondary-button { border: 1px solid rgb(212 212 212); background: white; color: rgb(38 38 38); }
+.admin-primary-button, .admin-secondary-button, .admin-danger-button, .admin-danger-ghost-button { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: 0.375rem; padding: 0.5625rem 0.875rem; border-radius: 0.625rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.25rem; transition: background-color 150ms, border-color 150ms, color 150ms, opacity 150ms; }
+.admin-primary-button { background: #01b30b; color: white; text-shadow: 0 0.5px 0 #0a0a0b26; box-shadow: inset 0 0.5px 0 #ffffff40, inset 0 -1px 0 #0a0a0b08, 0 2px 5px -2px #007d0559, 0 0.5px 0 #0a0a0b12, 0 2px 3px -1px #0a0a0b0a, 0 0 0 0.5px #007d05; }
+.admin-primary-button:hover { background: #02a50c; }
+.admin-secondary-button { background: white; color: rgb(38 38 38); box-shadow: inset 0 -1px 0 #0a0a0b08, 0 0.5px 0 #0a0a0b12, 0 2px 3px -1px #0a0a0b0a, 0 0 0 0.5px #0a0a0b1a; }
 .admin-secondary-button:hover { background: rgb(250 250 250); }
-.admin-danger-button { background: rgb(220 38 38); color: white; }
+.admin-danger-button { background: rgb(220 38 38); color: white; box-shadow: inset 0 0.5px 0 #ffffff33, 0 1px 2px #0a0a0b1a; }
 .admin-danger-button:hover { background: rgb(185 28 28); }
 .admin-danger-ghost-button { color: rgb(220 38 38); }
 .admin-danger-ghost-button:hover { background: rgb(254 242 242); }
 .admin-primary-button:disabled, .admin-secondary-button:disabled, .admin-danger-button:disabled, .admin-danger-ghost-button:disabled { cursor: not-allowed; opacity: 0.4; }
 
-.admin-icon-button { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 1px solid rgb(229 229 229); border-radius: 0.5rem; color: rgb(115 115 115); transition: 150ms; }
+.admin-icon-button { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border-radius: 0.625rem; background: white; color: rgb(115 115 115); box-shadow: inset 0 -1px 0 #0a0a0b08, 0 0.5px 0 #0a0a0b12, 0 2px 3px -1px #0a0a0b0a, 0 0 0 0.5px #0a0a0b1a; transition: 150ms; }
 .admin-icon-button:hover { background: rgb(250 250 250); color: rgb(38 38 38); }
 .admin-badge, .status-badge, .admin-count { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1875rem 0.4375rem; border-radius: 0.5rem; background: rgb(245 245 245); color: rgb(82 82 82); font-size: 0.6875rem; font-weight: 600; line-height: 1rem; }
 .badge-update { background: rgb(239 246 255); color: rgb(29 78 216); }
@@ -40,15 +40,16 @@ select.admin-field { appearance: none; padding-right: 2.25rem; background-image:
 .asset-row, .release-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.625rem 0.75rem; border-radius: 0.75rem; transition: background-color 150ms; }
 .asset-row:hover, .release-row:hover { background: rgb(250 250 250); }
 
-.dark .admin-panel, .dark .admin-secondary-button, .dark .admin-count { border-color: rgb(64 64 64); background: rgb(38 38 38); }
+.dark .admin-panel, .dark .admin-count { border-color: rgb(64 64 64); background: rgb(38 38 38); }
+.dark .admin-secondary-button, .dark .admin-icon-button { background: rgb(38 38 38); color: rgb(245 245 245); box-shadow: inset 0 0.5px 0 #ffffff14, 0 1px 2px #00000040, 0 0 0 0.5px #ffffff1a; }
 .dark .admin-label { color: rgb(212 212 212); }
 .dark .admin-field { border-color: rgb(64 64 64); }
 .dark select.admin-field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 .dark .admin-field[aria-invalid="true"], .dark .admin-field-error { border-color: rgb(127 29 29); background: rgb(69 10 10 / 0.2); }
-.dark .admin-secondary-button { color: rgb(245 245 245); }
-.dark .admin-secondary-button:hover, .dark .admin-icon-button:hover, .dark .asset-row:hover, .dark .release-row:hover { background: rgb(38 38 38); }
+.dark .admin-secondary-button:hover, .dark .admin-icon-button:hover { background: rgb(64 64 64); }
+.dark .asset-row:hover, .dark .release-row:hover { background: rgb(38 38 38); }
 .dark .admin-danger-ghost-button:hover { background: rgb(69 10 10 / 0.25); }
-.dark .admin-icon-button, .dark .resource-card { border-color: rgb(64 64 64); }
+.dark .resource-card { border-color: rgb(64 64 64); }
 .dark .admin-badge { background: rgb(64 64 64); color: rgb(212 212 212); }
 .dark .badge-update { background: rgb(30 58 138 / 0.35); color: rgb(147 197 253); }
 .dark .badge-remove, .dark .status-error { background: rgb(127 29 29 / 0.3); color: rgb(252 165 165); }

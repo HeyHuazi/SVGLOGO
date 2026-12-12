@@ -1,10 +1,12 @@
 <!--
-  [INPUT]: 依赖静态插画 /images/empty.svg 与 Tally 点击按需弹窗属性
+  [INPUT]: 依赖静态插画 /images/empty.svg、@/ui/styles 统一按钮配方与 Tally 点击按需弹窗属性
   [OUTPUT]: 对外提供 EmptyState 空状态组件，剥离 29KB 内联 SVG 出首屏 JS 包
   [POS]: components 层的首页搜索无结果视图
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { buttonClass } from "@/ui/styles";
+
   export let searchTerm = "";
 </script>
 
@@ -26,11 +28,12 @@
     </p>
   </div>
   <button
+    type="button"
     data-tally-open="3qOv78"
     data-tally-align-left="1"
     data-tally-hide-title="1"
     data-tally-overlay="1"
-    class="flex h-8 items-center justify-center gap-1.5 rounded-[9.5px] bg-[#01B30B] px-3 text-xs font-medium text-white shadow-[#FFFFFF40_0px_0.5px_0px_inset,#0A0A0B08_0px_-1px_0px_inset,#007D0559_0px_2px_5px_-2px,#0A0A0B12_0px_0.5px_0px,#0A0A0B0A_0px_2px_3px_-1px,#007D05_0px_0px_0px_0.5px] transition-colors duration-150 [text-shadow:#0A0A0B26_0px_0.5px_0px] hover:bg-[#02A50C]"
+    class={buttonClass("primary", "sm")}
   >
     <span>提交反馈</span>
   </button>

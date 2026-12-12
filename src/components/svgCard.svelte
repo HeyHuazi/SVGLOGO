@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/utils/theme、CopySvg 与调用方图片优先级
+   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、CopySvg 与调用方图片优先级
    * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与 Wordmark 切换
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -9,6 +9,7 @@
   import { resolveStoredAsset } from "@/types/assets";
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
+  import { buttonClass } from "@/ui/styles";
   import { mode } from "@/utils/theme";
   import CopySvg from "./copySvg.svelte";
 
@@ -17,8 +18,7 @@
   export let imageLoadPriority: "high" | "normal" | "low" = "low";
 
   const dispatch = createEventDispatcher<{ download: iSVG }>();
-  const iconBtnClass =
-    "flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md p-2 text-[#737373] duration-100 hover:bg-neutral-200 dark:hover:bg-neutral-700/40";
+  const iconBtnClass = buttonClass("icon", "md");
 
   let wordmarkSvg = false;
   let imageFailed = false;

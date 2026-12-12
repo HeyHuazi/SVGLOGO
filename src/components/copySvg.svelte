@@ -1,5 +1,5 @@
 <!--
-  [INPUT]: 依赖 @/types/svg、@/types/assets、@/utils/getSvgContent、@/utils/svgExport、@/utils/clipboard 与 @/utils/toast
+  [INPUT]: 依赖 @/types/svg、@/types/assets、@/ui/styles、@/utils/getSvgContent、@/utils/svgExport、@/utils/clipboard 与 @/utils/toast
   [OUTPUT]: 对外提供零 bits-ui 依赖的 CopySvg 复制菜单组件，支持复制当前主题 SVG 源码或 PNG 位图到剪贴板
   [POS]: components 层的共享 SVG 复制组件，被 svgCard 消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -12,8 +12,7 @@
   import { svgToPngBlob } from "@/utils/svgExport";
   import { clipboard } from "@/utils/clipboard";
   import { toast } from "@/utils/toast";
-  import { buttonStyles } from "@/ui/styles";
-  import { cn } from "@/utils/cn";
+  import { buttonClass } from "@/ui/styles";
 
   export let iconSize = 16;
   export let iconStroke = 1.8;
@@ -77,7 +76,7 @@
     aria-label="复制 SVG 或 PNG"
     aria-expanded={open}
     on:click|stopPropagation={() => (open = !open)}
-    class="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md p-2 text-[#737373] duration-100 hover:bg-neutral-200 dark:hover:bg-neutral-700/40"
+    class={buttonClass("icon", "md")}
   >
     {#if open}
       <Icon name="x" size={iconSize} strokeWidth={iconStroke} />
@@ -90,11 +89,11 @@
 
   {#if open}
     <div
-      class="absolute bottom-full left-1/2 z-50 mb-1.5 flex w-36 -translate-x-1/2 flex-col space-y-2 rounded-lg border border-neutral-200 bg-white p-2 shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
+      class="absolute bottom-full left-1/2 z-50 mb-1.5 flex w-36 -translate-x-1/2 flex-col space-y-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
     >
       <button
         type="button"
-        class={cn(buttonStyles, "h-9 w-full justify-center rounded-md px-3 text-xs")}
+        class={buttonClass("surface", "sm", "w-full")}
         title={isWordmarkSvg ? "复制组合 SVG 到剪贴板" : "复制 SVG 到剪贴板"}
         on:click={copySvg}
       >
@@ -103,7 +102,7 @@
       </button>
       <button
         type="button"
-        class={cn(buttonStyles, "h-9 w-full justify-center rounded-md px-3 text-xs")}
+        class={buttonClass("surface", "sm", "w-full")}
         title="复制 PNG 到剪贴板"
         disabled={isLoading}
         on:click={copyPng}
