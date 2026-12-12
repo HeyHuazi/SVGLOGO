@@ -1,11 +1,12 @@
 <!--
-  [INPUT]: 依赖 @/data/changelog 的更新日志、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate
-  [OUTPUT]: 对外提供静态预渲染的关于页与更新日志，零 mdsvex/shiki/@tailwindcss/typography 依赖
+  [INPUT]: 依赖 @/data/changelog 的更新日志、@/ui/styles 的按钮配方、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate
+  [OUTPUT]: 对外提供静态预渲染的关于页与更新日志，零第三方 iframe 与 mdsvex 依赖
   [POS]: routes/about 的静态内容页
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
   import { changelogEntries } from "@/data/changelog";
+  import { buttonClass } from "@/ui/styles";
   import Navbar from "@/components/navbar.svelte";
   import Footer from "@/components/footer.svelte";
   import { afterNavigate } from "$app/navigation";
@@ -61,22 +62,36 @@
     </p>
   </section>
 
-  <section class="space-y-3">
+  <section class="space-y-4">
     <h2 class="text-2xl font-medium text-neutral-900 dark:text-white">支持我</h2>
     <p>
       👋 嗨！我是 <strong class="font-semibold text-neutral-900 dark:text-white">Huazi</strong> 如果这个项目对你有帮助，欢迎通过
       <a class="text-[#06B30C] underline underline-offset-4" href="https://afdian.com/a/heyhuazi" target="_blank" rel="noopener noreferrer">爱发电</a>支持我持续更新！
     </p>
-    <iframe
-      src="https://ifdian.net/leaflet?slug=heyhuazi"
-      width="640"
-      height="200"
-      loading="lazy"
-      scrolling="no"
-      frameborder="0"
-      title="爱发电支持"
-      class="my-4 max-w-full"
-    ></iframe>
+    <div class="flex flex-col justify-between gap-4 rounded-2xl border border-neutral-200/80 bg-[#FAFAFA] p-5 dark:border-neutral-800 dark:bg-neutral-800/60 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="/images/huazi.jpg"
+          alt="Huazi"
+          width="44"
+          height="44"
+          loading="lazy"
+          class="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/10"
+        />
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-neutral-900 dark:text-white">在爱发电赞助 SVGLOGO</p>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400">支持国内矢量 LOGO 持续收录、审核与服务器维护</p>
+        </div>
+      </div>
+      <a
+        href="https://afdian.com/a/heyhuazi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class={buttonClass("primary", "sm", "shrink-0 self-start sm:self-auto")}
+      >
+        前往爱发电赞助
+      </a>
+    </div>
   </section>
 
   <section class="space-y-3">
