@@ -16,7 +16,7 @@ AGENTS.md - 仓库级 Agent 协作宪法，定义人格、心法、平静镣铐�
 package.json - pnpm 10、Node 20 契约、质量脚本、SvelteKit 依赖与 SVG 流水线入口
 svelte.config.js - SvelteKit、Cloudflare adapter 与静态路由排除规则配置
 wrangler.toml - Cloudflare Pages 构建输出目录与 nodejs_compat 运行时配置
-vite.config.ts - Vite、别名、测试与构建配置入口
+vite.config.ts - Vite、别名、测试与构建配置入口；envPrefix PUBLIC_ 使 PUBLIC_* 注入客户端产物
 tailwind.config.js - Tailwind 主题、暗色模式与内容扫描配置
 postcss.config.js - Tailwind/PostCSS 管线配置
 prettier.config.cjs - Prettier 与 Tailwind 类名排序格式化配置
