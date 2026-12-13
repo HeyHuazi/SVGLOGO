@@ -804,3 +804,27 @@ items:
     wordmark: DRCB_wordmark.svg
     id: drcb
     addedAt: "2026-12-13"
+  - title: 广州农村商业银行
+    file: GRCB.svg
+    url: https://www.grcbank.com/
+    wordmark: GRCB_wordmark.svg
+    id: grcb
+    addedAt: "2026-12-13"
+  - title: 重庆农村商业银行
+    file: CQRCB.svg
+    url: https://www.cqrcb.com/
+    wordmark: CQRCB_wordmark.svg
+    id: cqrcb
+    addedAt: "2026-12-13"
+  - title: 常熟农村商业银行
+    file: CSRCB.svg
+    url: https://www.csrcbank.com/
+    wordmark: CSRCB_wordmark.svg
+    id: csrcb
+    addedAt: "2026-12-13"
+  - title: 张家港农村商业银行
+    file: ZRCB.svg
+    url: https://www.zrcbank.com/
+    wordmark: ZRCB_wordmark.svg
+    id: zrcb
+    addedAt: "2026-12-13"
