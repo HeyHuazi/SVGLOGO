@@ -37,10 +37,12 @@ items:
     file: YKYHB.svg
     url: http://www.coastalbank.cn/
     id: ykyhb
+    # 备注: 该行后并入辽沈银行（并入年份未在官方公开渠道核实）。历史条目保留原标识与链接。
   - title: 晋中银行
     file: JZB.svg
     url: https://www.shxibank.com/
     id: jzb
+    # 备注: 2021 年并入山西银行（原大同、长治、晋城、晋中、阳泉市商业银行新设合并，山西银行 2021-04-28 挂牌）。历史条目保留原标识。
   - title: 青海银行
     file: QHBANK.svg
     url: http://www.bankqh.com/
@@ -185,6 +187,7 @@ items:
     file: CTS.svg
     url: http://www.jzctb.com/
     id: cts
+    # 备注: 2022 年 5 月并入中原银行（经原银保监会批准，中原银行吸收合并洛阳银行、平顶山银行及焦作中旅银行）。历史条目保留原标识与链接。
   - title: 九江银行
     file: JJCCB.svg
     url: http://www.jjccb.com/
