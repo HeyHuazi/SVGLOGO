@@ -828,3 +828,9 @@ items:
     wordmark: ZRCB_wordmark.svg
     id: zrcb
     addedAt: "2026-12-13"
+  - title: 无锡农村商业银行
+    file: WXRCB.svg
+    url: https://www.wrcb.com.cn/
+    wordmark: WXRCB_wordmark.svg
+    id: wrcb
+    addedAt: "2026-12-13"
