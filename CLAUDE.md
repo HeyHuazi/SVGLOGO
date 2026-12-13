@@ -24,7 +24,7 @@ svgo.config.js - SVG 优化规则，服务 optimize:svg
 _headers - Cloudflare Pages 缓存策略（immutable 构建产物、静态资源、全量 JSON 与边缘 SWR 预渲染 HTML）
 _redirects - 自动生成的 Cloudflare Pages 边缘 301 重定向规则，承接旧 `/directory/*` 分类外链到 `/?category=`
 tsconfig.json - TypeScript/Svelte 检查入口，继承 .svelte-kit/tsconfig.json 并承载严格类型规则
-.env.example - 可选 AI 元数据建议（OpenAI 兼容）环境变量契约
+.env.example - 可选 AI 元数据建议（OpenAI 兼容）与可选 51LA 统计（PUBLIC_51LA_ID）环境变量契约
 </config>
 
 <architecture>
