@@ -14,7 +14,7 @@ export interface CategoryEntry {
 export const categories: CategoryEntry[] = [
   { name: "气象预警", slug: "气象预警", count: 218 },
   { name: "金融支付", slug: "金融支付", count: 161 },
-  { name: "大学校徽", slug: "大学校徽", count: 120 },
+  { name: "大学校徽", slug: "大学校徽", count: 141 },
   { name: "AI 产品", slug: "AI产品", count: 117 },
   { name: "企业组织", slug: "企业组织", count: 76 },
   { name: "航空公司", slug: "航空公司", count: 56 },

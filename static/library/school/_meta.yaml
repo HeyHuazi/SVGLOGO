@@ -123,8 +123,9 @@ items:
     id: cufe
   - title: 中国地质大学（武汉）
     file: CUG.svg
-    url: http://www.cugb.edu.cn
+    url: https://www.cug.edu.cn/
     id: cug
+    addedAt: "2026-12-13"
   - title: 中国石油大学（北京）
     file: CUP.svg
     url: http://www.cup.edu.cn
@@ -584,3 +585,127 @@ items:
     url: https://www.suat-sz.edu.cn/
     wordmark: zhenzhenligong_wordmark.svg
     id: zhenzhenligong
+  - title: 上海外国语大学
+    file: SISU.svg
+    url: https://www.shisu.edu.cn/
+    wordmark: SISU_wordmark.svg
+    id: sisu
+    addedAt: "2026-12-13"
+  - title: 哈尔滨工程大学
+    file: HEU.svg
+    url: https://www.heu.edu.cn/
+    wordmark: HEU_wordmark.svg
+    id: heu
+    addedAt: "2026-12-13"
+  - title: 延边大学
+    file: YBU.svg
+    url: https://www.ybu.edu.cn/
+    wordmark: YBU_wordmark.svg
+    id: ybu
+    addedAt: "2026-12-13"
+  - title: 华东理工大学
+    file: ECUST.svg
+    url: https://www.ecust.edu.cn/
+    wordmark: ECUST_wordmark.svg
+    id: ecust
+    addedAt: "2026-12-13"
+  - title: 上海财经大学
+    file: SUFE.svg
+    url: https://www.sufe.edu.cn/
+    wordmark: SUFE_wordmark.svg
+    id: sufe
+    addedAt: "2026-12-13"
+  - title: 上海中医药大学
+    file: SHUTCM.svg
+    url: https://www.shutcm.edu.cn/
+    wordmark: SHUTCM_wordmark.svg
+    id: shutcm
+    addedAt: "2026-12-13"
+  - title: 南京邮电大学
+    file: NJUPT.svg
+    url: https://www.njupt.edu.cn/
+    wordmark: NJUPT_wordmark.svg
+    id: njupt
+    addedAt: "2026-12-13"
+  - title: 东北师范大学
+    file: NENU.svg
+    url: https://www.nenu.edu.cn/
+    wordmark: NENU_wordmark.svg
+    id: nenu
+    addedAt: "2026-12-13"
+  - title: 东华大学
+    file: DHU.svg
+    url: https://www.dhu.edu.cn/
+    wordmark: DHU_wordmark.svg
+    id: dhu
+    addedAt: "2026-12-13"
+  - title: 天津工业大学
+    file: TGU.svg
+    url: https://www.tiangong.edu.cn/
+    wordmark: TGU_wordmark.svg
+    id: tgu
+    addedAt: "2026-12-13"
+  - title: 南京理工大学
+    file: NJUST.svg
+    url: https://www.njust.edu.cn/
+    wordmark: NJUST_wordmark.svg
+    id: njust
+    addedAt: "2026-12-13"
+  - title: 苏州大学
+    file: SUDA.svg
+    url: https://www.suda.edu.cn/
+    wordmark: SUDA_wordmark.svg
+    id: suda
+    addedAt: "2026-12-13"
+  - title: 华北电力大学
+    file: NCEPU.svg
+    url: https://www.ncepu.edu.cn/
+    wordmark: NCEPU_wordmark.svg
+    id: ncepu
+    addedAt: "2026-12-13"
+  - title: 河海大学
+    file: HHU.svg
+    url: https://www.hhu.edu.cn/
+    wordmark: HHU_wordmark.svg
+    id: hhu
+    addedAt: "2026-12-13"
+  - title: 上海音乐学院
+    file: SHCM.svg
+    url: https://www.shcmusic.edu.cn/
+    wordmark: SHCM_wordmark.svg
+    id: shcm
+    addedAt: "2026-12-13"
+  - title: 中国矿业大学
+    file: CUMT.svg
+    url: https://cumt.edu.cn/
+    wordmark: CUMT_wordmark.svg
+    id: cumt
+    addedAt: "2026-12-13"
+  - title: 长安大学
+    file: ChangAnDaXue.svg
+    url: https://www.chd.edu.cn/
+    wordmark: ChangAnDaXue_wordmark.svg
+    id: changandaxue
+    addedAt: "2026-12-13"
+  - title: 江南大学
+    file: JiangNanDaXue.svg
+    url: https://www.jiangnan.edu.cn/
+    wordmark: JiangNanDaXue_wordmark.svg
+    id: jiangnandaxue
+    addedAt: "2026-12-13"
+  - title: 上海海洋大学
+    file: SHOU.svg
+    url: https://www.shou.edu.cn/
+    wordmark: SHOU_wordmark.svg
+    id: shou
+    addedAt: "2026-12-13"
+  - title: 中国政法大学
+    file: CUPL_wordmark.svg
+    url: https://www.cupl.edu.cn/
+    id: cupl
+    addedAt: "2026-12-13"
+  - title: 上海大学
+    file: SHU.svg
+    url: https://www.shu.edu.cn/
+    id: shu
+    addedAt: "2026-12-13"

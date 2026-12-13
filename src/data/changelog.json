@@ -2,6 +2,129 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "version": "4.3.1",
+      "date": "2026.12.13",
+      "summary": "新增 21 所校徽，更新中国地质大学（武汉）校徽",
+      "changes": {
+        "added": [
+          {
+            "title": "上海外国语大学",
+            "filename": "SISU.svg",
+            "category": "school"
+          },
+          {
+            "title": "哈尔滨工程大学",
+            "filename": "HEU.svg",
+            "category": "school"
+          },
+          {
+            "title": "延边大学",
+            "filename": "YBU.svg",
+            "category": "school"
+          },
+          {
+            "title": "华东理工大学",
+            "filename": "ECUST.svg",
+            "category": "school"
+          },
+          {
+            "title": "上海财经大学",
+            "filename": "SUFE.svg",
+            "category": "school"
+          },
+          {
+            "title": "上海中医药大学",
+            "filename": "SHUTCM.svg",
+            "category": "school"
+          },
+          {
+            "title": "南京邮电大学",
+            "filename": "NJUPT.svg",
+            "category": "school"
+          },
+          {
+            "title": "东北师范大学",
+            "filename": "NENU.svg",
+            "category": "school"
+          },
+          {
+            "title": "东华大学",
+            "filename": "DHU.svg",
+            "category": "school"
+          },
+          {
+            "title": "天津工业大学",
+            "filename": "TGU.svg",
+            "category": "school"
+          },
+          {
+            "title": "南京理工大学",
+            "filename": "NJUST.svg",
+            "category": "school"
+          },
+          {
+            "title": "苏州大学",
+            "filename": "SUDA.svg",
+            "category": "school"
+          },
+          {
+            "title": "华北电力大学",
+            "filename": "NCEPU.svg",
+            "category": "school"
+          },
+          {
+            "title": "河海大学",
+            "filename": "HHU.svg",
+            "category": "school"
+          },
+          {
+            "title": "上海音乐学院",
+            "filename": "SHCM.svg",
+            "category": "school"
+          },
+          {
+            "title": "中国矿业大学",
+            "filename": "CUMT.svg",
+            "category": "school"
+          },
+          {
+            "title": "长安大学",
+            "filename": "ChangAnDaXue.svg",
+            "category": "school"
+          },
+          {
+            "title": "江南大学",
+            "filename": "JiangNanDaXue.svg",
+            "category": "school"
+          },
+          {
+            "title": "上海海洋大学",
+            "filename": "SHOU.svg",
+            "category": "school"
+          },
+          {
+            "title": "中国政法大学",
+            "filename": "CUPL_wordmark.svg",
+            "category": "school"
+          },
+          {
+            "title": "上海大学",
+            "filename": "SHU.svg",
+            "category": "school"
+          }
+        ],
+        "updated": [
+          {
+            "title": "中国地质大学（武汉）",
+            "filename": "CUG.svg",
+            "category": "school"
+          }
+        ],
+        "removed": []
+      },
+      "contributors": []
+    },
+    {
       "version": "4.3.0",
       "date": "2026.08.16",
       "summary": "新增 logo",
