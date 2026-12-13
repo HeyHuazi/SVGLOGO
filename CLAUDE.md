@@ -5,7 +5,7 @@ SvelteKit 2.5.7 + Svelte 4.2.15 + TypeScript 5.4.5 + Tailwind CSS 3.4.3 + Vite 5
 <directory>
 .github/ - GitHub Actions 质量门禁与 Logo 投稿 Issue 模板，验证干净 checkout、生成一致性、Cloudflare 构建并承接公共贡献入口
 src/ - 应用源码中枢，承载预渲染前台路由、零膨胀组件、首屏索引切片、服务端资产编译器、工具与 dev-only 维护后台 (8子目录: components, config, data, routes, server, types, ui, utils)
-scripts/ - SVG 库生成、扫描、尺寸门禁、viewBox 修复、品牌 id 迁移与统一 assets CLI（check/sync/summary），负责把 static/library 语义元数据折叠为运行时索引与静态 JSON
+scripts/ - SVG 库生成、扫描、尺寸门禁、viewBox 修复、品牌 id 迁移与统一 assets CLI（check/sync/summary/wordmark），负责把 static/library 语义元数据折叠为运行时索引与静态 JSON
 static/library/ - SVG 资产真相源，每个分类目录用 _meta.yaml 描述 logo 条目并由脚本编译为前端索引
 static/data/ - 构建期生成的全量 Logo 索引 svgs.json，供前台空闲预取与搜索/翻页按需拉取
 static/ - 静态公共资源，包含字体、图片、站点清单、robots 与自动生成的 sitemap
