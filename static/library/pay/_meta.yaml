@@ -792,3 +792,15 @@ items:
     file: Efund.svg
     url: https://www.efunds.com.cn
     id: efund
+  - title: 北京农商银行
+    file: BJRCB.svg
+    url: https://www.bjrcb.com/
+    wordmark: BJRCB_wordmark.svg
+    id: bjrcb
+    addedAt: "2026-12-13"
+  - title: 东莞农村商业银行
+    file: DRCB.svg
+    url: https://www.drcbank.com/
+    wordmark: DRCB_wordmark.svg
+    id: drcb
+    addedAt: "2026-12-13"
