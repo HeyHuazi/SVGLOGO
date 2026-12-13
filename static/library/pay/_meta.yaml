@@ -834,3 +834,10 @@ items:
     wordmark: WXRCB_wordmark.svg
     id: wrcb
     addedAt: "2026-12-13"
+  - title: 深圳农村商业银行
+    file: SZRCB.svg
+    url: https://www.4001961200.com.cn/
+    wordmark: SZRCB_wordmark.svg
+    id: szrcb
+    addedAt: "2026-12-13"
+    # 备注: Rebuilt from official website SVG, not the original Figma asset. 来源: https://www.4001961200.com.cn/themes/szrcb/logo.svg（横版）与 https://www.4001961200.com.cn/themes/szrcb/images/icons/icon-logo.svg（主标）
