@@ -1,7 +1,7 @@
 /*
- * [INPUT]: 依赖 package.json 脚本门禁（spawn 编排）、static/library 全量 _meta.yaml 与磁盘 SVG 清单
- * [OUTPUT]: 提供 pnpm assets CLI：check 编排全部只读门禁、sync 再生前端索引、summary 输出全库健康扫描
- * [POS]: scripts 的统一资产工作台入口，收拢日常维护命令；只读诊断 + 显式再生，不提供隐式写入
+ * [INPUT]: 依赖 package.json 门禁、资产元数据与 normalize-wordmarks 的画布规范化入口
+ * [OUTPUT]: 提供 pnpm assets CLI：check 编排全部只读门禁、sync 再生前端索引、summary 输出全库健康扫描、wordmark 规范化字标画布
+ * [POS]: scripts 的统一资产 CLI，分派诊断、索引再生与字标画布规范化
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -10,6 +10,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import * as YAML from "yaml";
+import { normalizeWordmarks } from "./normalize-wordmarks";
 
 const LIBRARY_DIR = "static/library";
 type MetaItem = { id?: string; title: string; file: string | { light: string; dark: string }; wordmark?: string | { light: string; dark: string } };
@@ -59,6 +60,11 @@ const cmd = process.argv[2];
   if (cmd === "check") return runAll(["check:library", "check:generated", "check:size", "check:static"]);
   if (cmd === "sync") return runAll(["generate:svg"]);
   if (cmd === "summary") return summary();
-  console.log("用法: pnpm assets <check|sync|summary>");
+  if (cmd === "wordmark") return normalizeWordmarks(process.argv.slice(3), LIBRARY_DIR);
+  console.log("用法: pnpm assets <check|sync|summary|wordmark>");
+  console.log("字标: pnpm assets wordmark [SVG 文件或目录...] [--write]");
   return 1;
-})().then((code) => (process.exitCode = code));
+})().then((code) => (process.exitCode = code)).catch((error: Error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
