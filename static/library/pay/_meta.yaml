@@ -257,8 +257,10 @@ items:
     id: qdccb
   - title: 宁波东海银行
     file: NDHB.svg
-    url: http://www.ndhb.cn/
+    url: https://www.ndhb.cn/
+    wordmark: NDHB_wordmark.svg
     id: ndhb
+    # 备注: 横版为 bitmap-traced from official website（官方仅提供位图），来源 https://www.ndhb.cn/nbdhbchina/fileDir/resource/cms/2025/04/img_pc_site/logo-831-202504.png
   - title: 丹东银行
     file: BODD.svg
     url: http://dandongbank.com/
