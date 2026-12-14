@@ -191,3 +191,8 @@ items:
     submitter: Gabriel Zhu
     addedAt: 2026-07-10
     id: iqiyi
+  - title: 酷喵TV
+    file: KumiaoTV.svg
+    url: https://www.youku.com/
+    addedAt: 2026-12-14
+    id: kumiaotv
