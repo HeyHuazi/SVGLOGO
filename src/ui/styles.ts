@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 @/utils/cn 拼接 Tailwind 类名，承载全站前台按钮的统一设计令牌与变体配方
- * [OUTPUT]: 对外提供 buttonClass（primary / surface / ghost / icon 变体与 sm / md 尺寸）、segmentActiveClass 与 navLinkStyles
+ * [OUTPUT]: 对外提供 buttonClass（primary / surface / ghost / icon 变体与 sm / md / icon-sm / icon-md 尺寸）、segmentActiveClass 与 navLinkStyles
  * [POS]: ui 的唯一按钮样式真相源，被导航栏、分类侧栏、卡片、复制菜单、下载弹窗、空状态、首页与错误页共同消费
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -8,7 +8,7 @@
 import { cn } from "@/utils/cn";
 
 export type ButtonVariant = "primary" | "surface" | "ghost" | "icon";
-export type ButtonSize = "sm" | "md";
+export type ButtonSize = "sm" | "md" | "icon-sm" | "icon-md";
 
 const BUTTON_BASE =
   "inline-flex items-center justify-center rounded-[10px] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50";
@@ -28,12 +28,12 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
     "bg-transparent text-neutral-500 hover:bg-neutral-200/70 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700/50 dark:hover:text-neutral-100",
 };
 
-const BUTTON_SIZES: Record<ButtonSize, string> = {
+const BUTTON_SIZES: Record<"sm" | "md", string> = {
   sm: "h-8 gap-1.5 px-3 text-xs",
   md: "h-10 gap-2 px-4 text-sm",
 };
 
-const ICON_BUTTON_SIZES: Record<ButtonSize, string> = {
+const ICON_BUTTON_SIZES: Record<"sm" | "md", string> = {
   sm: "h-8 w-8 p-0",
   md: "h-9 w-9 p-0",
 };
@@ -43,7 +43,10 @@ export function buttonClass(
   size: ButtonSize = "sm",
   extra?: string,
 ): string {
-  const sizeClass = variant === "icon" ? ICON_BUTTON_SIZES[size] : BUTTON_SIZES[size];
+  // cn 只做拼接不解决类名冲突，图标尺寸必须整块选用，禁止用 px-0/w-8 覆盖含 px-3 的文字尺寸
+  const iconSized = variant === "icon" || size.startsWith("icon-");
+  const iconKey: "sm" | "md" = size === "icon-md" || size === "md" ? "md" : "sm";
+  const sizeClass = iconSized ? ICON_BUTTON_SIZES[iconKey] : BUTTON_SIZES[size as "sm" | "md"];
   return cn(BUTTON_BASE, BUTTON_VARIANTS[variant], sizeClass, extra);
 }
 
