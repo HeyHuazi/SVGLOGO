@@ -296,7 +296,7 @@
   <button
     type="button"
     on:click={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-    class={buttonClass("surface", "md", "fixed bottom-24 right-6 z-40 w-10 px-0 transition-transform duration-200 hover:scale-105 active:scale-95 md:bottom-8 md:right-8")}
+    class={buttonClass("surface", "icon-md", "fixed bottom-24 right-6 z-40 transition-transform duration-200 hover:scale-105 active:scale-95 md:bottom-8 md:right-8")}
     aria-label="回到顶部"
   >
     <Icon name="arrow-up" size={20} class="text-neutral-600 dark:text-neutral-300" />
