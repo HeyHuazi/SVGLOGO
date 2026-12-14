@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 $app/stores 的 page、$app/navigation 的 goto、@/ui/styles 与 svelte 生命周期
+  [INPUT]: 依赖 $app/stores 的 page、$app/navigation 的 goto、@/ui/styles 与 svelte 生命周期，复用共享动效时序。
   [OUTPUT]: 对外提供 SvelteKit 全局错误页，支持 404 倒计时回首页与插画拖拽彩蛋
   [POS]: routes 层的全局错误边界，承接 SvelteKit 异常
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, surface } from "@/ui/motion";
   import { page } from "$app/stores";
   import { goto } from "$app/navigation";
   import { onMount, onDestroy } from "svelte";
@@ -79,7 +80,7 @@
     <p class="mb-1 text-[20px] font-medium leading-7 text-black dark:text-white">{config.title}</p>
     <p class="mb-2 text-sm leading-5 text-[#4B5563] dark:text-neutral-400">{config.description}</p>
     {#if status === 404}
-      <p class="mb-6 text-xs text-neutral-400 dark:text-neutral-500">{countdown}秒后将返回首页</p>
+      <p class="mb-6 text-xs text-neutral-400 dark:text-neutral-500">{#key countdown}<span use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }}>{countdown}</span>{/key}秒后将返回首页</p>
     {:else}
       <div class="mb-6"></div>
     {/if}

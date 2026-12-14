@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --motion-toolbar-material {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: true;
+}
+
 @property --beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -31,11 +37,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    * { scroll-behavior: auto !important; }
+    :not([data-motion-surface]), *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 
@@ -57,4 +63,66 @@
   font-family: "GeistMono";
   src: url("/fonts/GeistMonoVariableVF.woff2") format("woff2");
   font-display: swap;
+}
+
+/* 页面后退和路由快照共享同一外层，原生弹窗保留顶层焦点行为。 */
+.motion-page {
+  transform-origin: center center;
+  transition: scale 360ms cubic-bezier(.2,.9,.1,1), filter 360ms cubic-bezier(.2,.9,.1,1);
+}
+html:has(dialog[data-motion-modal][open]:not([data-motion-closing])) .motion-page {
+  scale: .95;
+  filter: blur(4px);
+}
+dialog[data-motion-modal]::backdrop {
+  opacity: 0;
+  transition: opacity 160ms ease-in;
+}
+dialog[data-motion-modal]:not([data-motion-closing])::backdrop {
+  opacity: 1;
+  transition: opacity 180ms ease-out;
+}
+@starting-style {
+  dialog[data-motion-modal]:not([data-motion-closing])::backdrop { opacity: 0; }
+}
+.motion-modal-open .motion-dialog-inner {
+  animation: motion-content 155ms cubic-bezier(.22,1,.36,1) 25ms both;
+}
+@keyframes motion-content {
+  from { translate: -8px 0; opacity: .72; }
+  to { translate: 0 0; opacity: 1; }
+}
+html[data-motion-route]::view-transition-group(root) { animation: none; }
+html[data-motion-route]::view-transition-old(root) {
+  animation: motion-route-out var(--motion-route-out,120ms) ease-in both;
+}
+html[data-motion-route]::view-transition-new(root) {
+  animation: motion-route-in var(--motion-route-in,240ms) cubic-bezier(.22,1,.36,1) both,
+             motion-route-opacity var(--motion-route-opacity,160ms) ease-out both;
+}
+@keyframes motion-route-out { to { opacity: 0; translate: calc(-1 * var(--motion-route-shift,8px)) 0; } }
+@keyframes motion-route-in { from { translate: var(--motion-route-shift,8px) 0; scale: .99; } }
+@keyframes motion-route-opacity { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html:has(dialog[data-motion-modal][open]) .motion-page { scale: none; filter: none; }
+  .motion-modal-open .motion-dialog-inner { animation: none; }
+  html[data-motion-route]::view-transition-old(root) { animation: motion-route-opacity 100ms ease-in reverse both !important; }
+  html[data-motion-route]::view-transition-new(root) { animation: motion-route-opacity 100ms ease-out both !important; }
+}
+
+[data-motion-expand] > * {
+  translate: 0 var(--motion-expand-offset, 0px);
+  opacity: var(--motion-expand-opacity, 1);
+}
+@media (min-width: 1024px) {
+  .motion-import {
+    grid-template-columns: minmax(0,1fr) minmax(0px,0fr);
+    column-gap: 0;
+    transition: grid-template-columns var(--motion-accordion-time,280ms) cubic-bezier(.22,1,.36,1),
+                column-gap var(--motion-accordion-time,280ms) cubic-bezier(.22,1,.36,1);
+  }
+  .motion-import-expanded {
+    grid-template-columns: minmax(0,1.45fr) minmax(300px,.65fr);
+    column-gap: 1rem;
+  }
 }

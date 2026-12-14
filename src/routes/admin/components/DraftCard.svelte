@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 routes/admin/types 的变体品牌草稿、types/assets 资源枚举、分类数据、svg-layout 只读诊断与父页面资源/元数据回调
+  [INPUT]: 依赖 routes/admin/types 的变体品牌草稿、types/assets 资源枚举、分类数据、svg-layout 只读诊断与父页面资源/元数据回调，复用共享动效时序。
   [OUTPUT]: 对外提供单品牌草稿编辑卡，编辑 single/themed 主 Logo、可选 Wordmark、槽位互换、冲突转更新、元数据与折叠的高级文件名/写入路径，并展示留白诊断
   [POS]: routes/admin/components 的草稿编辑单元；操作类型由显式既有品牌目标派生，普通流程只填元数据，高级字段仅在异常时展开
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, overlayIn, overlayOut, surface, motionTokens, motionRate, settleCurve } from "@/ui/motion";
   import { listVariantValues, type AssetVariant } from "@/types/assets";
   import AdminIcon from "./AdminIcon.svelte";
   import type { AdminCategory, Draft, ExistingAsset, SvgResource } from "../types";
@@ -104,20 +105,20 @@
         </div>
 
         {#if slot.variant}
-          <div class="grid gap-3" class:grid-cols-2={slot.variant.kind === "themed"}>
+          <div use:surface={{ kind: "accordion" }} in:enter|local={{ kind: "accordion" }} class="grid gap-3" class:grid-cols-2={slot.variant.kind === "themed"}>
             {#each slotEntries(slot.variant) as entry}
               {@const hint = hintFor(entry.resource.file)}
               <div>
                 <p class="mb-1.5 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">{entry.label}</p>
                 <div class="asset-preview" class:bg-neutral-800={entry.slot === "dark"}>
-                  <img src={entry.resource.preview} alt={`${draft.title} ${entry.label}`} class="max-h-full max-w-full" />
+                  {#key entry.resource.preview}<img use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }} src={entry.resource.preview} alt={`${draft.title} ${entry.label}`} class="max-h-full max-w-full" />{/key}
                 </div>
-                {#if hint.text}<p class="mt-1.5 text-[11px] leading-4 {toneClass[hint.tone]}">{hint.text}</p>{/if}
+                {#if hint.text}<p use:surface={{ kind: "accordion" }} in:overlayIn|local={{ kind: "accordion" }} out:overlayOut|local={{ kind: "accordion" }} class="mt-1.5 text-[11px] leading-4 {toneClass[hint.tone]}">{hint.text}</p>{/if}
               </div>
             {/each}
           </div>
         {:else}
-          <div class="wordmark-empty"><AdminIcon name="upload" size={18} /><span class="font-medium text-neutral-700 dark:text-neutral-200">添加关联 Wordmark</span><span>可选择单一版本或完整 light/dark 对</span></div>
+          <div use:surface={{ kind: "accordion" }} in:enter|local={{ kind: "accordion" }} class="wordmark-empty"><AdminIcon name="upload" size={18} /><span class="font-medium text-neutral-700 dark:text-neutral-200">添加关联 Wordmark</span><span>可选择单一版本或完整 light/dark 对</span></div>
         {/if}
 
         <div class="mt-3 grid grid-cols-2 gap-2">
@@ -142,17 +143,17 @@
       </div>
 
       {#if suggestions}
-        <div class="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-3 dark:border-sky-900/60 dark:bg-sky-950/25">
+        <div use:surface={{ kind: "accordion" }} in:overlayIn|local={{ kind: "accordion" }} out:overlayOut|local={{ kind: "accordion" }} class="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-3 dark:border-sky-900/60 dark:bg-sky-950/25">
           <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-300"><AdminIcon name="sparkles" size={14} />AI 建议（需确认后生效）</p>
           <ul class="space-y-1.5 text-xs text-sky-800 dark:text-sky-200">
             {#if suggestions.title && suggestions.title !== draft.title}
-              <li class="flex items-center justify-between gap-2"><span>标题 → <b>{suggestions.title}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { title: String(suggestions?.title) })}>应用</button></li>
+              <li use:surface={{ kind: "list", index: 0 }} transition:enter|local={{ kind: "list", index: 0, height: true }} class="flex items-center justify-between gap-2"><span>标题 → <b>{suggestions.title}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { title: String(suggestions?.title) })}>应用</button></li>
             {/if}
             {#if suggestions.category && suggestions.category !== draft.category}
-              <li class="flex items-center justify-between gap-2"><span>分类 → <b>{categoryName(suggestions.category)}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { category: String(suggestions?.category) })}>应用</button></li>
+              <li use:surface={{ kind: "list", index: 1 }} transition:enter|local={{ kind: "list", index: 1, height: true }} class="flex items-center justify-between gap-2"><span>分类 → <b>{categoryName(suggestions.category)}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { category: String(suggestions?.category) })}>应用</button></li>
             {/if}
             {#if suggestions.url && suggestions.url !== draft.url}
-              <li class="flex items-center justify-between gap-2"><span class="truncate">官网 → <b>{suggestions.url}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { url: String(suggestions?.url) })}>应用</button></li>
+              <li use:surface={{ kind: "list", index: 2 }} transition:enter|local={{ kind: "list", index: 2, height: true }} class="flex items-center justify-between gap-2"><span class="truncate">官网 → <b>{suggestions.url}</b></span><button type="button" class="shrink-0 font-medium text-sky-600 hover:underline dark:text-sky-400" on:click={() => updateDraft(draft.id, { url: String(suggestions?.url) })}>应用</button></li>
             {/if}
             {#if !suggestionFields.length}<li class="text-sky-700/70 dark:text-sky-300/70">暂无可采纳的差异建议。</li>{/if}
           </ul>
@@ -161,11 +162,13 @@
 
       <button type="button" on:click={() => (advancedOverride = !advancedVisible)} class="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-neutral-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 transition hover:text-neutral-600 dark:bg-neutral-900/70 dark:hover:text-neutral-300" aria-expanded={advancedVisible}>
         <span>高级选项（文件名与写入位置）{fileIssues ? " · 需要修正" : ""}</span>
-        <AdminIcon name="chevron-down" size={14} class="transition-transform {advancedVisible ? 'rotate-180' : ''}" />
+        <span style="transition-duration: {$motionTokens.accordion.duration * $motionTokens.accordion.speed / $motionRate}ms; transition-timing-function: {settleCurve}" class="transition-transform {advancedVisible ? 'rotate-180' : ''}">
+          <AdminIcon name="chevron-down" size={14} />
+        </span>
       </button>
 
       {#if advancedVisible}
-        <div class="mt-2 rounded-xl bg-neutral-50 p-3 dark:bg-neutral-900/70">
+        <div use:surface={{ kind: "accordion" }} in:overlayIn|local={{ kind: "accordion" }} out:overlayOut|local={{ kind: "accordion" }} class="mt-2 rounded-xl bg-neutral-50 p-3 dark:bg-neutral-900/70">
           <div class="grid gap-2 sm:grid-cols-2">
             {#each slotEntries(draft.primary) as entry}
               <label class="admin-label">主 Logo · {entry.label}<input value={displayFilename(entry.resource.filename)} on:input={(e) => updateResourceFilename(draft.id, "primary", entry.slot, toFullFilename(e.currentTarget.value))} class={fieldClass(primaryError)} /></label>
@@ -183,11 +186,11 @@
       {/if}
 
       {#if errors.length}
-        <div class="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 dark:border-red-900/70 dark:bg-red-950/25">
+        <div use:surface={{ kind: "accordion" }} in:overlayIn|local={{ kind: "accordion" }} out:overlayOut|local={{ kind: "accordion" }} class="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 dark:border-red-900/70 dark:bg-red-950/25">
           <p class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-red-700 dark:text-red-300"><AdminIcon name="alert-circle" size={14} />入库前需要修正</p>
           <ul class="space-y-1 text-xs text-red-600 dark:text-red-400">{#each errors as error}<li>• {error}</li>{/each}</ul>
           {#if conflictTarget && draft.operation === "add"}
-            <button type="button" on:click={() => convertToUpdate(draft.id, conflictTarget)} class="mt-2.5 flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 dark:border-red-900/60 dark:bg-neutral-900 dark:text-red-400 dark:hover:bg-red-950/30">
+            <button use:surface={{ kind: "toast" }} transition:enter|local={{ kind: "toast", height: true }} type="button" on:click={() => convertToUpdate(draft.id, conflictTarget)} class="mt-2.5 flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-300 hover:bg-red-50 dark:border-red-900/60 dark:bg-neutral-900 dark:text-red-400 dark:hover:bg-red-950/30">
               <AdminIcon name="refresh-cw" size={13} />转为更新“{conflictTarget.title}”（{categoryName(conflictTarget.category)}）
             </button>
           {/if}

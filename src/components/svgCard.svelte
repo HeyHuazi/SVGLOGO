@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { enter, surface } from "@/ui/motion";
   /**
-   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、CopySvg 与调用方图片优先级
+   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、CopySvg 与调用方图片优先级，复用共享动效时序。
    * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与交互时预解码的 Wordmark 切换
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -80,9 +81,12 @@
     class="relative flex min-h-[86px] w-full flex-1 items-center justify-center rounded-t-[15px] bg-[radial-gradient(ellipse_54.24%_130.95%_at_50%_50.3%,#FFFFFF,#F5F5F5)] px-5 py-5 dark:bg-[radial-gradient(circle_farthest-corner_at_50%_50%,#2A2C2D,#252728)]"
   >
     {#if imageFailed}
-      <p class="text-xs text-neutral-400 dark:text-neutral-500">预览加载失败</p>
+      <p use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }} class="text-xs text-neutral-400 dark:text-neutral-500">预览加载失败</p>
     {:else}
+      {#key imgSrc}
       <img
+        use:surface={{ kind: "page" }}
+        in:enter|local={{ kind: "page" }}
         class="max-h-[36px] max-w-[148px] select-none object-contain"
         src={imgSrc}
         alt={svgInfo.title}
@@ -94,6 +98,7 @@
         decoding="async"
         on:error={() => (imageFailed = true)}
       />
+      {/key}
     {/if}
   </div>
 

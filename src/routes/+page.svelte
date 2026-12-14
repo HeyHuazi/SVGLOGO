@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/ui/styles、@/utils/pinyin 按需搜索与组件层视图
+  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/ui/styles、@/utils/pinyin 按需搜索与组件层视图，复用共享动效时序。
   [OUTPUT]: 对外提供静态预渲染首页，首屏零请求出图，支持按需拉取全量索引、搜索/分类/排序/渐进加载与单实例下载弹窗
   [POS]: routes 层的核心首页，协调首屏极速渲染、O(1) 分页切片与全站唯一 DownloadSvg 弹窗实例
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, surface, layout, reducedMotion } from "@/ui/motion";
   import { onMount, onDestroy } from "svelte";
   import { browser } from "$app/environment";
   import { initialSvgs, totalSvgCount, loadAllSvgs } from "@/data";
@@ -121,7 +122,7 @@
     if (searchTerm.trim()) {
       ensureCatalog();
       ensurePinyin();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
     }
   }
 
@@ -132,7 +133,7 @@
     syncUrl();
     ensureCatalog();
     requestAnimationFrame(() =>
-      document.getElementById("results-header")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      document.getElementById("results-header")?.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" }),
     );
   }
 
@@ -235,7 +236,8 @@
           id="results-header"
           class="sticky top-16 z-10 mb-4 flex items-center justify-between bg-[#FAFAFA] py-2 dark:bg-neutral-900 md:top-20"
         >
-          <p class="text-sm font-medium text-neutral-800 dark:text-neutral-300">
+          {#key `${searchTerm}:${selectedCategory}:${totalCount}`}
+          <p use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }} class="text-sm font-medium text-neutral-800 dark:text-neutral-300">
             {#if searchTerm}
               搜索 "{searchTerm}" 找到 {totalCount} 个结果
             {:else if selectedCategory !== "全部"}
@@ -244,34 +246,39 @@
               共 {totalCount} 个矢量标志
             {/if}
           </p>
+          {/key}
           <button
             type="button"
             on:click={toggleSort}
             class={buttonClass("ghost", "sm")}
             aria-label={sortBy === "recent" ? "切换为默认排序" : "切换为最近更新"}
           >
+            {#key sortBy}<span class="inline-flex items-center gap-1.5" use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }}>
             <Icon name={sortBy === "recent" ? "sort-desc" : "sort-asc"} size={16} strokeWidth={2} class="text-neutral-400 dark:text-neutral-500" />
             <span>{sortBy === "recent" ? "最近更新" : "默认排序"}</span>
+            </span>{/key}
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div use:layout={"list"} class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {#each visibleSvgs as svg, i (svg.id ?? svg.title)}
+            <div class="min-w-0" use:surface={{ kind: "list", index: i }} transition:enter|local={{ kind: "list", index: i % GRID_COLUMNS }}>
             <SvgCard
               svgInfo={svg}
               imageLoadPriority={getImageLoadPriority(i)}
               showGroup={selectedCategory === "全部" && isSearching}
               on:download={(e) => (activeDownloadSvg = e.detail)}
             />
+            </div>
           {/each}
         </div>
 
         {#if visibleSvgs.length === 0}
-          <EmptyState {searchTerm} />
+          <div use:surface={{ kind: "page" }} transition:enter|local={{ kind: "page" }}><EmptyState {searchTerm} /></div>
         {/if}
 
         {#if totalCount > visibleSvgs.length}
-          <div class="mt-8 flex items-center justify-center">
+          <div use:surface={{ kind: "list" }} transition:enter|local={{ kind: "list", height: true }} class="mt-8 flex items-center justify-center">
             <button
               type="button"
               on:click={loadMore}
@@ -295,8 +302,10 @@
 {#if showScrollTop}
   <button
     type="button"
-    on:click={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    on:click={() => window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" })}
     class={buttonClass("surface", "icon-md", "fixed bottom-24 right-6 z-40 transition-transform duration-200 hover:scale-105 active:scale-95 md:bottom-8 md:right-8")}
+    use:surface={{ kind: "tooltip", direction: "up" }}
+    transition:enter|local={{ kind: "tooltip", direction: "up" }}
     aria-label="回到顶部"
   >
     <Icon name="arrow-up" size={20} class="text-neutral-600 dark:text-neutral-300" />

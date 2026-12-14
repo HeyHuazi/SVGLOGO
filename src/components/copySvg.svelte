@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 @/types/svg、@/types/assets、@/ui/styles、@/utils/getSvgContent、@/utils/svgExport、@/utils/clipboard 与 @/utils/toast
+  [INPUT]: 依赖 @/types/svg、@/types/assets、@/ui/styles、@/utils/getSvgContent、@/utils/svgExport、@/utils/clipboard 与 @/utils/toast，复用共享动效时序。
   [OUTPUT]: 对外提供零 bits-ui 依赖的 CopySvg 复制菜单组件，支持复制当前主题 SVG 源码或 PNG 位图到剪贴板
   [POS]: components 层的共享 SVG 复制组件，被 svgCard 消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { overlayIn, overlayOut, surface, contentMotion } from "@/ui/motion";
   import { resolveStoredAsset } from "@/types/assets";
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
@@ -58,6 +59,7 @@
   }
 
   function handleWindowClick(event: MouseEvent) {
+    if (import.meta.env.DEV && event.target instanceof Element && event.target.closest("[data-motion-tuner]")) return;
     if (open && rootEl && !rootEl.contains(event.target as Node)) open = false;
   }
 </script>
@@ -89,7 +91,11 @@
 
   {#if open}
     <div
-      class="absolute bottom-full left-1/2 z-50 mb-1.5 flex w-36 -translate-x-1/2 flex-col space-y-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
+      use:surface={{ kind: "menu", direction: "up" }}
+      use:contentMotion
+      in:overlayIn|local={{ kind: "menu", direction: "up" }}
+      out:overlayOut|local={{ kind: "menu", direction: "up" }}
+      class="motion-menu absolute bottom-full left-1/2 z-50 mb-1.5 flex w-36 -translate-x-1/2 flex-col space-y-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
     >
       <button
         type="button"

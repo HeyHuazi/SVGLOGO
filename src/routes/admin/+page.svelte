@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { enter, overlayIn, overlayOut, surface, layout, toolbar, motionTokens, motionRate } from "@/ui/motion";
   /**
-   * [INPUT]: 依赖 /admin 本地品牌资产、分类、发布数据、后台客户端 API、草稿状态/规则模块、Navbar、局部工作台组件和 @/utils/toast
+   * [INPUT]: 依赖 /admin 本地品牌资产、分类、发布数据、后台客户端 API、草稿状态/规则模块、Navbar、局部工作台组件和 @/utils/toast，复用共享动效时序。
    * [OUTPUT]: 对外提供 dev-only 品牌资产工作台；编排新增/更新草稿、即时预检、批量原子入库、可恢复发布草稿与只读资产检索
    * [POS]: routes/admin 的独立维护界面；页面持有跨面板工作流状态，文件匹配与传输细节由 lib 客户端领域层分担
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -229,7 +230,8 @@
       </div>
     </header>
 
-    <section class:lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,.65fr)]={drafts.length} class="grid gap-4" aria-label="品牌 SVG 导入">
+    <section class:motion-import-expanded={drafts.length > 0} class="motion-import grid gap-y-4" aria-label="品牌 SVG 导入"
+      style:--motion-accordion-time={`${(drafts.length ? $motionTokens.accordion.duration : 200) * $motionTokens.accordion.speed / $motionRate}ms`}>
       <div
         role="region"
         aria-label="SVG 文件拖放区"
@@ -253,7 +255,7 @@
       </div>
 
       {#if drafts.length}
-        <aside class="admin-panel p-4">
+        <aside use:surface={{ kind: "accordion" }} in:overlayIn|local={{ kind: "accordion" }} out:overlayOut|local={{ kind: "accordion" }} class="admin-panel p-4">
           <div class="flex items-center justify-between gap-3">
             <div><h2 class="text-sm font-semibold">批量默认值</h2><p class="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">只覆盖分类和非空贡献者。</p></div>
             <AdminIcon name="shield-check" size={18} class="text-neutral-400" />
@@ -268,15 +270,15 @@
     </section>
 
     {#if drafts.length}
-      <section class="space-y-3" aria-labelledby="draft-list-title">
-        <div class="sticky top-2 z-20 flex flex-col gap-3 rounded-2xl border border-neutral-200 bg-white/95 p-3 shadow-lg shadow-black/[0.04] backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/95 sm:flex-row sm:items-center sm:justify-between">
-          <div class="px-1">
+      <section use:layout={"list"} class="space-y-3" aria-labelledby="draft-list-title">
+        <div use:toolbar transition:enter|local={{ kind: "toolbar" }} class="sticky top-2 z-20 flex flex-col gap-3 rounded-2xl border border-neutral-200 bg-white/95 p-3 shadow-lg shadow-black/[0.04] backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/95 sm:flex-row sm:items-center sm:justify-between">
+          <div data-motion-toolbar class="px-1">
             <h2 id="draft-list-title" class="text-base font-semibold">待入库品牌</h2>
             <p class="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
               {drafts.length} 个品牌 / {draftFileCount} 个 SVG · {invalidCount ? `${invalidCount} 个品牌需要修正` : "预检通过，整批全部成功或全部回滚"}
             </p>
           </div>
-          <div class="flex gap-2">
+          <div data-motion-toolbar class="flex gap-2">
             <button type="button" on:click={clearDrafts} disabled={uploading} class="admin-secondary-button flex-1 sm:flex-none">清空草稿</button>
             <button type="button" on:click={ingestDrafts} disabled={uploading || invalidCount > 0} class="admin-primary-button flex-1 sm:flex-none">
               {uploading ? "写入中…" : `批量入库 ${drafts.length} 个品牌`}
@@ -285,12 +287,14 @@
         </div>
 
         {#each drafts as draft, index (draft.id)}
+          <div use:surface={{ kind: "list", index }} transition:enter|local={{ kind: "list", index, height: true }}>
           <DraftCard
             {draft} {index} errors={draftErrors[index]} {categories}
             conflictTarget={findConflictTarget(draft, assets)}
             {updateDraft} {updateResourceFilename} {chooseResource} {removeWordmark} {convertToUpdate} {swapSlots} {removeDraft} {requestSuggestions}
             suggestions={suggestionsByDraft[draft.id]} suggesting={suggestingId === draft.id}
           />
+          </div>
         {/each}
       </section>
     {/if}

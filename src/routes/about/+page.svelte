@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 @/data/changelog 的更新日志、@/ui/styles 的按钮配方、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate
+  [INPUT]: 依赖 @/data/changelog 的更新日志、@/ui/styles 的按钮配方、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate，复用共享动效时序。
   [OUTPUT]: 对外提供静态预渲染的关于页与更新日志，零第三方 iframe 与 mdsvex 依赖
   [POS]: routes/about 的静态内容页
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { visibleList } from "@/ui/motion";
   import { changelogEntries } from "@/data/changelog";
   import { buttonClass } from "@/ui/styles";
   import Navbar from "@/components/navbar.svelte";
@@ -113,8 +114,8 @@
 <section class="mx-auto max-w-3xl px-4 pb-16">
   <h2 class="mb-8 text-2xl font-bold text-neutral-900 dark:text-white" id="更新日志">更新日志</h2>
   <div class="space-y-8">
-    {#each changelogEntries as entry}
-      <div>
+    {#each changelogEntries as entry, index}
+      <div use:visibleList={index}>
         <h3 class="mb-3 text-lg font-semibold text-neutral-900 dark:text-white">{entry.date}</h3>
         <div class="pl-4">
           <h4 class="mb-2 text-base font-medium text-neutral-800 dark:text-neutral-200">{typeLabels[entry.type]}</h4>

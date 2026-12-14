@@ -1,21 +1,25 @@
 <!--
-  [INPUT]: 依赖 @/utils/toast 的 toasts 与 dismissToast
+  [INPUT]: 依赖 @/utils/toast 的 toasts 与 dismissToast，复用共享动效时序。
   [OUTPUT]: 对外提供 Toaster 右下角轻提示容器，支持深浅色模式与点击关闭
   [POS]: components 的全局提示视图，挂载于根布局 +layout.svelte
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { overlayIn, overlayOut, surface, layout } from "@/ui/motion";
   import { toasts, dismissToast } from "@/utils/toast";
 </script>
 
-{#if $toasts.length}
   <div
+    use:layout={"toast"}
     class="fixed bottom-4 right-4 z-[100] flex w-[340px] max-w-[calc(100vw-2rem)] flex-col gap-2"
     role="status"
     aria-live="polite"
   >
     {#each $toasts as item (item.id)}
       <button
+        use:surface={{ kind: "toast" }}
+        in:overlayIn|local={{ kind: "toast" }}
+        out:overlayOut|local={{ kind: "toast" }}
         type="button"
         on:click={() => dismissToast(item.id)}
         class="flex w-full items-start gap-2.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-3 text-left shadow-lg transition-all dark:border-neutral-800 dark:bg-neutral-900"
@@ -38,4 +42,3 @@
       </button>
     {/each}
   </div>
-{/if}

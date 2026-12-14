@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 svelte 的 onMount/createEventDispatcher 与 @/data 的 totalSvgCount/exampleTitles
+  [INPUT]: 依赖 svelte 的 onMount/createEventDispatcher 与 @/data 的 totalSvgCount/exampleTitles，复用共享动效时序。
   [OUTPUT]: 对外提供 HomeSearch 底部悬浮搜索栏，支持 ⌘/Ctrl+F 快捷键聚焦与流光描边
   [POS]: components 层的首页搜索入口，消费预生成示例词，不拉入全量索引
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, surface, toolbar } from "@/ui/motion";
   import { onMount, createEventDispatcher } from "svelte";
   import { totalSvgCount, exampleTitles } from "@/data";
 
@@ -32,9 +33,9 @@
   });
 </script>
 
-<div class="fixed bottom-6 left-1/2 z-50 w-auto -translate-x-1/2 transition-opacity duration-150 ease-out" style:opacity>
+<div use:toolbar class="fixed bottom-6 left-1/2 z-50 w-auto -translate-x-1/2 transition-opacity duration-150 ease-out" style:opacity>
   <div class="beam-wrapper" data-active>
-    <div class="relative w-[527px] max-w-[calc(100vw-48px)]">
+    <div data-motion-toolbar class="relative w-[527px] max-w-[calc(100vw-48px)]">
       <svg
         class="pointer-events-none absolute left-[10px] top-1/2 h-3 w-3 -translate-y-1/2 text-[#8A8D8F] transition-colors peer-focus:text-[#06B30C] dark:text-neutral-500"
         width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -52,7 +53,7 @@
       />
 
       {#if !searchTerm}
-        <div class="absolute right-[7px] top-1/2 flex -translate-y-1/2 gap-[3px]">
+        <div data-motion-toolbar use:surface={{ kind: "tooltip", direction: "left" }} in:enter|local={{ kind: "tooltip", direction: "left" }} class="absolute right-[7px] top-1/2 flex -translate-y-1/2 gap-[3px]">
           {#each ["⌘", "F"] as key}
             <span class="flex h-5 w-5 items-center justify-center rounded-[6px] bg-neutral-800/10 text-[10px] font-medium text-[#8A8D8F] dark:bg-neutral-600/20 dark:text-neutral-400">
               {key}
@@ -62,6 +63,9 @@
       {:else}
         <button
           aria-label="清空搜索"
+          data-motion-toolbar
+          use:surface={{ kind: "tooltip", direction: "left" }}
+          in:enter|local={{ kind: "tooltip", direction: "left" }}
           on:click={() => {
             searchTerm = "";
             emitSearch("");
@@ -80,6 +84,7 @@
 <style>
   .beam-wrapper { position: relative; border-radius: 12px; --beam-opacity: 1; }
   .beam-wrapper::after {
+    clip-path: inset(0 calc((1 - var(--motion-toolbar-material, 1)) * 100%) 0 0);
     content: "";
     position: absolute;
     inset: -1px;

@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 svelte 的 createEventDispatcher/onMount/tick、@/utils/cn、@/ui/styles 与 @/data/categories
+  [INPUT]: 依赖 svelte 的 createEventDispatcher/onMount/tick、@/utils/cn、@/ui/styles 与 @/data/categories，复用共享动效时序。
   [OUTPUT]: 对外提供 HomeSidebar 分类侧栏组件，带统一浮雕滑动指示器并派发 select 事件
   [POS]: components 层的首页分类导航，被 +page.svelte 消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { motionTokens, motionRate, settleCurve, surface } from "@/ui/motion";
   import { createEventDispatcher, onMount, tick } from "svelte";
   import { cn } from "@/utils/cn";
   import { segmentActiveClass } from "@/ui/styles";
@@ -41,7 +42,8 @@
     {#if indicatorVisible}
       <div
         class={cn("pointer-events-none absolute left-0.5 right-0.5 z-0", segmentActiveClass)}
-        style="top: {indicatorY}px; height: {indicatorHeight}px; transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.2s ease;"
+        use:surface={{ kind: "page" }}
+        style="top: {indicatorY}px; height: {indicatorHeight}px; transition-property: top, height; transition-duration: {$motionTokens.page.duration * $motionTokens.page.speed / $motionRate}ms; transition-timing-function: {settleCurve};"
       />
     {/if}
 

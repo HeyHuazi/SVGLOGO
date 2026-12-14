@@ -3,7 +3,7 @@ level: L2
 parent: ../CLAUDE.md
 members:
   +error.svelte: Svelte 全局错误页组件，支持 404 倒计时回首页与插画拖拽彩蛋
-  +layout.svelte: Svelte 根布局组件，挂载全局样式、主题同步、可选 51LA 统计动态加载与 Toaster
+  +layout.svelte: Svelte 根布局组件，挂载主题、统计、Toaster、路由过渡与开发调参面板
   +page.ts: SvelteKit 首页预渲染声明（prerender = true）
   +page.svelte: Svelte 预渲染首页，首屏零请求出图，空闲预取全量 JSON，O(1) 分页切片并托管全页唯一 DownloadSvg 弹窗
   about/: 预渲染关于页路由目录，内联站点介绍与更新日志时间线

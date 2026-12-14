@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 svelte 的 onMount、@/data 的 heroSvgs/totalSvgCount、types/assets 与 @/data/changelog
+  [INPUT]: 依赖 svelte 的 onMount、@/data 的 heroSvgs/totalSvgCount、types/assets 与 @/data/changelog，复用共享动效时序。
   [OUTPUT]: 对外提供 HeroSection 首屏组件，装饰轮播图片空闲懒加载让位内容首屏 LCP
   [POS]: components 层的首页 Hero，仅消费 20 条精简切片，不拉入全量索引
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, surface } from "@/ui/motion";
   import { onMount } from "svelte";
   import { resolveStoredAsset } from "@/types/assets";
   import { heroSvgs, totalSvgCount, lastUpdated } from "@/data";
@@ -83,10 +84,12 @@
               class="absolute flex gap-3 {row.dir === 'right' ? 'animate-carousel-right' : 'animate-carousel-left'}"
               style="top: {row.top}px; animation-duration: {row.dur};"
             >
-              {#each [...row.items, ...row.items] as svg}
+              {#each [...row.items, ...row.items] as svg, index}
                 <div class="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl border border-neutral-100 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] dark:border-neutral-700 dark:bg-neutral-800">
                   {#if carouselReady}
                     <img
+                      use:surface={{ kind: "list", index }}
+                      in:enter|local={{ kind: "list", index }}
                       src={getImagePath(svg.route)}
                       alt={svg.title}
                       class="h-8 w-8 object-contain"

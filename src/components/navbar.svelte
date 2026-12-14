@@ -1,10 +1,11 @@
 <!--
-  [INPUT]: 依赖 SvelteKit dev 标识、@/config/links 主导航配置、@/utils/cn、@/utils/theme 与 @/ui/styles 统一按钮配方
+  [INPUT]: 依赖 SvelteKit dev 标识、@/config/links 主导航配置、@/utils/cn、@/utils/theme 与 @/ui/styles 统一按钮配方，复用共享动效时序。
   [OUTPUT]: 对外提供 Navbar 主导航组件，复用静态 logo.svg 消除重复内联矢量
   [POS]: components 层的主导航，被首页、关于页、错误页与后台消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
+  import { enter, overlayIn, overlayOut, surface } from "@/ui/motion";
   export let currentPath: string;
 
   import { dev } from "$app/environment";
@@ -82,11 +83,15 @@
         class={buttonClass("surface", "icon-sm")}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-neutral-400">
+          {#key $mode}
+          <g use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }}>
           {#if $mode === "light"}
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41" />
           {:else}
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           {/if}
+          </g>
+          {/key}
         </svg>
       </button>
 
@@ -108,7 +113,7 @@
   </div>
 
   {#if menuOpen}
-    <div class="border-t border-neutral-200/50 dark:border-neutral-800 md:hidden">
+    <div use:surface={{ kind: "accordion", direction: "down" }} in:overlayIn|local={{ kind: "accordion", direction: "down" }} out:overlayOut|local={{ kind: "accordion", direction: "down" }} class="border-t border-neutral-200/50 dark:border-neutral-800 md:hidden">
       <div class="mx-auto flex max-w-[1280px] flex-col gap-1 px-5 py-3">
         {#each navLinks as link}
           <a
@@ -136,7 +141,7 @@
         >
           <span>GitHub</span>
           {#if stars !== null}
-            <span class="text-xs text-neutral-400 dark:text-neutral-500">· {stars} stars</span>
+            <span use:surface={{ kind: "list", height: true }} transition:enter|local={{ kind: "list" }} class="text-xs text-neutral-400 dark:text-neutral-500">· {stars} stars</span>
           {/if}
         </a>
         <button
