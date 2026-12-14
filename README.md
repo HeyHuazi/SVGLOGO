@@ -214,7 +214,13 @@ GitHub Actions 还会执行最终 `git diff --exit-code`，确保验证过程没
 
 项目使用 `@sveltejs/adapter-cloudflare` 构建 Cloudflare Pages 版本。
 
-环境变量参考 [`.env.example`](./.env.example)，当前仅包含可选的站点统计配置。
+环境变量参考 [`.env.example`](./.env.example)，包含可选的 AI 元数据建议与可选的 51LA 站点统计。
+
+线上生效需要在 **Cloudflare Pages 项目设置 → 环境变量**中为目标分支配置同名变量（生产环境选 Production）：
+
+- `PUBLIC_51LA_ID`：51LA 统计 ID，不配则完全不加载 51LA SDK。
+
+客户端能读到 `PUBLIC_` 前缀变量，依赖 `vite.config.ts` 中的 `envPrefix: 'PUBLIC_'`。Vite 默认只暴露 `VITE_` 前缀，而 SvelteKit 的公开变量前缀是 `PUBLIC_`，两者不对齐时 `import.meta.env.PUBLIC_*` 在浏览器中恒为 `undefined`，统计会静默失效。新增任何 `PUBLIC_*` 变量都不需要再改 Vite 配置。
 
 ---
 

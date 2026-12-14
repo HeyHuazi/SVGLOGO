@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 vitest 与 static/data/svgs.json 全量索引和 src/data/svgs 首屏切片
- * [OUTPUT]: 对外提供 SVG 数据索引的基础一致性测试
- * [POS]: 测试入口，验证生成数据仍满足页面消费的最低契约
+ * [INPUT]: 依赖 vitest、static/data/svgs.json 全量索引、src/data/svgs 首屏切片、vite.config.ts 与 src/routes/+layout.svelte 源码
+ * [OUTPUT]: 对外提供 SVG 数据索引一致性测试与公开环境变量注入门禁
+ * [POS]: 测试入口，验证生成数据契约与 PUBLIC_ 前缀变量在客户端可读的构建前提
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { readFileSync } from 'node:fs';
@@ -35,5 +35,20 @@ describe('SVG data index', () => {
     expect(categories.has('企业组织')).toBe(true);
     expect(categories.has('气象预警')).toBe(true);
     expect(categories.has('AI产品')).toBe(true);
+  });
+});
+
+describe('public env injection', () => {
+  it('exposes SvelteKit publicPrefix to the client through Vite envPrefix', () => {
+    const viteConfig = readFileSync(resolve('vite.config.ts'), 'utf8');
+    const prefix = viteConfig.match(/envPrefix:\s*'([^']+)'/)?.[1];
+    expect(prefix).toBe('PUBLIC_');
+  });
+
+  it('guards the 51LA loader on the same public variable', () => {
+    const layout = readFileSync(resolve('src/routes/+layout.svelte'), 'utf8');
+    expect(layout).toContain('import.meta.env.PUBLIC_51LA_ID');
+    expect(layout).toContain('https://sdk.51.la/js-sdk-pro.min.js');
+    expect(layout).toMatch(/if \(!id\) return;/);
   });
 });
