@@ -65,15 +65,7 @@
   font-display: swap;
 }
 
-/* 页面后退和路由快照共享同一外层，原生弹窗保留顶层焦点行为。 */
-.motion-page {
-  transform-origin: center center;
-  transition: scale 360ms cubic-bezier(.2,.9,.1,1), filter 360ms cubic-bezier(.2,.9,.1,1);
-}
-html:has(dialog[data-motion-modal][open]:not([data-motion-closing])) .motion-page {
-  scale: .95;
-  filter: blur(4px);
-}
+/* 原生弹窗保留顶层焦点行为；背景只做遮罩淡入，不缩放模糊页面，避免长页面绕中心缩放产生位移跳动。 */
 dialog[data-motion-modal]::backdrop {
   opacity: 0;
   transition: opacity 160ms ease-in;
@@ -104,7 +96,6 @@ html[data-motion-route]::view-transition-new(root) {
 @keyframes motion-route-in { from { translate: var(--motion-route-shift,8px) 0; scale: .99; } }
 @keyframes motion-route-opacity { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  html:has(dialog[data-motion-modal][open]) .motion-page { scale: none; filter: none; }
   .motion-modal-open .motion-dialog-inner { animation: none; }
   html[data-motion-route]::view-transition-old(root) { animation: motion-route-opacity 100ms ease-in reverse both !important; }
   html[data-motion-route]::view-transition-new(root) { animation: motion-route-opacity 100ms ease-out both !important; }
