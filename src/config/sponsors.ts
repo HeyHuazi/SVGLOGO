@@ -85,7 +85,7 @@ export const sponsors: Sponsor[] = [
 /** 赞助方案（占位卡弹窗展示） */
 export const SPONSOR_PLAN = {
   /** 展示价格文案 */
-  price: '¥299/月',
+  price: '¥399/月',
   /** 权益列表 */
   perks: ['品牌 Logo 与名称展示在首页', '官网外链直达', '一句话品牌描述'],
   /** 赞助跳转链接（爱发电下单页） */
