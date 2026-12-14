@@ -79,9 +79,9 @@
         type="button"
         on:click={toggleMode}
         aria-label="切换深色模式"
-        class={buttonClass("surface", "sm", "w-8 px-0")}
+        class={buttonClass("surface", "icon-sm")}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-neutral-400">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dark:stroke-neutral-400">
           {#if $mode === "light"}
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41" />
           {:else}
@@ -94,7 +94,7 @@
         type="button"
         on:click={() => (menuOpen = !menuOpen)}
         aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
-        class={buttonClass("surface", "sm", "w-8 px-0 md:hidden")}
+        class={buttonClass("surface", "icon-sm", "w-8 md:hidden")}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#505355" stroke-width="2" stroke-linecap="round" class="dark:stroke-neutral-400">
           {#if menuOpen}
