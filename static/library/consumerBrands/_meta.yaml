@@ -28,3 +28,22 @@ items:
     url: https://www.airmate-china.com/
     addedAt: 2026-08-09
     id: aimeite
+  - title: 苏宁易购
+    file: Suning.svg
+    url: https://www.suning.com/
+    addedAt: 2026-12-14
+    id: suning
+  - title: 天猫优品
+    file: TmallYoupin.svg
+    url: https://www.tmall.com/
+    addedAt: 2026-12-14
+    id: tmallyoupin
+  - title: 京东MALL
+    file: JDMall.svg
+    url: https://www.jd.com/
+    addedAt: 2026-12-14
+    id: jdmall
+  - title: 工贸家电
+    file: Gongmao.svg
+    addedAt: 2026-12-14
+    id: gongmao

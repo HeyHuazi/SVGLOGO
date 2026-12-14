@@ -317,3 +317,127 @@ items:
     url: https://www.cast.org.cn/
     addedAt: 2026-08-16
     id: cast
+  - title: 三星
+    file: Samsung.svg
+    url: https://www.samsung.com.cn/
+    addedAt: 2026-12-14
+    id: samsung
+  - title: 创维
+    file: Skyworth.svg
+    url: https://www.skyworth.com/
+    addedAt: 2026-12-14
+    id: skyworth
+  - title: 松下
+    file: Panasonic.svg
+    url: https://www.panasonic.cn/
+    addedAt: 2026-12-14
+    id: panasonic
+  - title: 海信
+    file: Hisense.svg
+    url: https://www.hisense.com.cn/
+    addedAt: 2026-12-14
+    id: hisense
+  - title: 容声
+    file: Ronshen.svg
+    url: https://www.ronshen.com.cn/
+    addedAt: 2026-12-14
+    id: ronshen
+  - title: 小天鹅
+    file: LittleSwan.svg
+    url: https://www.littleswan.com/
+    addedAt: 2026-12-14
+    id: littleswan
+  - title: 美菱
+    file: Meiling.svg
+    url: https://www.meiling.com/
+    addedAt: 2026-12-14
+    id: meiling
+  - title: 长虹
+    file: Changhong.svg
+    url: https://www.changhong.com/
+    addedAt: 2026-12-14
+    id: changhong
+  - title: 科龙
+    file: Kelon.svg
+    url: https://www.kelon.com/
+    addedAt: 2026-12-14
+    id: kelon
+  - title: 康佳
+    file: Konka.svg
+    url: https://www.konka.com/
+    addedAt: 2026-12-14
+    note: 黑版单色，彩色版待补
+    id: konka
+  - title: 志高
+    file: Chigo.svg
+    url: https://www.chigo.com/
+    addedAt: 2026-12-14
+    id: chigo
+  - title: 格兰仕
+    file: Galanz.svg
+    url: https://www.galanz.com.cn/
+    addedAt: 2026-12-14
+    id: galanz
+  - title: 方太
+    file: Fotile.svg
+    url: https://www.fotile.com/
+    addedAt: 2026-12-14
+    id: fotile
+  - title: 华帝
+    file: Vatti.svg
+    url: https://www.vatti.com.cn/
+    addedAt: 2026-12-14
+    note: 黑版单色，彩色版待补
+    id: vatti
+  - title: 亿田
+    file: Entive.svg
+    url: https://www.entive.com/
+    addedAt: 2026-12-14
+    note: 黑版单色，彩色版待补
+    id: entive
+  - title: 林内
+    file: Rinnai.svg
+    url: https://www.rinnai.com.cn/
+    addedAt: 2026-12-14
+    id: rinnai
+  - title: 能率
+    file: Noritz.svg
+    url: https://www.noritz.com.cn/
+    addedAt: 2026-12-14
+    id: noritz
+  - title: 前锋
+    file: Qianfeng.svg
+    url: https://www.qianfeng.com/
+    addedAt: 2026-12-14
+    id: qianfeng
+  - title: 安吉尔
+    file: Angel.svg
+    url: https://www.angel.com.cn/
+    addedAt: 2026-12-14
+    id: angel
+  - title: 百吉
+    file: Baiji.svg
+    url: https://www.baiji.com.cn/
+    addedAt: 2026-12-14
+    id: baiji
+  - title: 苏泊尔
+    file: Supor.svg
+    url: https://www.supor.com.cn/
+    addedAt: 2026-12-14
+    note: 黑版单色，彩色版待补
+    id: supor
+  - title: 莱克
+    file: Lexy.svg
+    url: https://www.lexy.com/
+    addedAt: 2026-12-14
+    id: lexy
+  - title: A.O.史密斯
+    file: AOSmith.svg
+    url: https://www.aosmith.com.cn/
+    addedAt: 2026-12-14
+    note: 黑版单色，彩色版待补
+    id: aosmith
+  - title: 智荟宝
+    file: Zhihuibao.svg
+    addedAt: 2026-12-14
+    id: zhihuibao

@@ -2,6 +2,174 @@
   "schemaVersion": 1,
   "releases": [
     {
+      "version": "4.4.0",
+      "date": "2026.12.14",
+      "summary": "新增 31 个家电零售与 AI 办公品牌，更新 Qoder 字标为标准横版；亿田/华帝/康佳/A.O.史密斯/苏泊尔为黑版单色，彩色版待补；京东logo/沁园/百度智能云/天猫优品猫头原件缺陷暂缓待重出",
+      "changes": {
+        "added": [
+          {
+            "title": "三星",
+            "filename": "Samsung.svg",
+            "category": "company"
+          },
+          {
+            "title": "创维",
+            "filename": "Skyworth.svg",
+            "category": "company"
+          },
+          {
+            "title": "松下",
+            "filename": "Panasonic.svg",
+            "category": "company"
+          },
+          {
+            "title": "海信",
+            "filename": "Hisense.svg",
+            "category": "company"
+          },
+          {
+            "title": "容声",
+            "filename": "Ronshen.svg",
+            "category": "company"
+          },
+          {
+            "title": "小天鹅",
+            "filename": "LittleSwan.svg",
+            "category": "company"
+          },
+          {
+            "title": "美菱",
+            "filename": "Meiling.svg",
+            "category": "company"
+          },
+          {
+            "title": "长虹",
+            "filename": "Changhong.svg",
+            "category": "company"
+          },
+          {
+            "title": "科龙",
+            "filename": "Kelon.svg",
+            "category": "company"
+          },
+          {
+            "title": "康佳",
+            "filename": "Konka.svg",
+            "category": "company"
+          },
+          {
+            "title": "志高",
+            "filename": "Chigo.svg",
+            "category": "company"
+          },
+          {
+            "title": "格兰仕",
+            "filename": "Galanz.svg",
+            "category": "company"
+          },
+          {
+            "title": "方太",
+            "filename": "Fotile.svg",
+            "category": "company"
+          },
+          {
+            "title": "华帝",
+            "filename": "Vatti.svg",
+            "category": "company"
+          },
+          {
+            "title": "亿田",
+            "filename": "Entive.svg",
+            "category": "company"
+          },
+          {
+            "title": "林内",
+            "filename": "Rinnai.svg",
+            "category": "company"
+          },
+          {
+            "title": "能率",
+            "filename": "Noritz.svg",
+            "category": "company"
+          },
+          {
+            "title": "前锋",
+            "filename": "Qianfeng.svg",
+            "category": "company"
+          },
+          {
+            "title": "安吉尔",
+            "filename": "Angel.svg",
+            "category": "company"
+          },
+          {
+            "title": "百吉",
+            "filename": "Baiji.svg",
+            "category": "company"
+          },
+          {
+            "title": "苏泊尔",
+            "filename": "Supor.svg",
+            "category": "company"
+          },
+          {
+            "title": "莱克",
+            "filename": "Lexy.svg",
+            "category": "company"
+          },
+          {
+            "title": "A.O.史密斯",
+            "filename": "AOSmith.svg",
+            "category": "company"
+          },
+          {
+            "title": "智荟宝",
+            "filename": "Zhihuibao.svg",
+            "category": "company"
+          },
+          {
+            "title": "苏宁易购",
+            "filename": "Suning.svg",
+            "category": "consumerBrands"
+          },
+          {
+            "title": "天猫优品",
+            "filename": "TmallYoupin.svg",
+            "category": "consumerBrands"
+          },
+          {
+            "title": "京东MALL",
+            "filename": "JDMall.svg",
+            "category": "consumerBrands"
+          },
+          {
+            "title": "工贸家电",
+            "filename": "Gongmao.svg",
+            "category": "consumerBrands"
+          },
+          {
+            "title": "千问办公",
+            "filename": "QianwenOffice.svg",
+            "category": "aigc"
+          },
+          {
+            "title": "酷喵TV",
+            "filename": "KumiaoTV.svg",
+            "category": "tools"
+          }
+        ],
+        "updated": [
+          {
+            "title": "Qoder",
+            "filename": "Qoder_wordmark.svg",
+            "category": "aigc"
+          }
+        ],
+        "removed": []
+      },
+      "contributors": []
+    },
+    {
       "version": "4.3.1",
       "date": "2026.12.13",
       "summary": "新增 21 所校徽，更新中国地质大学（武汉）校徽",

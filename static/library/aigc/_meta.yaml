@@ -584,3 +584,7 @@ items:
     url: https://www.qianwenai.com/
     wordmark: qianwenai_wordmark.svg
     id: qianwenai
+  - title: 千问办公
+    file: QianwenOffice.svg
+    addedAt: 2026-12-14
+    id: qianwenoffice
