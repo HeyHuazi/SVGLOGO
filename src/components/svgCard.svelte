@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
-   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、CopySvg 与调用方图片优先级
-   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与 Wordmark 切换
+   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、CopySvg 与调用方图片优先级
+   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与交互时预解码的 Wordmark 切换
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
    */
@@ -10,6 +10,7 @@
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
   import { buttonClass } from "@/ui/styles";
+  import { toast } from "@/utils/toast";
   import { mode } from "@/utils/theme";
   import CopySvg from "./copySvg.svelte";
 
@@ -29,12 +30,42 @@
     imageLoadPriority === "high" ? "high" : imageLoadPriority === "low" ? "low" : "auto"
   ) as "high" | "auto" | "low";
 
-  $: imgSrc = (() => {
-    const asset = wordmarkSvg ? svgInfo.wordmark : svgInfo.route;
-    return asset
-      ? resolveStoredAsset(asset, $mode, `${svgInfo.title}${wordmarkSvg ? " Wordmark" : " 主 Logo"}`)
-      : "";
-  })();
+  let previewRequest: { src: string; ready: Promise<boolean> } | undefined;
+  let switchingPreview = false;
+
+  $: logoSrc = resolveStoredAsset(svgInfo.route, $mode, `${svgInfo.title} 主 Logo`);
+  $: wordmarkSrc = svgInfo.wordmark
+    ? resolveStoredAsset(svgInfo.wordmark, $mode, `${svgInfo.title} Wordmark`)
+    : "";
+  $: imgSrc = wordmarkSvg ? wordmarkSrc : logoSrc;
+  $: nextImgSrc = wordmarkSvg ? logoSrc : wordmarkSrc;
+
+  function preparePreview() {
+    if (!nextImgSrc) return;
+    if (previewRequest?.src === nextImgSrc) return previewRequest;
+    const image = new Image();
+    image.src = nextImgSrc;
+    previewRequest = { src: nextImgSrc, ready: image.decode().then(() => true, () => false) };
+    return previewRequest;
+  }
+
+  async function switchPreview() {
+    if (switchingPreview) return;
+    const request = preparePreview();
+    if (!request) return;
+
+    switchingPreview = true;
+    const ready = await request.ready;
+    switchingPreview = false;
+    if (request.src !== nextImgSrc) return;
+
+    if (ready) {
+      wordmarkSvg = !wordmarkSvg;
+    } else {
+      previewRequest = undefined;
+      toast.error("预览加载失败，请重试");
+    }
+  }
 
   $: if (imgSrc !== previousImgSrc) {
     previousImgSrc = imgSrc;
@@ -103,12 +134,18 @@
     {#if svgInfo.wordmark !== undefined}
       <button
         type="button"
-        title={wordmarkSvg ? "显示标识" : "显示组合"}
-        aria-label={wordmarkSvg ? "显示标识" : "显示组合"}
-        on:click={() => (wordmarkSvg = !wordmarkSvg)}
+        title={switchingPreview ? "正在加载预览" : wordmarkSvg ? "显示标识" : "显示组合"}
+        aria-label={switchingPreview ? "正在加载预览" : wordmarkSvg ? "显示标识" : "显示组合"}
+        aria-busy={switchingPreview}
+        on:pointerenter={preparePreview}
+        on:click={switchPreview}
         class={iconBtnClass}
       >
-        <Icon name={wordmarkSvg ? "sparkles" : "baseline"} size={16} strokeWidth={1.8} />
+        {#if switchingPreview}
+          <span class="motion-safe:animate-spin"><Icon name="loader" size={16} strokeWidth={1.8} /></span>
+        {:else}
+          <Icon name={wordmarkSvg ? "sparkles" : "baseline"} size={16} strokeWidth={1.8} />
+        {/if}
       </button>
     {/if}
   </div>

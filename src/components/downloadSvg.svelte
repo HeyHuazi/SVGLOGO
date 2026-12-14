@@ -19,9 +19,10 @@
 
   export let svgInfo: iSVG | null = null;
 
+  const formats = ["svg", "png"] as const;
   const dispatch = createEventDispatcher<{ close: void }>();
   const cardStyles =
-    "flex h-full w-full flex-col space-y-2 rounded-md border border-neutral-200 bg-neutral-200/10 p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-800/20";
+    "flex h-full min-w-0 flex-col gap-3 rounded-md border border-neutral-200 bg-neutral-200/10 p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-800/20";
 
   $: groups = svgInfo ? buildDownloadGroups(svgInfo, $mode) : [];
 
@@ -64,11 +65,11 @@
   open={Boolean(svgInfo)}
   title={svgInfo ? `下载 ${svgInfo.title}` : ""}
   description="请选择品牌资源与下载格式。"
-  class="max-w-[760px]"
+  class="md:max-w-2xl"
   on:close={() => dispatch("close")}
 >
   {#if svgInfo}
-    <div class={cn("mt-4 grid h-auto gap-2", groups.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1")}>
+    <div class={cn("mt-4 grid gap-3", groups.length > 1 ? "md:grid-cols-2" : "grid-cols-1")}>
       {#each groups as group}
         <div class={cardStyles}>
           <div class="flex items-center justify-between gap-2">
@@ -77,25 +78,36 @@
               {group.variant.kind === "themed" ? "亮暗双版本" : "单一版本"}
             </span>
           </div>
-          <img src={group.preview} alt={`${svgInfo.title} ${group.label}`} class="mx-auto my-4 max-h-12 max-w-full" />
+          <div class="flex h-12 items-center justify-center">
+            <img src={group.preview} alt={`${svgInfo.title} ${group.label}`} class="max-h-full max-w-full" />
+          </div>
 
           {#if group.variant.kind === "themed"}
-            <button type="button" class={buttonClass("surface", "md", "w-full")} on:click={() => downloadThemeZip(group, "svg")}>
+            <button type="button" class={buttonClass("surface", "sm", "w-full whitespace-nowrap")} on:click={() => downloadThemeZip(group, "svg")}>
               <Icon name="download" size={16} /><span>亮暗双版本 ZIP（SVG）</span>
             </button>
-            <button type="button" class={buttonClass("surface", "md", "w-full")} on:click={() => downloadThemeZip(group, "png")}>
+            <button type="button" class={buttonClass("surface", "sm", "w-full whitespace-nowrap")} on:click={() => downloadThemeZip(group, "png")}>
               <Icon name="download" size={16} /><span>亮暗双版本 ZIP（PNG）</span>
             </button>
           {/if}
 
           {#each group.items as item}
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" class={buttonClass("surface", "md", "w-full")} title={`下载${item.label} SVG`} on:click={() => downloadSingle(item, "svg")}>
-                <Icon name="download" size={16} /><span>{item.label} SVG</span>
-              </button>
-              <button type="button" class={buttonClass("surface", "md", "w-full")} title={`下载${item.label} PNG`} on:click={() => downloadSingle(item, "png")}>
-                <Icon name="download" size={16} /><span>{item.label} PNG</span>
-              </button>
+            <div class="space-y-2">
+              {#if item.theme !== "single"}
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">{item.label}</p>
+              {/if}
+              <div class="grid grid-cols-2 gap-2">
+                {#each formats as format}
+                  <button
+                    type="button"
+                    class={buttonClass("surface", "sm", "w-full whitespace-nowrap")}
+                    aria-label={`下载${group.label}・${item.label} ${format.toUpperCase()}`}
+                    on:click={() => downloadSingle(item, format)}
+                  >
+                    <Icon name="download" size={16} /><span>{format.toUpperCase()}</span>
+                  </button>
+                {/each}
+              </div>
             </div>
           {/each}
         </div>
