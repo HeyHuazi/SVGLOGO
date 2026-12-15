@@ -1,6 +1,6 @@
 <!--
   [INPUT]: 依赖 @/data/changelog 的更新日志、@/ui/styles 的按钮配方、@/components 的 Navbar/Footer 与 $app/navigation 的 afterNavigate，复用共享动效时序。
-  [OUTPUT]: 对外提供静态预渲染的关于页与更新日志，零第三方 iframe 与 mdsvex 依赖
+  [OUTPUT]: 对外提供静态预渲染的关于页、随机错峰淡入淡出的网格背景与更新日志，零第三方 iframe 与 mdsvex 依赖
   [POS]: routes/about 的静态内容页
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
@@ -42,7 +42,7 @@
 
 <Navbar currentPath="/about" />
 
-<section class="bg-white bg-[url('/images/hero-pattern_light.svg')] dark:bg-neutral-900 dark:bg-[url('/images/hero-pattern_dark.svg')]">
+<section class="bg-white bg-[url('/images/hero-pattern_light.svg')] dark:bg-neutral-900 dark:bg-[url('/images/hero-pattern_dark.svg')] motion-reduce:bg-[url('/images/hero-pattern_light.svg#still')] dark:motion-reduce:bg-[url('/images/hero-pattern_dark.svg#still')]">
   <div class="relative z-10 mx-auto max-w-screen-xl px-4 py-8 text-center lg:py-20">
     <h1 class="mb-4 text-4xl font-bold leading-none tracking-tight text-neutral-900 dark:text-white md:text-5xl lg:text-6xl">
       关于本站
