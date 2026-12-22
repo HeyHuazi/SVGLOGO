@@ -1,6 +1,6 @@
 <!--
-  [INPUT]: 依赖 svelte 的 createEventDispatcher/onMount/tick、@/utils/cn、@/ui/styles 与 @/data/categories，复用共享动效时序。
-  [OUTPUT]: 对外提供 HomeSidebar 分类侧栏组件，带统一浮雕滑动指示器并派发 select 事件
+  [INPUT]: 依赖分类索引、共享动效时序、指示器样式和 snowCap 的雪沿
+  [OUTPUT]: 提供带积雪指示器的分类侧栏，并派发 select 事件
   [POS]: components 层的首页分类导航，被 +page.svelte 消费
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
@@ -9,6 +9,7 @@
   import { createEventDispatcher, onMount, tick } from "svelte";
   import { cn } from "@/utils/cn";
   import { segmentActiveClass } from "@/ui/styles";
+  import SnowCap from "@/ui/snowCap.svelte";
   import { categories } from "@/data/categories";
 
   export let selectedCategory = "全部";
@@ -44,7 +45,9 @@
         class={cn("pointer-events-none absolute left-0.5 right-0.5 z-0", segmentActiveClass)}
         use:surface={{ kind: "page" }}
         style="top: {indicatorY}px; height: {indicatorHeight}px; transition-property: top, height; transition-duration: {$motionTokens.page.duration * $motionTokens.page.speed / $motionRate}ms; transition-timing-function: {settleCurve};"
-      />
+      >
+        <SnowCap clipTo={navElement} />
+      </div>
     {/if}
 
     {#each allCategories as c}

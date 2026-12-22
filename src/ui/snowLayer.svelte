@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
-   * [INPUT]: 依赖 @/ui/snow 的雪景常量、雪堆采样、挖雪与粒子推进；依赖浏览器 Canvas 2D、pointermove、resize 与可见性事件
-   * [OUTPUT]: 对外提供全屏飘雪与底部积雪层，指针扫过底部雪面时挖出凹槽并溅起雪粒
-   * [POS]: ui 层的装饰性雪景层，被根布局挂在页面上方；不拦截指针且尊重减少动效偏好，不持有业务状态
+   * [INPUT]: 依赖 snow 的沉降、挖雪和粒子推进，读取 snowCap 登记的雪沿
+   * [OUTPUT]: 提供全屏飘雪、底部与雪沿的沉降、扫雪和粒子飞溅
+   * [POS]: ui 层的全局雪景，由根布局挂载并统一驱动飘雪和积雪
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
    */
   import { onMount } from "svelte";
@@ -14,9 +14,13 @@
     digSnow,
     resampleDrift,
     snowField,
+    sweepLedge,
     type SnowBurst,
     type SnowFlake,
+    type SnowLedge,
+    type SnowSweep,
   } from "@/ui/snow";
+  import { snowCaps } from "@/ui/snowCap.svelte";
 
   let flakeCanvas: HTMLCanvasElement | undefined;
   let driftCanvas: HTMLCanvasElement | undefined;
@@ -37,8 +41,11 @@
     let height = 0;
     let drift: number[] = [];
     let flakes: SnowFlake[] = [];
-    let bursts: SnowBurst[] = [];
+    const bursts: SnowBurst[] = [];
+    const ledgeBursts: SnowBurst[] = [];
+    const ledges: SnowLedge[] = [];
     let carried = 0;
+    let ledgeCarried = 0;
     let frame = 0;
     let last = 0;
     let pointer: PointerEvent | undefined;
@@ -102,10 +109,18 @@
     }
 
     function drawFlakes(now: number, delta: number, dark: boolean): void {
-      advanceFlakes(flakes, delta, now, width, height, drift);
+      ledges.length = 0;
+      for (const cap of snowCaps) {
+        const ledge = cap.measure(height);
+        if (ledge) ledges.push(ledge);
+      }
+      advanceFlakes(flakes, delta, now, width, height, drift, ledges);
+      for (const cap of snowCaps) cap.paint();
       flakeCtx.clearRect(0, 0, width, height);
       flakeCtx.strokeStyle = dark ? snowField.flakeColorDark : snowField.flakeColorLight;
       for (const flake of flakes) drawCrystal(flakeCtx, flake, dark);
+      advanceBursts(ledgeBursts, delta, drift);
+      drawBursts(flakeCtx, ledgeBursts, height, dark);
     }
 
     function drawDriftLayer(delta: number, dark: boolean): void {
@@ -115,15 +130,25 @@
       surface.fillStyle = dark ? snowField.driftFillDark : snowField.driftFillLight;
       surface.strokeStyle = dark ? snowField.driftStrokeDark : snowField.driftStrokeLight;
       drawDrift(surface, drift, 0, snowField.driftHeight, snowField.columnStep);
+      drawBursts(surface, bursts, snowField.driftHeight, dark);
+    }
+
+    function drawBursts(
+      surface: CanvasRenderingContext2D,
+      particles: SnowBurst[],
+      baseline: number,
+      dark: boolean,
+    ): void {
+      if (!particles.length) return;
       surface.save();
       surface.fillStyle = snowField.burstFill;
       surface.strokeStyle = dark ? snowField.burstStrokeDark : snowField.burstStrokeLight;
-      for (const burst of bursts) {
+      for (const burst of particles) {
         surface.globalAlpha = Math.min(1, burst.life / 0.22);
         surface.beginPath();
         surface.ellipse(
           burst.x,
-          snowField.driftHeight - burst.height,
+          baseline - burst.height,
           burst.radius,
           burst.radius * 0.8,
           burst.angle,
@@ -148,6 +173,7 @@
 
     function sync(): void {
       cancelAnimationFrame(frame);
+      pointer = undefined;
       if (reduce.matches || document.hidden) return;
       if (!width) resize();
       frame = requestAnimationFrame(tick);
@@ -158,48 +184,49 @@
       sync();
     }
 
-    function onPointerMove(event: PointerEvent): void {
-      if (!event.isPrimary || reduce.matches || !drift.length) return;
-      const { clientX, clientY } = event;
-      if (height - clientY > snowField.pointerReach + snowField.pointerTravel) {
-        pointer = undefined;
-        return;
-      }
-      const previous = pointer;
-      const samePointer = previous?.pointerId === event.pointerId;
-      const sameFast = Boolean(previous && samePointer && event.timeStamp - previous.timeStamp < 120);
-      const origin = previous && sameFast ? previous : event;
-      pointer = event;
-      const reach = snowField.pointerSpan;
-      const firstColumn = Math.max(
-        0,
-        Math.floor((Math.min(origin.clientX, clientX) - reach) / snowField.columnStep),
-      );
-      const lastColumn = Math.min(
-        drift.length - 1,
-        Math.ceil((Math.max(origin.clientX, clientX) + reach) / snowField.columnStep),
-      );
+    function pointerTrack(origin: PointerEvent, event: PointerEvent): SnowSweep {
       const velocity = Math.max(
         -1,
         Math.min(
           1,
-          (clientX - origin.clientX) / Math.max(4, event.timeStamp - origin.timeStamp),
+          (event.clientX - origin.clientX) / Math.max(4, event.timeStamp - origin.timeStamp),
         ),
       );
-      const result = digSnow(drift, {
-        firstColumn,
-        lastColumn,
+      return {
         fromX: origin.clientX,
         fromY: origin.clientY,
-        toX: clientX,
-        toY: clientY,
-        viewportHeight: height,
+        toX: event.clientX,
+        toY: event.clientY,
         pointerVelocity: velocity,
-        carried,
-      });
+      };
+    }
+
+    function appendBursts(particles: SnowBurst[], seeds: SnowBurst[]): void {
+      particles.push(...seeds);
+      const excess = particles.length - snowField.burstCap;
+      if (excess > 0) particles.splice(0, excess);
+    }
+
+    function onPointerMove(event: PointerEvent): void {
+      if (!event.isPrimary || reduce.matches || !drift.length) return;
+      const origin = pointer?.pointerId === event.pointerId && event.timeStamp - pointer.timeStamp < 120
+        ? pointer
+        : event;
+      pointer = event;
+      if (event.pointerType === "mouse" && ledges.length) {
+        const track = pointerTrack(origin, event);
+        for (const ledge of ledges) {
+          const result = sweepLedge(ledge, track, ledgeCarried, height);
+          ledgeCarried = result.carried;
+          appendBursts(ledgeBursts, result.seeds);
+        }
+      }
+      const groundReach = snowField.pointerReach + snowField.pointerTravel;
+      if (height - event.clientY > groundReach) return;
+      const groundOrigin = height - origin.clientY > groundReach ? event : origin;
+      const result = digSnow(drift, { ...pointerTrack(groundOrigin, event), baseline: height, carried });
       carried = result.carried;
-      bursts.push(...result.seeds);
-      if (bursts.length > snowField.burstCap) bursts.splice(0, bursts.length - snowField.burstCap);
+      appendBursts(bursts, result.seeds);
     }
 
     sync();

@@ -1,11 +1,12 @@
 <!--
   [INPUT]: 依赖 @/config/sponsors 的 sponsors 与 SPONSOR_PLAN（price 展示、donateUrl 爱发电跳转）；Logo 按 logoShapes 多形状（path/ellipse）渲染，viewBox 取 logoViewBox；品牌色经 CSS 变量 + .dark 作用域实现深浅色自适应（黑色品牌深色模式用 darkColor）
   [OUTPUT]: 对外提供 SponsorSection 首页赞助区域组件，展示赞助商卡片，占位卡直接跳转爱发电赞助地址
-  [POS]: components 层的首页 Hero 下方赞助区块，被 +page.svelte 消费
+  [POS]: 首页 Hero 下方的赞助区块。真实卡和占位卡各自承载雪沿
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
   import { sponsors, SPONSOR_PLAN, type Sponsor } from '@/config/sponsors';
+  import SnowCap from '@/ui/snowCap.svelte';
 
   // 网格 4 格，真实赞助商不足时用占位卡补齐
   const GRID_SLOTS = 4;
@@ -42,6 +43,7 @@
           class="sponsor-card group relative flex min-h-[78px] flex-col items-center justify-center rounded-xl border p-3 text-center transition-all duration-300 hover:scale-[1.02] sm:p-3.5"
           style={sponsorVars(sponsor)}
         >
+          <SnowCap />
           <span class="sponsor-name text-[13.5px] font-bold tracking-tight">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -82,8 +84,9 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="去爱发电赞助 SVGLOGO"
-          class="group flex min-h-[78px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 p-3 text-center transition-all duration-300 hover:scale-[1.02] hover:border-neutral-400 hover:bg-neutral-50/30 dark:border-neutral-700 dark:hover:border-neutral-500 dark:hover:bg-neutral-800/30 sm:p-3.5"
+          class="group relative flex min-h-[78px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-neutral-300 p-3 text-center transition-all duration-300 hover:scale-[1.02] hover:border-neutral-400 hover:bg-neutral-50/30 dark:border-neutral-700 dark:hover:border-neutral-500 dark:hover:bg-neutral-800/30 sm:p-3.5"
         >
+          <SnowCap />
           <span class="flex items-center gap-1 text-[12px] font-bold tracking-tight text-neutral-400 transition-colors group-hover:text-neutral-600 dark:text-neutral-500 dark:group-hover:text-neutral-300">
             <span>+</span> 成为赞助商
           </span>

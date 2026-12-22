@@ -1,13 +1,14 @@
 <!--
   [INPUT]: 依赖 svelte 的 onMount/createEventDispatcher 与 @/data 的 totalSvgCount/exampleTitles，复用共享动效时序。
   [OUTPUT]: 对外提供 HomeSearch 底部悬浮搜索栏，支持 ⌘/Ctrl+F 快捷键聚焦与流光描边
-  [POS]: components 层的首页搜索入口，消费预生成示例词，不拉入全量索引
+  [POS]: 首页搜索入口。外框承载雪沿，输入框消费预生成示例词
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
 <script lang="ts">
   import { enter, surface, toolbar } from "@/ui/motion";
   import { onMount, createEventDispatcher } from "svelte";
   import { totalSvgCount, exampleTitles } from "@/data";
+  import SnowCap from "@/ui/snowCap.svelte";
 
   export let searchTerm = "";
   export let opacity = 1;
@@ -35,6 +36,7 @@
 
 <div use:toolbar class="fixed bottom-6 left-1/2 z-50 w-auto -translate-x-1/2 transition-opacity duration-150 ease-out" style:opacity>
   <div class="beam-wrapper" data-active>
+    <SnowCap enabled={opacity > 0} />
     <div data-motion-toolbar class="relative w-[527px] max-w-[calc(100vw-48px)]">
       <svg
         class="pointer-events-none absolute left-[10px] top-1/2 h-3 w-3 -translate-y-1/2 text-[#8A8D8F] transition-colors peer-focus:text-[#06B30C] dark:text-neutral-500"

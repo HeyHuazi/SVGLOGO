@@ -1,6 +1,6 @@
 /*
- * [INPUT]: 依赖 @/ui/snow 的雪堆采样、挖雪、粒子与飘雪推进函数
- * [OUTPUT]: 提供雪景物理契约测试，守住列宽、沉降上限、挖雪生成粒子与落地回归
+ * [INPUT]: 依赖 snow 的雪堆采样、挖雪、粒子与飘雪推进
+ * [OUTPUT]: 验证列宽、沉降上限、底部与雪沿扫雪、粒子和落点
  * [POS]: ui 层雪景的回归门禁，验证 snowLayer.svelte 所依赖的纯函数在边界下行为稳定
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -14,7 +14,10 @@ import {
   driftProfile,
   resampleDrift,
   snowField,
+  sweepLedge,
   type SnowBurst,
+  type SnowFlake,
+  type SnowLedge,
 } from "./snow";
 
 describe("雪景物理", () => {
@@ -48,13 +51,11 @@ describe("雪景物理", () => {
   it("指针扫过雪面时挖低列并溅起雪粒", () => {
     const drift = Array.from({ length: 60 }, () => 12);
     const result = digSnow(drift, {
-      firstColumn: 0,
-      lastColumn: 59,
       fromX: 104,
       fromY: 890,
       toX: 152,
       toY: 890,
-      viewportHeight: 900,
+      baseline: 900,
       pointerVelocity: 1,
       carried: 0,
     });
@@ -62,6 +63,33 @@ describe("雪景物理", () => {
     expect(dug.length).toBeGreaterThan(0);
     expect(result.seeds.length).toBeGreaterThan(0);
     expect(result.carried).toBeLessThan(snowField.burstEmit);
+  });
+
+  it("沿雪沿扫动时挖出局部雪槽，并从接触位置溅出雪粒", () => {
+    const ledge: SnowLedge = {
+      left: 140, top: 220, width: 95, drift: resampleDrift([], 95, () => 4), dirty: false,
+    };
+    const track = { fromX: 175, fromY: 218, toX: 196, toY: 218, pointerVelocity: 1 };
+
+    const result = sweepLedge(ledge, track, 0, 800);
+
+    expect(ledge.dirty).toBe(true);
+    expect(ledge.drift[0]).toBe(4);
+    expect(ledge.drift[11]).toBe(0);
+    expect(ledge.drift.at(-1)).toBe(4);
+    expect(result.seeds.length).toBeGreaterThan(0);
+    expect(result.seeds.every((seed) => seed.x > 140 && seed.height === 584)).toBe(true);
+  });
+
+  it("雪沿下方的卡片正文保持干净，纵向划过雪沿仍会扫落积雪", () => {
+    const ledge: SnowLedge = {
+      left: 140, top: 220, width: 95, drift: resampleDrift([], 95, () => 4), dirty: false,
+    };
+    const track = { fromX: 188, fromY: 232, toX: 188, toY: 250, pointerVelocity: 0 };
+
+    expect(sweepLedge(ledge, track, 0, 800).dug).toBe(false);
+    expect(ledge.dirty).toBe(false);
+    expect(sweepLedge(ledge, { ...track, toY: 200 }, 0, 800).dug).toBe(true);
   });
 
   it("飞溅粒子寿命耗尽后移除", () => {
@@ -79,5 +107,43 @@ describe("雪景物理", () => {
     advanceFlakes(flakes, 0.016, 0, 200, 800, drift);
     expect(flakes[0].y).toBe(-12);
     expect(drift[Math.round(100 / snowField.columnStep)]).toBeGreaterThan(1);
+  });
+
+  it("雪花穿过重叠雪沿时只落在最先碰到的一处", () => {
+    const ground = resampleDrift([], 200);
+    const lower: SnowLedge = {
+      left: 30, top: 101, width: 80, drift: resampleDrift([], 80), dirty: false,
+    };
+    const upper: SnowLedge = {
+      ...lower, top: 100, drift: resampleDrift([], 80),
+    };
+    const flakes: SnowFlake[] = [
+      { x: 70, y: 96, scale: 1, angle: 0, spin: 0, phase: 0 },
+    ];
+
+    advanceFlakes(flakes, 0.08, 0, 200, 800, ground, [lower, upper]);
+
+    expect(flakes[0].y).toBe(-12);
+    expect(upper.drift[10]).toBeGreaterThan(snowField.driftRest);
+    expect(upper.dirty).toBe(true);
+    expect(lower.dirty).toBe(false);
+    expect(ground).toEqual(resampleDrift([], 200));
+  });
+
+  it("雪沿下方和卡片间隙里的雪花继续下落", () => {
+    const ground = resampleDrift([], 200);
+    const ledge: SnowLedge = {
+      left: 30, top: 100, width: 80, drift: resampleDrift([], 80), dirty: false,
+    };
+    const flakes: SnowFlake[] = [
+      { x: 70, y: 102, scale: 1, angle: 0, spin: 0, phase: 0 },
+      { x: 115, y: 96, scale: 1, angle: 0, spin: 0, phase: 0 },
+    ];
+
+    advanceFlakes(flakes, 0.08, 0, 200, 800, ground, [ledge]);
+
+    expect(ledge.dirty).toBe(false);
+    expect(flakes[0].y).toBeGreaterThan(102);
+    expect(flakes[1].y).toBeGreaterThan(96);
   });
 });
