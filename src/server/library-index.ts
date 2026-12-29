@@ -10,6 +10,7 @@ import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promise
 import { basename, dirname, join, resolve } from "node:path";
 import * as YAML from "yaml";
 import { categoriesConfig, getCategoryByFolder } from "../config/categories";
+import { PILOT_BRAND_IDS } from "../config/pilot-brands";
 import {
   mapVariant,
   parseStoredVariant,
@@ -23,6 +24,9 @@ type MetaItem = {
   wordmark?: StoredAssetFile;
   url?: string;
   addedAt?: string;
+  id?: string;
+  aliases?: string[];
+  note?: string;
 };
 type MetaFile = { order?: number; items: MetaItem[] };
 type RouteValue = StoredAssetFile;
@@ -34,6 +38,9 @@ type GeneratedSvg = {
   wordmark?: RouteValue;
   url?: string;
   addedAt?: string;
+  brandId?: string;
+  aliases?: string[];
+  note?: string;
 };
 
 export interface LibraryIndexOptions {
@@ -133,6 +140,11 @@ async function readCategory(libraryDir: string, folder: string) {
         : {}),
       ...(url ? { url } : {}),
       ...(item.addedAt ? { addedAt: item.addedAt } : {}),
+      ...(item.id ? { brandId: item.id } : {}),
+      ...(Array.isArray(item.aliases) && item.aliases.length
+        ? { aliases: item.aliases.filter((a): a is string => typeof a === "string" && Boolean(a.trim())).map((a) => a.trim()) }
+        : {}),
+      ...(typeof item.note === "string" && item.note.trim() ? { note: item.note.trim() } : {}),
     };
   });
   return { folder, order: meta.order ?? 999, items };
@@ -243,6 +255,11 @@ function generateSitemap(lastUpdated: string) {
   const routes = [
     { loc: `${SITE_ORIGIN}/`, changefreq: "daily", priority: "1.0" },
     { loc: `${SITE_ORIGIN}/about`, changefreq: "monthly", priority: "0.8" },
+    ...PILOT_BRAND_IDS.map((brandId) => ({
+      loc: `${SITE_ORIGIN}/logo/${brandId}`,
+      changefreq: "monthly",
+      priority: "0.7",
+    })),
   ];
   const entries = routes.map(
     (r) => `  <url>

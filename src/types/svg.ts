@@ -15,7 +15,13 @@ export type ThemeOptions = StoredThemeFile;
 
 export interface iSVG {
   id?: number;
+  /** 对应 _meta.yaml 的稳定 id（公开索引可选导出） */
+  brandId?: string;
   title: string;
+  /** 人工核准的中文简称/英文缩写等别名 */
+  aliases?: string[];
+  /** 面向使用者的公开备注（如黑版说明、来源说明），不含内部审核信息 */
+  note?: string;
   category: tCategory | CategoryPair | CategoryTriple;
   route: StoredAssetFile;
   wordmark?: StoredAssetFile;

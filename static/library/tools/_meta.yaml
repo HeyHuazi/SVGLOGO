@@ -5,6 +5,9 @@ items:
     url: https://www.canva.cn/
     wordmark: Canva_wordmark.svg
     id: canva
+    aliases:
+      - 可画
+      - Canva
   - title: QingIcon
     file: qingicon.svg
     url: https://qingicon.com/
@@ -25,6 +28,9 @@ items:
     url: https://www.youku.com/
     wordmark: youku_wordmark.svg
     id: youku
+    aliases:
+      - Youku
+      - 优酷视频
   - title: 火山引擎
     file: volcengine.svg
     url: https://www.volcengine.com/
@@ -42,6 +48,9 @@ items:
     url: https://mastergo.com/
     wordmark: masterGo_wordmark.svg
     id: mastergo
+    aliases:
+      - MasterGo
+      - 莫高设计
   - title: 即时设计
     file: jsdesign.svg
     url: https://js.design/
@@ -74,7 +83,7 @@ items:
     id: modao
   - title: 新枝
     file: xinzhi.svg
-    url: https://modao.cc/
+    url: https://www.xinzhi.zone/
     wordmark: xinzhi_wordmark.svg
     id: xinzhi
   - title: 阿里云盘
@@ -91,6 +100,9 @@ items:
     url: https://www.aliyun.com/
     wordmark: aliyun_wordmark.svg
     id: aliyun
+    aliases:
+      - Aliyun
+      - Alibaba Cloud
   - title: 夸克网盘
     file: quarkpan.svg
     url: https://pan.quark.cn/
@@ -163,7 +175,7 @@ items:
     id: cosmoplat
   - title: SVGLOGO
     file: SVGLOGO.svg
-    url: TODO
+    url: https://svglogo.top/
     id: svglogo
   - title: AlphaFlow
     file: AlphaFlow.svg

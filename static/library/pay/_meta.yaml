@@ -163,7 +163,7 @@ items:
     url: https://www.bojx.com/
     wordmark: JXBANK_wordmark.svg
     id: jxbank
-  - title: 阜阳银行
+  - title: 阜新银行
     file: FXCB.svg
     url: https://www.fuxinbank.com/
     wordmark: FXCB_wordmark.svg
@@ -680,11 +680,17 @@ items:
     url: https://www.spdb.com.cn/
     wordmark: SPDB_wordmark.svg
     id: spdb
+    aliases:
+      - 浦发
+      - SPDB
   - title: 中信银行
     file: CITIC.svg
     url: https://www.citicbank.com/
     wordmark: CITIC_wordmark.svg
     id: citic
+    aliases:
+      - 中信
+      - CITIC
   - title: 中国民生银行
     file: CMBC.svg
     url: http://www.cmbc.com.cn/
@@ -715,6 +721,9 @@ items:
     url: https://www.cmbchina.com/
     wordmark: CMB_wordmark.svg
     id: cmb
+    aliases:
+      - 招行
+      - CMB
   - title: 中国光大银行
     file: CEB.svg
     url: https://www.cebbank.com/
@@ -725,31 +734,51 @@ items:
     url: https://www.psbc.com/
     wordmark: PSBC_wordmark.svg
     id: psbc
+    aliases:
+      - 邮储
+      - 邮储银行
+      - PSBC
   - title: 中国工商银行
     file: ICBC.svg
     url: https://www.icbc.com.cn/
     wordmark: ICBC_wordmark.svg
     id: icbc
+    aliases:
+      - 工行
+      - ICBC
   - title: 中国农业银行
     file: ABC.svg
     url: https://www.abchina.com/
     wordmark: ABC_wordmark.svg
     id: abc
+    aliases:
+      - 农行
+      - ABC
   - title: 中国建设银行
     file: CCB.svg
     url: http://www.ccb.com/
     wordmark: CCB_wordmark.svg
     id: ccb
+    aliases:
+      - 建行
+      - CCB
   - title: 中国银行
     file: BOC.svg
     url: https://www.boc.cn/
     wordmark: BOC_wordmark.svg
     id: boc
+    aliases:
+      - 中行
+      - BOC
   - title: 交通银行
     file: COMM.svg
     url: https://www.bankcomm.com/
     wordmark: COMM_wordmark.svg
     id: comm
+    aliases:
+      - 交行
+      - BOCOM
+      - COMM
   - title: 中国进出口银行
     file: EIBOF.svg
     url: http://www.eximbank.gov.cn/
@@ -809,6 +838,9 @@ items:
     wordmark: DRCB_wordmark.svg
     id: drcb
     addedAt: "2026-12-13"
+    aliases:
+      - 东莞农商行
+      - DRCB
   - title: 广州农村商业银行
     file: GRCB.svg
     url: https://www.grcbank.com/
@@ -839,10 +871,16 @@ items:
     wordmark: WXRCB_wordmark.svg
     id: wrcb
     addedAt: "2026-12-13"
+    aliases:
+      - 无锡农商
+    note: 组合标按官网两行版式重排，素材来源为官网
   - title: 深圳农村商业银行
     file: SZRCB.svg
     url: https://www.4001961200.com.cn/
     wordmark: SZRCB_wordmark.svg
     id: szrcb
     addedAt: "2026-12-13"
+    aliases:
+      - 深圳农商
+    note: 官网 SVG 重建（非 Figma 原件），来源见资产文件注释
     # 备注: Rebuilt from official website SVG, not the original Figma asset. 来源: https://www.4001961200.com.cn/themes/szrcb/logo.svg（横版）与 https://www.4001961200.com.cn/themes/szrcb/images/icons/icon-logo.svg（主标）

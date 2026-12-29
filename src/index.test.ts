@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 vitest、static/data/svgs.json 全量索引、src/data/svgs 首屏切片、vite.config.ts 与 src/routes/+layout.svelte 源码
- * [OUTPUT]: 对外提供 SVG 数据索引一致性测试与公开环境变量注入门禁
+ * [OUTPUT]: 对外提供 SVG 数据索引一致性、隐私字段不泄漏测试与公开环境变量注入门禁
  * [POS]: 测试入口，验证生成数据契约与 PUBLIC_ 前缀变量在客户端可读的构建前提
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -28,6 +28,16 @@ describe('SVG data index', () => {
       expect(svg.category).toBeTruthy();
       expect(svg.route).toBeTruthy();
       if (svg.url) expect(() => new URL(svg.url!)).not.toThrow();
+    }
+  });
+
+  it('never leaks internal submitter or contributor fields in public index', () => {
+    const raw = JSON.stringify(svgs);
+    expect(raw).not.toContain('"submitter"');
+    expect(raw).not.toContain('"contributor"');
+    expect(raw).not.toContain('Gabriel');
+    for (const svg of svgs) {
+      expect(svg).not.toHaveProperty('submitter');
     }
   });
 

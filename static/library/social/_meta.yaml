@@ -51,6 +51,9 @@ items:
     url: https://xiaohongshu.com/
     wordmark: xiaoHongShu_wordmark.svg
     id: xiaohongshu
+    aliases:
+      - RedNote
+      - Xiaohongshu
   - title: Dribbble
     file: dribbble.svg
     url: https://dribbble.com/

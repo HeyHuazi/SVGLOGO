@@ -1,0 +1,667 @@
+{
+  "description": "审计冻结搜索验收样本（来源：D3 审计 d3_frozen_acceptance.json 与 d3_holdout_queries.json）；holdout 仅用于回归与非退化校验，禁止据此调权重。",
+  "frozen90": [
+    {
+      "query": "上海外国语大学",
+      "brandId": "sisu",
+      "targetTitle": "上海外国语大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "上外",
+      "brandId": "sisu",
+      "targetTitle": "上海外国语大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "SISU",
+      "brandId": "sisu",
+      "targetTitle": "上海外国语大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "北京邮电大学",
+      "brandId": "bupt",
+      "targetTitle": "北京邮电大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "北邮",
+      "brandId": "bupt",
+      "targetTitle": "北京邮电大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "BUPT",
+      "brandId": "bupt",
+      "targetTitle": "北京邮电大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "哈尔滨工程大学",
+      "brandId": "heu",
+      "targetTitle": "哈尔滨工程大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "哈工程",
+      "brandId": "heu",
+      "targetTitle": "哈尔滨工程大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "HEU",
+      "brandId": "heu",
+      "targetTitle": "哈尔滨工程大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "华东理工大学",
+      "brandId": "ecust",
+      "targetTitle": "华东理工大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "华理",
+      "brandId": "ecust",
+      "targetTitle": "华东理工大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "ECUST",
+      "brandId": "ecust",
+      "targetTitle": "华东理工大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "东北师范大学",
+      "brandId": "nenu",
+      "targetTitle": "东北师范大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "东北师大",
+      "brandId": "nenu",
+      "targetTitle": "东北师范大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "NENU",
+      "brandId": "nenu",
+      "targetTitle": "东北师范大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "华北电力大学",
+      "brandId": "ncepu",
+      "targetTitle": "华北电力大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "华电",
+      "brandId": "ncepu",
+      "targetTitle": "华北电力大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "NCEPU",
+      "brandId": "ncepu",
+      "targetTitle": "华北电力大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "南京邮电大学",
+      "brandId": "njupt",
+      "targetTitle": "南京邮电大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "南邮",
+      "brandId": "njupt",
+      "targetTitle": "南京邮电大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "NJUPT",
+      "brandId": "njupt",
+      "targetTitle": "南京邮电大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "北京航空航天大学",
+      "brandId": "buaa",
+      "targetTitle": "北京航空航天大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "北航",
+      "brandId": "buaa",
+      "targetTitle": "北京航空航天大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "BUAA",
+      "brandId": "buaa",
+      "targetTitle": "北京航空航天大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "华中科技大学",
+      "brandId": "hust",
+      "targetTitle": "华中科技大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "华科",
+      "brandId": "hust",
+      "targetTitle": "华中科技大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "HUST",
+      "brandId": "hust",
+      "targetTitle": "华中科技大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "武汉大学",
+      "brandId": "whu",
+      "targetTitle": "武汉大学",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "武大",
+      "brandId": "whu",
+      "targetTitle": "武汉大学",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "WHU",
+      "brandId": "whu",
+      "targetTitle": "武汉大学",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "招商银行",
+      "brandId": "cmb",
+      "targetTitle": "招商银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "招行",
+      "brandId": "cmb",
+      "targetTitle": "招商银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "CMB",
+      "brandId": "cmb",
+      "targetTitle": "招商银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国工商银行",
+      "brandId": "icbc",
+      "targetTitle": "中国工商银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "工行",
+      "brandId": "icbc",
+      "targetTitle": "中国工商银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "ICBC",
+      "brandId": "icbc",
+      "targetTitle": "中国工商银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国建设银行",
+      "brandId": "ccb",
+      "targetTitle": "中国建设银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "建行",
+      "brandId": "ccb",
+      "targetTitle": "中国建设银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "CCB",
+      "brandId": "ccb",
+      "targetTitle": "中国建设银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国银行",
+      "brandId": "boc",
+      "targetTitle": "中国银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "中行",
+      "brandId": "boc",
+      "targetTitle": "中国银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "BOC",
+      "brandId": "boc",
+      "targetTitle": "中国银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "交通银行",
+      "brandId": "comm",
+      "targetTitle": "交通银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "交行",
+      "brandId": "comm",
+      "targetTitle": "交通银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "BOCOM",
+      "brandId": "comm",
+      "targetTitle": "交通银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国农业银行",
+      "brandId": "abc",
+      "targetTitle": "中国农业银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "农行",
+      "brandId": "abc",
+      "targetTitle": "中国农业银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "ABC",
+      "brandId": "abc",
+      "targetTitle": "中国农业银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国邮政储蓄银行",
+      "brandId": "psbc",
+      "targetTitle": "中国邮政储蓄银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "邮储",
+      "brandId": "psbc",
+      "targetTitle": "中国邮政储蓄银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "PSBC",
+      "brandId": "psbc",
+      "targetTitle": "中国邮政储蓄银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "东莞农村商业银行",
+      "brandId": "drcb",
+      "targetTitle": "东莞农村商业银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "东莞农商行",
+      "brandId": "drcb",
+      "targetTitle": "东莞农村商业银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "DRCB",
+      "brandId": "drcb",
+      "targetTitle": "东莞农村商业银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "浦发银行",
+      "brandId": "spdb",
+      "targetTitle": "浦发银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "浦发",
+      "brandId": "spdb",
+      "targetTitle": "浦发银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "SPDB",
+      "brandId": "spdb",
+      "targetTitle": "浦发银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中信银行",
+      "brandId": "citic",
+      "targetTitle": "中信银行",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "中信",
+      "brandId": "citic",
+      "targetTitle": "中信银行",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "CITIC",
+      "brandId": "citic",
+      "targetTitle": "中信银行",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "字节跳动",
+      "brandId": "bytedance",
+      "targetTitle": "字节跳动",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "字节",
+      "brandId": "bytedance",
+      "targetTitle": "字节跳动",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "ByteDance",
+      "brandId": "bytedance",
+      "targetTitle": "字节跳动",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "国家电网",
+      "brandId": "stategrid",
+      "targetTitle": "国家电网",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "国网",
+      "brandId": "stategrid",
+      "targetTitle": "国家电网",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "State Grid",
+      "brandId": "stategrid",
+      "targetTitle": "国家电网",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "中国人寿",
+      "brandId": "chinalife",
+      "targetTitle": "中国人寿",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "国寿",
+      "brandId": "chinalife",
+      "targetTitle": "中国人寿",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "China Life",
+      "brandId": "chinalife",
+      "targetTitle": "中国人寿",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "蚂蚁集团",
+      "brandId": "antgroup",
+      "targetTitle": "蚂蚁集团",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "蚂蚁",
+      "brandId": "antgroup",
+      "targetTitle": "蚂蚁集团",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "Ant Group",
+      "brandId": "antgroup",
+      "targetTitle": "蚂蚁集团",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "小红书",
+      "brandId": "xiaohongshu",
+      "targetTitle": "小红书",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "RedNote",
+      "brandId": "xiaohongshu",
+      "targetTitle": "小红书",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "Xiaohongshu",
+      "brandId": "xiaohongshu",
+      "targetTitle": "小红书",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "通义千问",
+      "brandId": "qwen",
+      "targetTitle": "通义千问",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "千问",
+      "brandId": "qwen",
+      "targetTitle": "通义千问",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "Qwen",
+      "brandId": "qwen",
+      "targetTitle": "通义千问",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "阿里云",
+      "brandId": "aliyun",
+      "targetTitle": "阿里云",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "Aliyun",
+      "brandId": "aliyun",
+      "targetTitle": "阿里云",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "Alibaba Cloud",
+      "brandId": "aliyun",
+      "targetTitle": "阿里云",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "Canva可画",
+      "brandId": "canva",
+      "targetTitle": "Canva可画",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "可画",
+      "brandId": "canva",
+      "targetTitle": "Canva可画",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "Canva",
+      "brandId": "canva",
+      "targetTitle": "Canva可画",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "优酷",
+      "brandId": "youku",
+      "targetTitle": "优酷",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "Youku",
+      "brandId": "youku",
+      "targetTitle": "优酷",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "优酷视频",
+      "brandId": "youku",
+      "targetTitle": "优酷",
+      "queryType": "中文简称/别名"
+    },
+    {
+      "query": "MasterGo 莫高设计",
+      "brandId": "mastergo",
+      "targetTitle": "MasterGo 莫高设计",
+      "queryType": "中文正式名"
+    },
+    {
+      "query": "MasterGo",
+      "brandId": "mastergo",
+      "targetTitle": "MasterGo 莫高设计",
+      "queryType": "英文缩写/英文名"
+    },
+    {
+      "query": "莫高设计",
+      "brandId": "mastergo",
+      "targetTitle": "MasterGo 莫高设计",
+      "queryType": "中文简称/别名"
+    }
+  ],
+  "holdout30": [
+    {
+      "query": "北京交通大学",
+      "targetTitle": "北京交通大学"
+    },
+    {
+      "query": "北交大",
+      "targetTitle": "北京交通大学"
+    },
+    {
+      "query": "BJTU",
+      "targetTitle": "北京交通大学"
+    },
+    {
+      "query": "北京理工大学",
+      "targetTitle": "北京理工大学"
+    },
+    {
+      "query": "北理工",
+      "targetTitle": "北京理工大学"
+    },
+    {
+      "query": "BIT",
+      "targetTitle": "北京理工大学"
+    },
+    {
+      "query": "四川大学",
+      "targetTitle": "四川大学"
+    },
+    {
+      "query": "川大",
+      "targetTitle": "四川大学"
+    },
+    {
+      "query": "SCU",
+      "targetTitle": "四川大学"
+    },
+    {
+      "query": "湖南大学",
+      "targetTitle": "湖南大学"
+    },
+    {
+      "query": "湖大",
+      "targetTitle": "湖南大学"
+    },
+    {
+      "query": "HNU",
+      "targetTitle": "湖南大学"
+    },
+    {
+      "query": "重庆大学",
+      "targetTitle": "重庆大学"
+    },
+    {
+      "query": "重大",
+      "targetTitle": "重庆大学"
+    },
+    {
+      "query": "CQU",
+      "targetTitle": "重庆大学"
+    },
+    {
+      "query": "中国南方航空",
+      "targetTitle": "中国南方航空"
+    },
+    {
+      "query": "南航",
+      "targetTitle": "中国南方航空"
+    },
+    {
+      "query": "China Southern",
+      "targetTitle": "中国南方航空"
+    },
+    {
+      "query": "中国东方航空",
+      "targetTitle": "中国东方航空"
+    },
+    {
+      "query": "东航",
+      "targetTitle": "中国东方航空"
+    },
+    {
+      "query": "China Eastern",
+      "targetTitle": "中国东方航空"
+    },
+    {
+      "query": "中国南方电网",
+      "targetTitle": "中国南方电网"
+    },
+    {
+      "query": "南网",
+      "targetTitle": "中国南方电网"
+    },
+    {
+      "query": "China Southern Power Grid",
+      "targetTitle": "中国南方电网"
+    },
+    {
+      "query": "中国光大银行",
+      "targetTitle": "中国光大银行"
+    },
+    {
+      "query": "光大",
+      "targetTitle": "中国光大银行"
+    },
+    {
+      "query": "CEB",
+      "targetTitle": "中国光大银行"
+    },
+    {
+      "query": "兴业银行",
+      "targetTitle": "兴业银行"
+    },
+    {
+      "query": "兴业",
+      "targetTitle": "兴业银行"
+    },
+    {
+      "query": "CIB",
+      "targetTitle": "兴业银行"
+    }
+  ]
+}

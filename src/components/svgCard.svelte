@@ -1,8 +1,8 @@
 <script lang="ts">
   import { enter, surface } from "@/ui/motion";
   /**
-   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、CopySvg 与调用方图片优先级，复用共享动效时序。
-   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与交互时预解码的 Wordmark 切换
+   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、config/pilot-brands 详情链接解析、CopySvg 与调用方图片优先级，复用共享动效时序。
+   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链；试点卡片保持原外形并通过整卡覆盖链接进入详情页（工具栏按钮不受影响）
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
    */
@@ -13,6 +13,7 @@
   import { buttonClass } from "@/ui/styles";
   import { toast } from "@/utils/toast";
   import { mode } from "@/utils/theme";
+  import { getPilotDetailHref } from "@/config/pilot-brands";
   import CopySvg from "./copySvg.svelte";
 
   export let svgInfo: iSVG;
@@ -40,6 +41,7 @@
     : "";
   $: imgSrc = wordmarkSvg ? wordmarkSrc : logoSrc;
   $: nextImgSrc = wordmarkSvg ? logoSrc : wordmarkSrc;
+  $: detailHref = getPilotDetailHref(svgInfo.route);
 
   function preparePreview() {
     if (!nextImgSrc) return;
@@ -75,7 +77,7 @@
 </script>
 
 <div
-  class="flex h-[180.5px] w-full flex-col items-center rounded-[15px] border-[0.5px] border-[#1C1F211A] bg-white shadow-[0px_0.5px_0px_#0A0A0B12,0px_9px_5px_-2px_#0A0A0B03,0px_5px_4px_-1px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B0A] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0px_0.5px_0px_#0A0A0B12,0px_4px_6px_-1px_#0A0A0B0A,0px_9px_5px_-2px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B07] dark:border-[#FFFFFF26] dark:bg-[#2A2C2D] dark:shadow-[0px_0.5px_0px_#0A0A0B2D,0px_9px_5px_-2px_#0A0A0B06,0px_5px_4px_-1px_#0A0A0B0D,0px_2px_3px_-1px_#0A0A0B1A]"
+  class="relative flex h-[180.5px] w-full flex-col items-center rounded-[15px] border-[0.5px] border-[#1C1F211A] bg-white shadow-[0px_0.5px_0px_#0A0A0B12,0px_9px_5px_-2px_#0A0A0B03,0px_5px_4px_-1px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B0A] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0px_0.5px_0px_#0A0A0B12,0px_4px_6px_-1px_#0A0A0B0A,0px_9px_5px_-2px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B07] dark:border-[#FFFFFF26] dark:bg-[#2A2C2D] dark:shadow-[0px_0.5px_0px_#0A0A0B2D,0px_9px_5px_-2px_#0A0A0B06,0px_5px_4px_-1px_#0A0A0B0D,0px_2px_3px_-1px_#0A0A0B1A]"
 >
   <div
     class="relative flex min-h-[86px] w-full flex-1 items-center justify-center rounded-t-[15px] bg-[radial-gradient(ellipse_54.24%_130.95%_at_50%_50.3%,#FFFFFF,#F5F5F5)] px-5 py-5 dark:bg-[radial-gradient(circle_farthest-corner_at_50%_50%,#2A2C2D,#252728)]"
@@ -117,7 +119,7 @@
     </span>
   </div>
 
-  <div class="flex w-full items-center justify-center gap-1 rounded-b-[15px] bg-neutral-50/50 px-2 py-1.5 dark:bg-neutral-800/30">
+  <div class="relative z-20 flex w-full items-center justify-center gap-1 rounded-b-[15px] bg-neutral-50/50 px-2 py-1.5 dark:bg-neutral-800/30">
     <CopySvg iconSize={16} iconStroke={1.8} {svgInfo} isWordmarkSvg={wordmarkSvg} />
 
     <button
@@ -154,4 +156,11 @@
       </button>
     {/if}
   </div>
+  {#if detailHref}
+    <a
+      href={detailHref}
+      aria-label={svgInfo.title + " 品牌详情页"}
+      class="absolute inset-0 z-10 rounded-[15px]"
+    ></a>
+  {/if}
 </div>

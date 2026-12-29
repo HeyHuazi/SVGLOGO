@@ -11,8 +11,9 @@ members:
   filename.ts: TypeScript 共享文件名规则，推导 SVG basename、输出错误诊断并拦截路径穿越，供前端预检与服务端事务复用
   filename.test.ts: Vitest 文件名边界单测，覆盖品牌映射、错误文案与非法路径拦截
   guard.ts: TypeScript 后台安全守卫，提供 assertAdminRequest 校验 dev 环境、loopback 主机、同源写请求与可选 ADMIN_TOKEN
-  library.ts: TypeScript 本地品牌资产领域服务，以稳定品牌 id 与主标/Wordmark 为聚合根执行批量 add/update、同形态 rename 删旧、原子写盘与单次索引生成
-  library.test.ts: Vitest 临时目录集成测试，覆盖多分类聚合入库、形态门禁、冲突拦截、危险 SVG 零写入、生成失败回滚、品牌 id 唯一化与跨分类拒绝
+  library.ts: TypeScript 本地品牌资产领域服务，以稳定品牌 id 与主标/Wordmark 为聚合根执行批量 add/update、保留 note 与 aliases 更新、仅删除全库无引用的旧文件（staleTargets 引用保护）、原子写盘与单次索引生成
+  library.test.ts: Vitest 临时目录集成测试，覆盖多分类聚合入库、形态门禁、冲突拦截、危险 SVG 零写入、生成失败回滚、品牌 id 唯一化、note 保留与共享旧文件引用保护
+  brand-id-migration.test.ts: Vitest 品牌 id 迁移单测，覆盖同名条目独立分配、输入不变、幂等与全局重复自检
   release.ts: TypeScript 本地版本批次服务，持久化发布 journal、登记品牌条目、支持草稿移出/清空并幂等写入 changelog.json
   release.test.ts: Vitest 发布状态单测，覆盖缺失草稿回退、遗留字段剥离、journal 持久化、移出/清空与发布中修改保护
   svg-layout.ts: TypeScript 只读 SVG 布局诊断器，解析 viewBox、分级计算四边留白与背景/复杂度扫描，并在浏览器侧以 getBBox/getCTM 合并内容边界

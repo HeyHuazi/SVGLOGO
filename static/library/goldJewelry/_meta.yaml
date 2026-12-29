@@ -42,8 +42,8 @@ items:
     id: tonglingzhubao
   - title: 中福珠宝
     file: zhongfuzhubao.svg
-    url: https://www.zfhjjt.cn/
     id: zhongfuzhubao
+    note: 原官网域名失效已被摘除，官方链接待补
   - title: 中国珠宝
     file: zhongguozhubao.svg
     url: https://www.sinogem.com.cn/
