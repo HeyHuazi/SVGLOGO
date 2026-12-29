@@ -1,8 +1,8 @@
 <script lang="ts">
   import { enter, surface } from "@/ui/motion";
   /**
-   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、CopySvg 与调用方图片优先级，复用共享动效时序。
-   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链与交互时预解码的 Wordmark 切换
+   * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、config/pilot-brands 详情链接解析、CopySvg 与调用方图片优先级，复用共享动效时序。
+   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链、试点品牌详情页入口与交互时预解码的 Wordmark 切换
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
    */
@@ -13,6 +13,7 @@
   import { buttonClass } from "@/ui/styles";
   import { toast } from "@/utils/toast";
   import { mode } from "@/utils/theme";
+  import { getPilotDetailHref } from "@/config/pilot-brands";
   import CopySvg from "./copySvg.svelte";
 
   export let svgInfo: iSVG;
@@ -40,6 +41,7 @@
     : "";
   $: imgSrc = wordmarkSvg ? wordmarkSrc : logoSrc;
   $: nextImgSrc = wordmarkSvg ? logoSrc : wordmarkSrc;
+  $: detailHref = getPilotDetailHref(svgInfo.route);
 
   function preparePreview() {
     if (!nextImgSrc) return;
@@ -104,7 +106,11 @@
 
   <div class="flex w-full flex-col items-center gap-0.5 px-3 pb-1.5 pt-2">
     <p class="w-full truncate text-center text-[13px] font-medium leading-[150%] text-[#171717] dark:text-white" title={svgInfo.title}>
-      {svgInfo.title}
+      {#if detailHref}
+        <a href={detailHref} class="hover:text-[#01B30B] hover:underline hover:underline-offset-2 dark:hover:text-[#22C55E]">{svgInfo.title}</a>
+      {:else}
+        {svgInfo.title}
+      {/if}
     </p>
     <span class="text-[10px] leading-[150%] text-[#A3A3A3]">
       {#if showGroup}
@@ -115,6 +121,9 @@
         SVG 矢量格式
       {/if}
     </span>
+    {#if detailHref}
+      <a href={detailHref} class="text-[10px] font-medium leading-[140%] text-[#01B30B] hover:underline dark:text-[#22C55E]">品牌详情页</a>
+    {/if}
   </div>
 
   <div class="flex w-full items-center justify-center gap-1 rounded-b-[15px] bg-neutral-50/50 px-2 py-1.5 dark:bg-neutral-800/30">

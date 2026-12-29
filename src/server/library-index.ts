@@ -10,6 +10,7 @@ import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promise
 import { basename, dirname, join, resolve } from "node:path";
 import * as YAML from "yaml";
 import { categoriesConfig, getCategoryByFolder } from "../config/categories";
+import { PILOT_BRAND_IDS } from "../config/pilot-brands";
 import {
   mapVariant,
   parseStoredVariant,
@@ -243,6 +244,11 @@ function generateSitemap(lastUpdated: string) {
   const routes = [
     { loc: `${SITE_ORIGIN}/`, changefreq: "daily", priority: "1.0" },
     { loc: `${SITE_ORIGIN}/about`, changefreq: "monthly", priority: "0.8" },
+    ...PILOT_BRAND_IDS.map((brandId) => ({
+      loc: `${SITE_ORIGIN}/logo/${brandId}`,
+      changefreq: "monthly",
+      priority: "0.7",
+    })),
   ];
   const entries = routes.map(
     (r) => `  <url>
