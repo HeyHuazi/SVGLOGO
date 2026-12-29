@@ -14,7 +14,7 @@ members:
   homeSidebar.svelte: Svelte 首页分类侧栏，雪沿随选中指示器移动，侧栏派发分类切换事件
   navbar.svelte: Svelte 顶部导航组件，复用静态 logo.svg，承接导航及移动菜单开合、GitHub 星标、投稿入口、主题切换及 dev-only `/admin`
   sponsorSection.svelte: Svelte 赞助商区块，按配置渲染真实卡和占位卡，各卡顶边独立积雪
-  svgCard.svelte: Svelte Logo 卡片组件，按交互预解码标识或组合预览，向首页下载弹窗派发 download 事件
+  svgCard.svelte: Svelte Logo 卡片组件，按交互预解码标识或组合预览，向首页下载弹窗派发 download 事件，试点品牌显示标题与详情页入口
   toaster.svelte: Svelte 全局右下角轻提示栈视图，订阅 utils/toast，协调堆栈进退场
 
 [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
