@@ -2,7 +2,7 @@
   import { enter, surface } from "@/ui/motion";
   /**
    * [INPUT]: 依赖 iSVG、types/assets 主题解析、@/ui/styles、@/utils/theme、@/utils/toast、config/pilot-brands 详情链接解析、CopySvg 与调用方图片优先级，复用共享动效时序。
-   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链、试点品牌详情页入口与交互时预解码的 Wordmark 切换
+   * [OUTPUT]: 对外提供 SvgCard 轻量卡片，支持即时首屏出图、主题切换、复制、触发页级下载弹窗、官网外链；试点卡片保持原外形并通过整卡覆盖链接进入详情页（工具栏按钮不受影响）
    * [POS]: components 的核心卡片视图；不再每卡挂载 Dialog 实例，下载动作向上派发给首页唯一弹窗
    * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
    */
@@ -77,7 +77,7 @@
 </script>
 
 <div
-  class="flex h-[180.5px] w-full flex-col items-center rounded-[15px] border-[0.5px] border-[#1C1F211A] bg-white shadow-[0px_0.5px_0px_#0A0A0B12,0px_9px_5px_-2px_#0A0A0B03,0px_5px_4px_-1px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B0A] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0px_0.5px_0px_#0A0A0B12,0px_4px_6px_-1px_#0A0A0B0A,0px_9px_5px_-2px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B07] dark:border-[#FFFFFF26] dark:bg-[#2A2C2D] dark:shadow-[0px_0.5px_0px_#0A0A0B2D,0px_9px_5px_-2px_#0A0A0B06,0px_5px_4px_-1px_#0A0A0B0D,0px_2px_3px_-1px_#0A0A0B1A]"
+  class="relative flex h-[180.5px] w-full flex-col items-center rounded-[15px] border-[0.5px] border-[#1C1F211A] bg-white shadow-[0px_0.5px_0px_#0A0A0B12,0px_9px_5px_-2px_#0A0A0B03,0px_5px_4px_-1px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B0A] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0px_0.5px_0px_#0A0A0B12,0px_4px_6px_-1px_#0A0A0B0A,0px_9px_5px_-2px_#0A0A0B05,0px_2px_3px_-1px_#0A0A0B07] dark:border-[#FFFFFF26] dark:bg-[#2A2C2D] dark:shadow-[0px_0.5px_0px_#0A0A0B2D,0px_9px_5px_-2px_#0A0A0B06,0px_5px_4px_-1px_#0A0A0B0D,0px_2px_3px_-1px_#0A0A0B1A]"
 >
   <div
     class="relative flex min-h-[86px] w-full flex-1 items-center justify-center rounded-t-[15px] bg-[radial-gradient(ellipse_54.24%_130.95%_at_50%_50.3%,#FFFFFF,#F5F5F5)] px-5 py-5 dark:bg-[radial-gradient(circle_farthest-corner_at_50%_50%,#2A2C2D,#252728)]"
@@ -106,11 +106,7 @@
 
   <div class="flex w-full flex-col items-center gap-0.5 px-3 pb-1.5 pt-2">
     <p class="w-full truncate text-center text-[13px] font-medium leading-[150%] text-[#171717] dark:text-white" title={svgInfo.title}>
-      {#if detailHref}
-        <a href={detailHref} class="hover:text-[#01B30B] hover:underline hover:underline-offset-2 dark:hover:text-[#22C55E]">{svgInfo.title}</a>
-      {:else}
-        {svgInfo.title}
-      {/if}
+      {svgInfo.title}
     </p>
     <span class="text-[10px] leading-[150%] text-[#A3A3A3]">
       {#if showGroup}
@@ -121,12 +117,9 @@
         SVG 矢量格式
       {/if}
     </span>
-    {#if detailHref}
-      <a href={detailHref} class="text-[10px] font-medium leading-[140%] text-[#01B30B] hover:underline dark:text-[#22C55E]">品牌详情页</a>
-    {/if}
   </div>
 
-  <div class="flex w-full items-center justify-center gap-1 rounded-b-[15px] bg-neutral-50/50 px-2 py-1.5 dark:bg-neutral-800/30">
+  <div class="relative z-20 flex w-full items-center justify-center gap-1 rounded-b-[15px] bg-neutral-50/50 px-2 py-1.5 dark:bg-neutral-800/30">
     <CopySvg iconSize={16} iconStroke={1.8} {svgInfo} isWordmarkSvg={wordmarkSvg} />
 
     <button
@@ -163,4 +156,11 @@
       </button>
     {/if}
   </div>
+  {#if detailHref}
+    <a
+      href={detailHref}
+      aria-label={svgInfo.title + " 品牌详情页"}
+      class="absolute inset-0 z-10 rounded-[15px]"
+    ></a>
+  {/if}
 </div>
