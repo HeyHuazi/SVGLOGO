@@ -15,6 +15,9 @@ items:
     url: https://www.buaa.edu.cn
     wordmark: BUAA_wordmark.svg
     id: buaa
+    aliases:
+      - 北航
+      - BUAA
   - title: 北京中医药大学
     file: BUCM.svg
     url: https://www.bucm.edu.cn
@@ -30,6 +33,9 @@ items:
     url: https://www.bupt.edu.cn
     wordmark: BUPT_wordmark.svg
     id: bupt
+    aliases:
+      - 北邮
+      - BUPT
   - title: 北京工业大学
     file: BeiJingGongYeDaXue.svg
     url: https://www.bjut.edu.cn
@@ -204,6 +210,8 @@ items:
     url: http://www.hit.edu.cn
     wordmark: HIT_wordmark.svg
     id: hit
+    aliases:
+      - 哈工大
   - title: 湖南师范大学
     file: HNNU.svg
     url: http://www.hunnu.edu.cn
@@ -224,6 +232,9 @@ items:
     url: http://www.hust.edu.cn
     wordmark: HUST_wordmark.svg
     id: hust
+    aliases:
+      - 华科
+      - HUST
   - title: 华中农业大学
     file: HZAU.svg
     url: http://www.hzau.edu.cn
@@ -249,7 +260,6 @@ items:
     url: http://www.lit.edu.cn
     wordmark: LIT_wordmark.svg
     id: lit
-    note: 原条目误标为临沂科技大学，图形与官网均为洛阳理工学院，已更正
   - title: 兰州大学
     file: LZU.svg
     url: http://www.lzu.edu.cn
@@ -333,6 +343,8 @@ items:
     url: https://www.pku.edu.cn
     wordmark: PKU_wordmark.svg
     id: pku
+    aliases:
+      - 北大
   - title: 青海大学
     file: QHU.svg
     url: http://www.qhu.edu.cn
@@ -343,7 +355,7 @@ items:
     url: https://www.qut.edu.cn/
     wordmark: QUT_wordmark.svg
     id: qut
-    note: 原条目误标为青岛大学并链接 qdu.edu.cn，图形实为青岛理工大学；青岛大学仍为缺库缺口
+    note: 当前条目为青岛理工大学标识，非青岛大学
   - title: 中国人民大学
     file: RUC.svg
     url: http://www.ruc.edu.cn
@@ -480,6 +492,8 @@ items:
     url: https://www.usst.edu.cn/
     wordmark: USST_wordmark.svg
     id: usst
+    aliases:
+      - 上海理工
   - title: 北京科技大学
     file: USTB.svg
     url: http://www.ustb.edu.cn
@@ -500,6 +514,9 @@ items:
     url: http://www.whu.edu.cn
     wordmark: WHU_wordmark.svg
     id: whu
+    aliases:
+      - 武大
+      - WHU
   - title: 武汉科技大学
     file: WUST.svg
     url: http://www.wust.edu.cn
@@ -583,12 +600,18 @@ items:
     wordmark: SISU_wordmark.svg
     id: sisu
     addedAt: "2026-12-13"
+    aliases:
+      - 上外
+      - SISU
   - title: 哈尔滨工程大学
     file: HEU.svg
     url: https://www.heu.edu.cn/
     wordmark: HEU_wordmark.svg
     id: heu
     addedAt: "2026-12-13"
+    aliases:
+      - 哈工程
+      - HEU
   - title: 延边大学
     file: YBU.svg
     url: https://www.ybu.edu.cn/
@@ -601,6 +624,9 @@ items:
     wordmark: ECUST_wordmark.svg
     id: ecust
     addedAt: "2026-12-13"
+    aliases:
+      - 华理
+      - ECUST
   - title: 上海财经大学
     file: SUFE.svg
     url: https://www.sufe.edu.cn/
@@ -619,12 +645,18 @@ items:
     wordmark: NJUPT_wordmark.svg
     id: njupt
     addedAt: "2026-12-13"
+    aliases:
+      - 南邮
+      - NJUPT
   - title: 东北师范大学
     file: NENU.svg
     url: https://www.nenu.edu.cn/
     wordmark: NENU_wordmark.svg
     id: nenu
     addedAt: "2026-12-13"
+    aliases:
+      - 东北师大
+      - NENU
   - title: 东华大学
     file: DHU.svg
     url: https://www.dhu.edu.cn/
@@ -655,6 +687,9 @@ items:
     wordmark: NCEPU_wordmark.svg
     id: ncepu
     addedAt: "2026-12-13"
+    aliases:
+      - 华电
+      - NCEPU
   - title: 河海大学
     file: HHU.svg
     url: https://www.hhu.edu.cn/

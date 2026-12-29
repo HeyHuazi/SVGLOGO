@@ -32,6 +32,9 @@ items:
     url: https://www.bytedance.com/
     wordmark: bytedance_wordmark.svg
     id: bytedance
+    aliases:
+      - 字节
+      - ByteDance
   - title: 腾讯
     file: Tencent.svg
     url: https://www.tencent.com.cn/
@@ -46,11 +49,17 @@ items:
     url: https://www.chinalife.com.cn/
     wordmark: chinaLife_wordmark.svg
     id: chinalife
+    aliases:
+      - 国寿
+      - China Life
   - title: 国家电网
     file: stateGrid.svg
     url: http://www.sgcc.com.cn:8000/
     wordmark: stateGrid_wordmark.svg
     id: stategrid
+    aliases:
+      - 国网
+      - State Grid
   - title: 奈雪的茶
     file: NaiXueDeCha.svg
     url: https://www.naixue.com/
@@ -83,6 +92,9 @@ items:
     url: https://www.antgroup.com/
     wordmark: AntGroup_wordmark.svg
     id: antgroup
+    aliases:
+      - 蚂蚁
+      - Ant Group
   - title: 蚂蚁公益基金会
     file: AntFoundation.svg
     url: https://www.antfoundation.org.cn/

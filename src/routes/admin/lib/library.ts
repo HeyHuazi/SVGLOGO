@@ -26,7 +26,7 @@ import { appendReleaseItem, DEFAULT_RELEASE_DRAFT, readReleaseState, type Releas
 
 const DEFAULT_LIBRARY_DIR = resolve(process.cwd(), "static/library");
 
-type MetaItem = { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; url?: string; note?: string; submitter?: string; addedAt?: string };
+type MetaItem = { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; url?: string; note?: string; aliases?: string[]; submitter?: string; addedAt?: string };
 type MetaFile = { order?: number; items: MetaItem[] };
 
 export interface ExistingAsset { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; category: string; url?: string; contributor?: string }
@@ -284,6 +284,7 @@ export function ingestSvgAssets(inputs: IngestAssetInput[], options: IngestOptio
         ...(cur?.submitter ? { submitter: cur.submitter } : asset.input.contributor?.trim() ? { submitter: asset.input.contributor.trim() } : {}),
         addedAt: cur?.addedAt ?? today,
         ...(cur?.note ? { note: cur.note } : {}),
+        ...(cur?.aliases?.length ? { aliases: cur.aliases } : {}),
       };
       if (asset.input.operation === "add") meta.items.push(entry);
       else meta.items[curIdx] = entry;
