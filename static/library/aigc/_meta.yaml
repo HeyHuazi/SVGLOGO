@@ -120,6 +120,10 @@ items:
     url: https://huggingface.co/Qwen
     wordmark: Qwen_wordmark.svg
     id: qwen
+    aliases:
+      - 千问
+      - Qwen
+      - Tongyi Qianwen
   - title: together.ai
     file: TogetherAI.svg
     url: https://together.ai/

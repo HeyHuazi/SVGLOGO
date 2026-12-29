@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 vitest、临时多分类目录、共享索引编译器与 admin/lib 品牌资产事务
- * [OUTPUT]: 验证主 Logo/Wordmark 聚合、批量 add/update、note 保留与共享旧文件引用保护、单次索引生成、预检零写入与失败完整回滚
+ * [OUTPUT]: 验证主 Logo/Wordmark 聚合、批量 add/update、note/aliases 保留与共享旧文件引用保护、单次索引生成、预检零写入与失败完整回滚
  * [POS]: routes/admin/lib 集成测试，保护品牌条目、全部关联 SVG、YAML、生成索引和发布草稿的原子一致性
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -696,6 +696,40 @@ describe("admin library brand asset ingest", () => {
     expect(readdirNames).toContain("SharedNewA.svg");
     const items = YAML.parse(await readFile(join(companyDir, "_meta.yaml"), "utf8")).items;
     expect(items[1]).toMatchObject({ file: "Shared.svg", wordmark: "Shared_wordmark.svg" });
+  });
+
+  it("preserves curated aliases when updating a brand url", async () => {
+    await writeFile(join(companyDir, "AliasBrand.svg"), validSvg);
+    await writeFile(
+      join(companyDir, "_meta.yaml"),
+      YAML.stringify({
+        order: 1,
+        items: [
+          {
+            id: "aliasbrand",
+            title: "别名测试品牌",
+            file: "AliasBrand.svg",
+            aliases: ["测试简称", "CSB"],
+            url: "https://old.example.com/",
+          },
+        ],
+      }),
+    );
+
+    await ingestSvgAsset(
+      {
+        operation: "update",
+        target: { id: "aliasbrand", category: "company", primary: "AliasBrand.svg" },
+        primary: asset("AliasBrand.svg"),
+        category: "company",
+        title: "别名测试品牌",
+        url: "https://new.example.com/",
+      },
+      options(),
+    );
+
+    const after = YAML.parse(await readFile(join(companyDir, "_meta.yaml"), "utf8")).items[0];
+    expect(after.aliases).toEqual(["测试简称", "CSB"]);
   });
 
   it("still removes genuinely unreferenced legacy files after rename", async () => {

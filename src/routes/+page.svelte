@@ -1,6 +1,6 @@
 <!--
-  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/ui/styles、@/utils/pinyin 按需搜索与组件层视图，复用共享动效时序。
-  [OUTPUT]: 对外提供静态预渲染首页，首屏零请求出图，支持按需拉取全量索引、搜索/分类/排序/渐进加载与单实例下载弹窗
+  [INPUT]: 依赖 @/data 的首屏切片与全量懒加载器、@/data/categories 分类索引、@/ui/styles、@/utils/search 统一搜索核心与组件层视图，复用共享动效时序。
+  [OUTPUT]: 对外提供静态预渲染首页，首屏零请求出图，支持按需拉取全量索引、统一相关度搜索（别名/品牌 ID/拼音/多词及核对与备注提示）、分类/排序/渐进加载与单实例下载弹窗
   [POS]: routes 层的核心首页，协调首屏极速渲染、O(1) 分页切片与全站唯一 DownloadSvg 弹窗实例
   [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
 -->
@@ -13,6 +13,7 @@
   import type { iSVG } from "@/types/svg";
   import Icon from "@/ui/icon.svelte";
   import { buttonClass } from "@/ui/styles";
+  import { searchCatalog } from "@/utils/search";
 
   import Navbar from "@/components/navbar.svelte";
   import HeroSection from "@/components/heroSection.svelte";
@@ -34,7 +35,7 @@
   };
 
   let allSvgs: iSVG[] | null = null;
-  let pinyinMatcher: ((title: string, query: string) => boolean) | null = null;
+  let catalogLoadFailed = false;
   let searchTerm = "";
   let selectedCategory = "全部";
   let sortBy: "default" | "recent" = "recent";
@@ -50,14 +51,16 @@
   async function ensureCatalog() {
     if (allSvgs || !browser) return;
     try {
+      catalogLoadFailed = false;
       allSvgs = await loadAllSvgs();
-    } catch {}
+    } catch {
+      catalogLoadFailed = true;
+    }
   }
 
-  async function ensurePinyin() {
-    if (pinyinMatcher || !browser) return;
-    const mod = await import("@/utils/pinyin");
-    pinyinMatcher = mod.pinyinMatch;
+  function retryCatalog() {
+    catalogLoadFailed = false;
+    void ensureCatalog();
   }
 
   const sortByLatest = (list: iSVG[]) =>
@@ -86,21 +89,23 @@
   $: isSearching = query.length > 0;
   $: isDefaultInitialView = !allSvgs && !isSearching && selectedCategory === "全部" && sortBy === "recent";
 
-  $: sortedSvgs = (() => {
-    if (isDefaultInitialView) return initialSvgs;
+  $: categoryScopedSvgs = (() => {
     const source = allSvgs ?? initialSvgs;
     const cats = categoryMap[selectedCategory] || [];
-    let result = cats.length
+    return cats.length
       ? source.filter((svg) => {
           const svgCats = Array.isArray(svg.category) ? svg.category : [svg.category];
           return svgCats.some((c) => cats.includes(c));
         })
       : source;
-    if (isSearching) {
-      const match = pinyinMatcher ?? ((title: string, q: string) => title.toLowerCase().includes(q));
-      result = result.filter((svg) => match(svg.title, query));
-    }
-    return sortBy === "recent" ? sortByLatest(result) : result;
+  })();
+
+  $: searchOutcome = isSearching ? searchCatalog(categoryScopedSvgs, searchTerm) : null;
+
+  $: sortedSvgs = (() => {
+    if (searchOutcome) return searchOutcome.results;
+    if (isDefaultInitialView) return initialSvgs;
+    return sortBy === "recent" ? sortByLatest(categoryScopedSvgs) : categoryScopedSvgs;
   })();
 
   $: totalCount = isDefaultInitialView ? totalSvgCount : sortedSvgs.length;
@@ -120,8 +125,7 @@
     visibleCount = INITIAL_VISIBLE_COUNT;
     syncUrl();
     if (searchTerm.trim()) {
-      ensureCatalog();
-      ensurePinyin();
+      void ensureCatalog();
       window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
     }
   }
@@ -131,7 +135,7 @@
     selectedCategory = e.detail.category;
     visibleCount = INITIAL_VISIBLE_COUNT;
     syncUrl();
-    ensureCatalog();
+    void ensureCatalog();
     requestAnimationFrame(() =>
       document.getElementById("results-header")?.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" }),
     );
@@ -141,7 +145,7 @@
     sortBy = sortBy === "recent" ? "default" : "recent";
     visibleCount = INITIAL_VISIBLE_COUNT;
     syncUrl();
-    ensureCatalog();
+    void ensureCatalog();
   }
 
   async function loadMore() {
@@ -172,7 +176,7 @@
     const c = params.get("category") || "全部";
     const nextSort: "default" | "recent" = params.get("sort") === "default" ? "default" : "recent";
     if (s || c !== "全部" || nextSort === "default") ensureCatalog();
-    if (s) ensurePinyin();
+    
     searchTerm = s;
     selectedCategory = c;
     sortBy = nextSort;
@@ -236,8 +240,7 @@
           id="results-header"
           class="sticky top-16 z-10 mb-4 flex items-center justify-between bg-[#FAFAFA] py-2 dark:bg-neutral-900 md:top-20"
         >
-          {#key `${searchTerm}:${selectedCategory}:${totalCount}`}
-          <p use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }} class="text-sm font-medium text-neutral-800 dark:text-neutral-300">
+          <p class="text-sm font-medium text-neutral-800 dark:text-neutral-300">
             {#if searchTerm}
               搜索 "{searchTerm}" 找到 {totalCount} 个结果
             {:else if selectedCategory !== "全部"}
@@ -246,19 +249,47 @@
               共 {totalCount} 个矢量标志
             {/if}
           </p>
-          {/key}
-          <button
-            type="button"
-            on:click={toggleSort}
-            class={buttonClass("ghost", "sm")}
-            aria-label={sortBy === "recent" ? "切换为默认排序" : "切换为最近更新"}
-          >
-            {#key sortBy}<span class="inline-flex items-center gap-1.5" use:surface={{ kind: "page" }} in:enter|local={{ kind: "page" }}>
-            <Icon name={sortBy === "recent" ? "sort-desc" : "sort-asc"} size={16} strokeWidth={2} class="text-neutral-400 dark:text-neutral-500" />
-            <span>{sortBy === "recent" ? "最近更新" : "默认排序"}</span>
-            </span>{/key}
-          </button>
+          {#if isSearching}
+            <span class="inline-flex items-center gap-1.5 px-2 text-xs text-neutral-500 dark:text-neutral-400" aria-label="当前按相关度排序">
+              相关度优先
+            </span>
+          {:else}
+            <button
+              type="button"
+              on:click={toggleSort}
+              class={buttonClass("ghost", "sm")}
+              aria-label={sortBy === "recent" ? "切换为默认排序" : "切换为最近更新"}
+            >
+              <span class="inline-flex items-center gap-1.5">
+              <Icon name={sortBy === "recent" ? "sort-desc" : "sort-asc"} size={16} strokeWidth={2} class="text-neutral-400 dark:text-neutral-500" />
+              <span>{sortBy === "recent" ? "最近更新" : "默认排序"}</span>
+              </span>
+            </button>
+          {/if}
         </div>
+
+        {#if isSearching && (catalogLoadFailed || searchOutcome?.notice || (searchOutcome && searchOutcome.notes.length > 0))}
+          <div class="mb-4 space-y-2" role="status" aria-live="polite">
+            {#if catalogLoadFailed}
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+                <span>全量索引暂时加载失败，当前仅基于首屏 {initialSvgs.length} 条结果，不代表完整收录。</span>
+                <button type="button" class="font-medium underline underline-offset-2" on:click={retryCatalog}>重试加载</button>
+              </div>
+            {/if}
+            {#if searchOutcome?.notice}
+              <p class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+                {searchOutcome.notice}
+              </p>
+            {/if}
+            {#if searchOutcome && searchOutcome.notes.length > 0}
+              {#each searchOutcome.notes as note}
+                <p class="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-800/50 dark:text-neutral-300">
+                  备注：{note}
+                </p>
+              {/each}
+            {/if}
+          </div>
+        {/if}
 
         <div use:layout={"list"} class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {#each visibleSvgs as svg, i (svg.id ?? svg.title)}

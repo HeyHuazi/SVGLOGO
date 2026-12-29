@@ -24,6 +24,9 @@ type MetaItem = {
   wordmark?: StoredAssetFile;
   url?: string;
   addedAt?: string;
+  id?: string;
+  aliases?: string[];
+  note?: string;
 };
 type MetaFile = { order?: number; items: MetaItem[] };
 type RouteValue = StoredAssetFile;
@@ -35,6 +38,9 @@ type GeneratedSvg = {
   wordmark?: RouteValue;
   url?: string;
   addedAt?: string;
+  brandId?: string;
+  aliases?: string[];
+  note?: string;
 };
 
 export interface LibraryIndexOptions {
@@ -134,6 +140,11 @@ async function readCategory(libraryDir: string, folder: string) {
         : {}),
       ...(url ? { url } : {}),
       ...(item.addedAt ? { addedAt: item.addedAt } : {}),
+      ...(item.id ? { brandId: item.id } : {}),
+      ...(Array.isArray(item.aliases) && item.aliases.length
+        ? { aliases: item.aliases.filter((a): a is string => typeof a === "string" && Boolean(a.trim())).map((a) => a.trim()) }
+        : {}),
+      ...(typeof item.note === "string" && item.note.trim() ? { note: item.note.trim() } : {}),
     };
   });
   return { folder, order: meta.order ?? 999, items };

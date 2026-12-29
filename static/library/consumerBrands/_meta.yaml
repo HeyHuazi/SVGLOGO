@@ -15,7 +15,6 @@ items:
     url: https://www.wandacinemas.com/
     wordmark: wandaCinema_wordmark.svg
     id: wandacinema
-    note: 原名称误写为万达影视，图形与官网均为万达影城，已更正
   - title: 胖东来
     file: dl.svg
     url: null
