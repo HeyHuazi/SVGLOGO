@@ -4,7 +4,7 @@ items:
     file: OpenAI.svg
     url: https://openai.com/
     wordmark: OpenAI_wordmark.svg
-    id: openai-2
+    id: openai
   - title: Claude
     file: Claude.svg
     url: https://claude.ai/
@@ -54,7 +54,7 @@ items:
     file: DALL·E.svg
     url: https://openai.com/dall-e-3
     wordmark: DALL·E_wordmark.svg
-    id: dall·e
+    id: dall-e
   - title: OpenRouter
     file: OpenRouter.svg
     url: https://openrouter.ai/
@@ -217,7 +217,7 @@ items:
     id: baiducloud
   - title: 百川
     file: Baichuan.svg
-    url: hhttps://baichuan-ai.com/
+    url: https://baichuan-ai.com/
     wordmark: Baichuan_wordmark.svg
     id: baichuan
   - title: 智源研究院
@@ -250,11 +250,6 @@ items:
     url: https://anyscale.com/
     wordmark: Anyscale_wordmark.svg
     id: anyscale
-  - title: OpenAI
-    file: OpenAI.svg
-    url: https://openai.com/
-    wordmark: OpenAI_wordmark.svg
-    id: openai-2
   - title: Baseten
     file: Baseten.svg
     url: https://baseten.co/
@@ -372,7 +367,7 @@ items:
     id: deepinfra
   - title: DeepAI
     file: DeepAI.svg
-    url: hhttps://deepai.org
+    url: https://deepai.org/
     wordmark: DeepAI_wordmark.svg
     id: deepai
   - title: DBRX

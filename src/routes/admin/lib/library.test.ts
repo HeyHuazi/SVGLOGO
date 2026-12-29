@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 vitest、临时多分类目录、共享索引编译器与 admin/lib 品牌资产事务
- * [OUTPUT]: 验证主 Logo/Wordmark 聚合、批量 add/update、单次索引生成、预检零写入与失败完整回滚
+ * [OUTPUT]: 验证主 Logo/Wordmark 聚合、批量 add/update、note 保留与共享旧文件引用保护、单次索引生成、预检零写入与失败完整回滚
  * [POS]: routes/admin/lib 集成测试，保护品牌条目、全部关联 SVG、YAML、生成索引和发布草稿的原子一致性
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -627,5 +627,100 @@ describe("admin library brand asset ingest", () => {
         options(),
       ),
     ).rejects.toThrow("更新请求缺少既有品牌目标");
+  });
+
+  it("preserves note when updating a brand metadata url", async () => {
+    await writeFile(join(companyDir, "NoteBrand.svg"), validSvg);
+    await writeFile(
+      join(companyDir, "_meta.yaml"),
+      YAML.stringify({
+        order: 1,
+        items: [
+          {
+            id: "notebrand",
+            title: "黑版测试品牌",
+            file: "NoteBrand.svg",
+            url: "https://old.example.com/",
+            note: "黑版单色，彩色版待补",
+          },
+        ],
+      }),
+    );
+
+    await ingestSvgAsset(
+      {
+        operation: "update",
+        target: { id: "notebrand", category: "company", primary: "NoteBrand.svg" },
+        primary: asset("NoteBrand.svg"),
+        category: "company",
+        title: "黑版测试品牌",
+        url: "https://new.example.com/",
+      },
+      options(),
+    );
+
+    const after = YAML.parse(await readFile(join(companyDir, "_meta.yaml"), "utf8")).items[0];
+    expect(after.note).toBe("黑版单色，彩色版待补");
+    expect(after.url).toBe("https://new.example.com/");
+  });
+
+  it("keeps shared legacy files on disk when another entry still references them after rename", async () => {
+    await writeFile(join(companyDir, "Shared.svg"), validSvg);
+    await writeFile(join(companyDir, "Shared_wordmark.svg"), wordmarkSvg);
+    await writeFile(
+      join(companyDir, "_meta.yaml"),
+      YAML.stringify({
+        order: 1,
+        items: [
+          { id: "shared-a", title: "共享甲", file: "Shared.svg", wordmark: "Shared_wordmark.svg" },
+          { id: "shared-b", title: "共享乙", file: "Shared.svg", wordmark: "Shared_wordmark.svg" },
+        ],
+      }),
+    );
+
+    await ingestSvgAsset(
+      {
+        operation: "update",
+        target: { id: "shared-a", category: "company", primary: "Shared.svg" },
+        primary: asset("SharedNewA.svg"),
+        wordmark: asset("SharedNewA_wordmark.svg", wordmarkSvg),
+        category: "company",
+        title: "共享甲",
+      },
+      { ...options(), generateIndex: async () => undefined },
+    );
+
+    const readdirNames = await readdir(companyDir);
+    expect(readdirNames).toContain("Shared.svg");
+    expect(readdirNames).toContain("Shared_wordmark.svg");
+    expect(readdirNames).toContain("SharedNewA.svg");
+    const items = YAML.parse(await readFile(join(companyDir, "_meta.yaml"), "utf8")).items;
+    expect(items[1]).toMatchObject({ file: "Shared.svg", wordmark: "Shared_wordmark.svg" });
+  });
+
+  it("still removes genuinely unreferenced legacy files after rename", async () => {
+    await writeFile(join(companyDir, "Solo.svg"), validSvg);
+    await writeFile(
+      join(companyDir, "_meta.yaml"),
+      YAML.stringify({
+        order: 1,
+        items: [{ id: "solo", title: "独立品牌", file: "Solo.svg" }],
+      }),
+    );
+
+    await ingestSvgAsset(
+      {
+        operation: "update",
+        target: { id: "solo", category: "company", primary: "Solo.svg" },
+        primary: asset("SoloNew.svg"),
+        category: "company",
+        title: "独立品牌",
+      },
+      { ...options(), generateIndex: async () => undefined },
+    );
+
+    const readdirNames = await readdir(companyDir);
+    expect(readdirNames).not.toContain("Solo.svg");
+    expect(readdirNames).toContain("SoloNew.svg");
   });
 });

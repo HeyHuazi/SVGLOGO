@@ -133,11 +133,7 @@ items:
   - title: Shu Uemura植村秀
     file: ShuUemura.svg
     url: https://www.shuuemura.com.cn/
-    id: shuuemura-2
-  - title: Shu Uemura植村秀
-    file: ShuUemura.svg
-    url: https://www.shuuemura.com.cn/
-    id: shuuemura-2
+    id: shuuemura
   - title: Sisley法国希思黎
     file: Sisley.svg
     url: https://www.sisley.com.cn/

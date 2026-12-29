@@ -163,11 +163,12 @@ items:
     url: https://www.bojx.com/
     wordmark: JXBANK_wordmark.svg
     id: jxbank
-  - title: 阜阳银行
+  - title: 阜新银行
     file: FXCB.svg
     url: https://www.fuxinbank.com/
     wordmark: FXCB_wordmark.svg
     id: fxcb
+    note: 原名称误写为阜阳银行，图形与官网均为阜新银行，已更正
   - title: 邢台银行
     file: XTB.svg
     url: https://xtbank.com/

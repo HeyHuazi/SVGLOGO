@@ -1,6 +1,6 @@
 /*
  * [INPUT]: 依赖 static/library、YAML、types/assets 变体模型、共享索引编译器、分类/文件名/SVG 门禁与 release 草稿
- * [OUTPUT]: 对外提供稳定品牌 ID 生成、完整品牌查询与变体批量入库；原子维护全部 SVG、元数据、索引和品牌级发布条目
+ * [OUTPUT]: 对外提供稳定品牌 ID 生成、完整品牌查询与变体批量入库；原子维护全部 SVG、元数据、索引和品牌级发布条目（更新保留 note，仅清理全库无其他条目引用的旧文件）
  * [POS]: routes/admin/lib 的品牌资产聚合根与唯一写事务边界；品牌身份由稳定 id 承担，文件名仅表示资源，拒绝半套主题与跨分类更新
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
@@ -26,7 +26,7 @@ import { appendReleaseItem, DEFAULT_RELEASE_DRAFT, readReleaseState, type Releas
 
 const DEFAULT_LIBRARY_DIR = resolve(process.cwd(), "static/library");
 
-type MetaItem = { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; url?: string; submitter?: string; addedAt?: string };
+type MetaItem = { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; url?: string; note?: string; submitter?: string; addedAt?: string };
 type MetaFile = { order?: number; items: MetaItem[] };
 
 export interface ExistingAsset { id?: string; title: string; file: StoredAssetFile; wordmark?: StoredAssetFile; category: string; url?: string; contributor?: string }
@@ -283,6 +283,7 @@ export function ingestSvgAssets(inputs: IngestAssetInput[], options: IngestOptio
         ...(asset.url ? { url: asset.url } : {}),
         ...(cur?.submitter ? { submitter: cur.submitter } : asset.input.contributor?.trim() ? { submitter: asset.input.contributor.trim() } : {}),
         addedAt: cur?.addedAt ?? today,
+        ...(cur?.note ? { note: cur.note } : {}),
       };
       if (asset.input.operation === "add") meta.items.push(entry);
       else meta.items[curIdx] = entry;
@@ -298,6 +299,24 @@ export function ingestSvgAssets(inputs: IngestAssetInput[], options: IngestOptio
         createdAt: new Date().toISOString(),
       });
     });
+
+    const referencedPaths = new Set<string>();
+    const collectReferenced = (dir: string, item: { file: StoredAssetFile; wordmark?: StoredAssetFile }) => {
+      for (const f of listStoredAssetFiles(item.file)) referencedPaths.add(norm(join(dir, f)));
+      for (const f of item.wordmark ? listStoredAssetFiles(item.wordmark) : []) referencedPaths.add(norm(join(dir, f)));
+    };
+    for (const [metaPath, meta] of metaByPath) {
+      for (const item of meta.items) collectReferenced(dirname(metaPath), item);
+    }
+    for (const existing of existingAssets) {
+      const categoryDir = resolve(libraryDir, existing.category);
+      if (metaByPath.has(join(categoryDir, "_meta.yaml"))) continue;
+      for (const f of listStoredAssetFiles(existing.file)) referencedPaths.add(norm(join(categoryDir, f)));
+      for (const f of existing.wordmark ? listStoredAssetFiles(existing.wordmark) : []) referencedPaths.add(norm(join(categoryDir, f)));
+    }
+    for (const stale of [...staleTargets]) {
+      if (referencedPaths.has(norm(stale))) staleTargets.delete(stale);
+    }
 
     const snapshots = new Map<string, Snapshot>();
     const snap = async (p: string) => { if (!snapshots.has(p)) snapshots.set(p, { path: p, content: await optRead(p) }); };
