@@ -26,7 +26,6 @@ items:
     id: severecold_yellow
   - title: 低温_橙
     file: coldSpell_orange.svg
-    url: 低温_橙
     id: coldspell_orange
   - title: 低温_红
     file: coldSpell_red.svg
@@ -423,16 +422,16 @@ items:
     id: geologicalhazad_yellow
   - title: 山洪灾害_橙
     file: mountainTorrents_orange.svg
-    id: mountaintorrents_orange-2
+    id: mountaintorrents_orange
   - title: 山洪灾害_红
     file: mountainTorrents_red.svg
-    id: mountaintorrents_red-2
+    id: mountaintorrents_red
   - title: 山洪灾害_蓝
     file: mountainTorrents_blue.svg
-    id: mountaintorrents_blue-2
+    id: mountaintorrents_blue
   - title: 山洪灾害_黄
     file: mountainTorrents_yellow.svg
-    id: mountaintorrents_yellow-2
+    id: mountaintorrents_yellow
   - title: 持续低温_橙
     file: coldSpell_orange.svg
     id: coldspell_orange-3
@@ -447,7 +446,7 @@ items:
     id: coldspell_yellow-3
   - title: 森林火险_橙
     file: wildFire_orange.svg
-    id: wildfire_orange-3
+    id: wildfire_orange
   - title: 低温冻害_橙
     file: coldInjury_orange.svg
     id: coldinjury_orange
@@ -460,36 +459,6 @@ items:
   - title: 低温冻害_黄
     file: coldInjury_yellow.svg
     id: coldinjury_yellow
-  - title: 山洪灾害_橙
-    file: mountainTorrents_orange.svg
-    id: mountaintorrents_orange-2
-  - title: 山洪灾害_红
-    file: mountainTorrents_red.svg
-    id: mountaintorrents_red-2
-  - title: 山洪灾害_蓝
-    file: mountainTorrents_blue.svg
-    id: mountaintorrents_blue-2
-  - title: 山洪灾害_黄
-    file: mountainTorrents_yellow.svg
-    id: mountaintorrents_yellow-2
-  - title: 持续低温_橙
-    file: coldSpell_orange.svg
-    id: coldspell_orange-3
-  - title: 持续低温_红
-    file: coldSpell_red.svg
-    id: coldspell_red-3
-  - title: 持续低温_蓝
-    file: coldSpell_blue.svg
-    id: coldspell_blue-3
-  - title: 持续低温_黄
-    file: coldSpell_yellow.svg
-    id: coldspell_yellow-3
-  - title: 森林火险_橙
-    file: wildFire_orange.svg
-    id: wildfire_orange-3
-  - title: 森林火险_橙
-    file: wildFire_orange.svg
-    id: wildfire_orange-3
   - title: 森林火险_红
     file: wildFire_red.svg
     id: wildfire_red

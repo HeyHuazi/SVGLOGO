@@ -74,9 +74,10 @@ items:
     id: modao
   - title: 新枝
     file: xinzhi.svg
-    url: https://modao.cc/
+    url: https://www.xinzhi.zone/
     wordmark: xinzhi_wordmark.svg
     id: xinzhi
+    note: 原链接误填墨刀 modao.cc，已更正为新枝官网 xinzhi.zone
   - title: 阿里云盘
     file: alipan.svg
     url: https://www.alipan.com/
@@ -163,7 +164,7 @@ items:
     id: cosmoplat
   - title: SVGLOGO
     file: SVGLOGO.svg
-    url: TODO
+    url: https://svglogo.top/
     id: svglogo
   - title: AlphaFlow
     file: AlphaFlow.svg
